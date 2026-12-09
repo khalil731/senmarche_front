@@ -51,8 +51,9 @@ sen-marche/
 │   │   │   │   ├── commande/[id]/suivi/
 │   │   │   │   └── compte/                  # profil, adresses, points, historique
 │   │   │   ├── (auth)/connexion/ , bienvenue/   # OTP + onboarding
+│   │   │   ├── devenir-partenaire/          # page publique + demande d'inscription
 │   │   │   ├── admin/                       # dashboard (rôles)
-│   │   │   ├── vendeur/                     # espace vendeur
+│   │   │   ├── vendeur/                     # espace partenaire (produits proposés, commandes, reversements)
 │   │   │   └── livreur/                     # espace livreur
 │   │   └── api/
 │   │       ├── payments/wave/webhook/route.ts
@@ -66,7 +67,7 @@ sen-marche/
 │   │   ├── a11y/                # SpeakButton (🔊), BigButton, PictoLabel
 │   │   └── admin/
 │   ├── features/                # logique métier par domaine
-│   │   ├── cart/  orders/  payments/  loyalty/  dishes/  catalog/  delivery/
+│   │   ├── cart/  orders/  payments/  loyalty/  dishes/  catalog/  delivery/  partners/  shade/
 │   ├── lib/                     # prisma, auth, rbac, money (FCFA), wave.ts, orange.ts
 │   ├── config/site.ts           # nom de l'app, couleurs, contacts, paramètres fidélité
 │   ├── messages/fr.json, wo.json
@@ -111,9 +112,10 @@ Orange Money : OAuth (token) → initialisation Web Payment → URL de paiement 
 
 ## 5. Rôles et sécurité (RBAC)
 
-`Role` : `CLIENT | VENDEUR | AGENT | LIVREUR | GESTIONNAIRE | ADMIN | SUPER_ADMIN`. Un vendeur est lié à un `Partner` (vendeuse, GIE, producteur, boutique).
+`Role` : `CLIENT | VENDEUR | AGENT | LIVREUR | GESTIONNAIRE | ADMIN | SUPER_ADMIN`. Un vendeur est lié à un `Partner` (vendeuse, GIE, producteur, boutique) ; le rôle `VENDEUR` n'est accordé qu'à la validation du dossier partenaire.
 - Vérification dans **chaque** Server Action / route API via `requireRole([...])` (le middleware seul ne suffit pas).
-- Limitation de débit sur l'OTP (ex. 3 SMS / 10 min / numéro).
+- Pour tout ce qui est partenaire, `requireRole` ne suffit pas : il faut en plus **cloisonner par `partnerId`** résolu côté serveur (voir § 11).
+- Limitation de débit sur l'OTP (ex. 3 SMS / 10 min / numéro) et sur l'envoi d'une demande de partenariat.
 - Journal `AuditLog` pour toute action admin.
 - Secrets uniquement côté serveur (`WAVE_API_KEY`, `WAVE_WEBHOOK_SECRET`, `OM_CLIENT_ID`…).
 
@@ -180,9 +182,41 @@ Un modèle de vision (ex. Claude) peut servir de **deuxième avis** (qualité de
 
 ## 11. Partenaires (vendeuses des marchés, GIE, producteurs)
 
-- Modèle `Partner` (type, marché, GIE, responsable, numéro de reversement, commission, fiabilité) lié aux produits et, optionnellement, à un compte utilisateur `VENDEUR`.
+### Modèle commercial à respecter dans le code
+**Le client achète à Sen Marché, jamais au partenaire** (dépôt-vente, pas marketplace). Traductions techniques, non négociables :
+1. Un seul encaissement par commande, au nom de Sen Marché (`Payment`). Aucun flux d'argent client → partenaire.
+2. Le prix affiché au client est `Product.price`, **fixé par Sen Marché**. Le partenaire ne renseigne que `Product.costPrice` (prix de cession) ; `price` n'est écrit que par un rôle `GESTIONNAIRE`/`ADMIN`.
+3. Aucune coordonnée de partenaire n'est sérialisée vers le client (`phone`, `payoutPhone`, `contactName` restent côté serveur) ; aucune coordonnée de client n'est exposée au partenaire.
+4. Un produit n'est visible du public que si `status = PUBLIE` **et** son partenaire `status = VALIDE`. Un seul helper partagé (`publicProductWhere()`) pour ne pas réécrire ce filtre partout.
+5. Le reversement se calcule sur le **prix de cession figé au moment de la commande** (`OrderItem.unitCostPrice`), pas sur le prix public ni sur le `costPrice` courant, qui change tous les jours pour le frais.
+
+### Données
+- Modèle `Partner` (type, marché, GIE, responsable, numéro de reversement, taux de marge, fiabilité) lié aux produits et, optionnellement, à un compte utilisateur `VENDEUR`.
+- `Partner.status` : `BROUILLON → EN_ATTENTE_VALIDATION → VALIDE | REFUSE | SUSPENDU`. Seul `VALIDE` autorise la publication de produits.
+- `Partner.source` : `AUTO_INSCRIPTION` (le vendeur s'est inscrit seul) | `AGENT` | `ADMIN`.
+- `Product.status` : `BROUILLON → EN_ATTENTE_VALIDATION → PUBLIE | REFUSE | ARCHIVE`, avec `submittedById`, `reviewedById`, `reviewedAt`, `rejectionReason`.
 - Un partenaire **peut ne pas avoir de compte** : l'agent terrain (rôle `AGENT`) gère ses produits, prix et stocks depuis son téléphone.
+
+### Inscription en ligne (voie A)
+```
+/[locale]/devenir-partenaire        page publique : le modèle, les avantages, le contrat résumé
+/[locale]/devenir-partenaire/demande  formulaire multi-étapes (OTP d'abord), brouillon repris plus tard
+/[locale]/vendeur                   espace partenaire (compte VENDEUR lié à un Partner)
+/[locale]/admin/partenaires/demandes  file d'instruction (valider / complément / refuser)
+```
+- Authentification : **même OTP téléphone que les clients**. Le rôle `VENDEUR` n'est ajouté qu'à la validation du dossier ; avant, l'utilisateur est un `CLIENT` qui a une demande en cours.
+- Formulaire : une question par écran, Zod partagé (`src/features/partners/schemas.ts`), brouillon persisté à chaque étape (`Partner.status = BROUILLON`), reprise par téléphone.
+- Garde-fous : limitation de débit sur l'envoi de demande, un seul `Partner` actif par `userId`, `slug` généré côté serveur, téléphone de reversement validé au format `+221…`, photos passées par Cloudinary (jamais de données en base).
+- Acceptation du contrat horodatée (`contractAcceptedAt`, `contractVersion`) — c'est la preuve du modèle partenariat.
+- Toute transition de statut (partenaire ou produit) écrit un `AuditLog` et notifie le partenaire par SMS.
+
+### Espace partenaire (`/vendeur`)
+- `requireRole(['VENDEUR'])` **puis** résolution du `partnerId` depuis le compte connecté ; chaque requête Prisma filtre sur ce `partnerId`. Jamais de `partnerId` lu depuis le client.
+- Ce que le partenaire voit : ses produits et leur statut, le formulaire de proposition, ses `PartnerOrder` (liste d'articles à préparer + heure de passage du collecteur, **sans aucune donnée client**), ses `Payout`.
+- Ce qu'il ne peut pas faire : écrire `price`, passer un produit à `PUBLIE`, voir une commande client complète, voir un autre partenaire.
+
+### Exploitation
 - Commande multi-partenaires : une commande client est découpée en `PartnerOrder` (une par partenaire) pour la préparation, la collecte et le reversement.
 - Notifications partenaires : SMS (et WhatsApp en phase 2) avec la liste à préparer et l'heure de passage.
-- Reversements : calculés à la livraison (`prix × quantité − commission`), regroupés en `Payout`, payés par Wave / Orange Money, statut suivi dans l'admin.
+- Reversements : calculés à la livraison (`Σ unitCostPrice × quantité` des articles livrés du partenaire), regroupés en `Payout`, payés par Wave / Orange Money, statut suivi dans l'admin. La marge Sen Marché est l'écart avec le prix public (`PartnerOrder.margin`), conservée pour les statistiques.
 - Tournée de collecte : liste par marché et par créneau (page imprimable + vue mobile pour le livreur).

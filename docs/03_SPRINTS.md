@@ -8,17 +8,17 @@ responsive 360 px → 1920 px · aucun texte en dur hors fichiers i18n · TypeSc
 
 ---
 
-## Sprint 0 — Fondations (8 → 9 déc.)
+## Sprint 0 — Fondations (8 → 9 déc.) — ✅ clos le 9 décembre 2026
 
-| # | Tâche | Prio | Pts |
-|---|---|---|---|
-| 0.1 | Lancer les demandes Wave Business, Orange Money / agrégateur, fournisseur SMS, domaine | M | 1 |
-| 0.2 | Créer le projet Next.js (App Router, TypeScript, Tailwind, ESLint, Prettier), structure de dossiers (voir architecture) | M | 1 |
-| 0.3 | Brancher PostgreSQL + Prisma, coller `prisma/schema.prisma`, première migration | M | 1 |
-| 0.4 | Installer shadcn/ui, Motion (Framer Motion), Lucide, Zustand, TanStack Query, React Hook Form + Zod, next-intl | M | 1 |
-| 0.5 | Coller les tokens du design system (`design/tokens.css`), polices, 3 thèmes (Marché, Beauté femme, Beauté homme) | M | 1 |
-| 0.6 | Script de seed : régions, catégories, produits, plats depuis `data/*.json` | M | 1 |
-| 0.7 | Déploiement continu Vercel (préprod + prod), variables d'environnement, Sentry | M | 1 |
+| # | Tâche | Prio | Pts | État |
+|---|---|---|---|---|
+| 0.1 | Lancer les demandes Wave Business, Orange Money / agrégateur, fournisseur SMS, domaine | M | 1 | ⏳ en cours côté Ibrahima (hors code) |
+| 0.2 | Créer le projet Next.js (App Router, TypeScript, Tailwind, ESLint, Prettier), structure de dossiers (voir architecture) | M | 1 | ✅ |
+| 0.3 | Brancher PostgreSQL + Prisma, coller `prisma/schema.prisma`, première migration | M | 1 | ✅ |
+| 0.4 | Installer shadcn/ui, Motion (Framer Motion), Lucide, Zustand, TanStack Query, React Hook Form + Zod, next-intl | M | 1 | ✅ |
+| 0.5 | Coller les tokens du design system (`design/tokens.css`), polices, 3 thèmes (Marché, Beauté femme, Beauté homme) | M | 1 | ✅ (4 thèmes avec le neutre) |
+| 0.6 | Script de seed : régions, catégories, produits, plats depuis `data/*.json` | M | 1 | ✅ |
+| 0.7 | Déploiement continu Vercel (préprod + prod), variables d'environnement, Sentry | M | 1 | ⏳ à faire par Ibrahima (comptes) |
 
 ## Sprint 1 — Catalogue & identité visuelle (10 → 16 déc.)
 
@@ -34,6 +34,7 @@ responsive 360 px → 1920 px · aucun texte en dur hors fichiers i18n · TypeSc
 | 1.8 | Internationalisation FR / Wolof (structure + textes de base) | S | 1 |
 | 1.9 | Pages légales (CGV, confidentialité, livraison, remboursement, garantie « Bonne teinte »), FAQ | S | 1 |
 | 1.10 | **Partenaires** : badge sur les cartes produits (« Vendeuse du marché Castors », « GIE de femmes »), page partenaire (photo, histoire, produits), filtre « Produits de GIE » | M | 2 |
+| 1.11 | **Page publique « Devenir partenaire »** : explication du modèle partenariat (le client achète à Sen Marché, prix de cession + marge, reversement Wave), avantages, contrat résumé, FAQ vendeuses/GIE, bouton « Je veux vendre mes produits » (vers le formulaire du sprint 3) + lien en pied de page | M | 2 |
 
 **Démo fin S1 :** naviguer dans tout le catalogue et générer la liste de courses d'un Ceebu jën pour 6 personnes.
 
@@ -69,11 +70,17 @@ responsive 360 px → 1920 px · aucun texte en dur hors fichiers i18n · TypeSc
 | 3.9 | Codes promo et ventes flash | S | 1 |
 | 3.10 | Espace livreur (mobile) : mes livraisons, appel client, itinéraire, saisie du code | S | 1 |
 | 3.11 | Journal d'activité admin | C | 1 |
-| 3.12 | **Gestion partenaires & GIE** : inscription par l'agent terrain (mobile), validation admin, type, marché, commission, numéro Wave/OM, reversements, ventes par partenaire | M | 2 |
+| 3.12 | **Gestion partenaires & GIE** : inscription par l'agent terrain (mobile), validation admin, type, marché, taux de marge, numéro Wave/OM, reversements, ventes par partenaire, suspension | M | 2 |
 | 3.13 | Notifications des commandes aux partenaires par SMS / WhatsApp + **tournée de collecte** par marché (liste à imprimer ou sur téléphone) | S | 1 |
 | 3.14 | **Nuancier fonds de teint** dans l'admin : pour chaque teinte vendue, saisie des valeurs de couleur mesurées, du sous-ton et de la profondeur | M | 1 |
+| 3.15 | **Auto-inscription du partenaire** : formulaire multi-étapes (une question par écran, audio wolof, photo au téléphone), OTP, brouillon repris plus tard, contrat accepté et horodaté, demande envoyée + SMS de confirmation, Zod partagé | M | 3 |
+| 3.16 | **File d'instruction des demandes** (admin/agent) : liste des dossiers en attente, fiche détaillée, valider (attribue le rôle `VENDEUR`) / demander un complément / refuser avec motif, SMS au partenaire, `AuditLog` | M | 2 |
+| 3.17 | **Espace partenaire `/vendeur`** : cloisonnement strict par `partnerId`, proposition de produits (photo, unité, **prix de cession**, stock) en attente de validation, mes commandes à préparer (sans aucune donnée client), mes reversements | M | 3 |
+| 3.18 | **Modération des produits proposés** (gestionnaire) : file d'attente, fixation du prix public à partir du prix de cession + marge, publication ou refus motivé, dépublication automatique si le partenaire est suspendu | M | 2 |
 
-**Démo fin S3 :** l'agent inscrit une vendeuse et un GIE, l'admin valide, crée un produit, reçoit une commande, l'assigne, le livreur valide, le client gagne ses points, la vendeuse voit son reversement.
+**Démo fin S3 :** une vendeuse s'inscrit seule depuis son téléphone et un GIE est inscrit par l'agent ; l'admin instruit les deux dossiers et valide ; la vendeuse propose un produit avec son prix de cession, le gestionnaire fixe le prix public et publie ; une commande arrive, est assignée, le livreur valide, le client gagne ses points, la vendeuse voit son reversement — et ne voit à aucun moment les coordonnées du client.
+
+> ⚠️ Le sprint 3 dépasse la capacité d'une semaine avec les tâches 3.15 → 3.18. Arbitrage prévu : 3.15 et 3.16 (inscription + instruction) sont **Must** car c'est la promesse faite aux vendeuses ; 3.17 et 3.18 peuvent démarrer en version minimale (l'agent saisit à la place du partenaire, écrans partenaire en lecture seule) et être complétés juste après le lancement. 3.8, 3.9 et 3.11 glissent en premier si besoin.
 
 ## Sprint 4 — Finitions, accessibilité, lancement (31 déc. → 6 janv.)
 

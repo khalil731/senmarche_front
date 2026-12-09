@@ -58,10 +58,46 @@ export function appliquerRemise(montant: number, pourcentage: number): number {
 }
 
 /**
- * Part du partenaire sur une vente : prix de vente − commission Sen Marché.
- * Voir docs/04_ARCHITECTURE_TECHNIQUE.md § 11 (reversements).
+ * Prix public suggéré à partir du prix de cession déclaré par le partenaire.
+ *
+ * Modèle de dépôt-vente (docs/01_CAHIER_DES_CHARGES.md § 4 bis) : le partenaire
+ * dit ce qu'il veut toucher, Sen Marché ajoute sa marge et fixe le prix affiché.
+ * Arrondi au multiple de 5 FCFA : au marché, on ne rend pas la monnaie sur 1 F.
+ * C'est une *suggestion* — le prix public reste écrit par un gestionnaire.
  */
-export function partPartenaire(montantVente: number, commissionPourcent: number): number {
-  assertFcfa(montantVente);
-  return montantVente - Math.round(montantVente * (commissionPourcent / 100));
+export function prixPublicSuggere(prixCession: number, tauxMargePourcent: number): number {
+  assertFcfa(prixCession);
+  if (tauxMargePourcent < 0 || tauxMargePourcent > 100) {
+    throw new Error(`Taux de marge hors bornes : ${tauxMargePourcent}`);
+  }
+  return arrondiPiece(Math.round(prixCession * (1 + tauxMargePourcent / 100)));
+}
+
+/**
+ * Montant à reverser au partenaire pour une ligne de commande.
+ *
+ * Toujours calculé sur le prix de cession **figé à la commande**
+ * (`OrderItem.unitCostPrice`), jamais sur le prix public ni sur le prix de
+ * cession courant : pour le frais, celui-ci change tous les jours et la
+ * vendeuse doit toucher ce qui avait été convenu au moment de la vente.
+ */
+export function partPartenaire(prixCessionUnitaire: number, quantite: number): number {
+  assertFcfa(prixCessionUnitaire);
+  if (!Number.isInteger(quantite) || quantite < 0) {
+    throw new Error(`Quantité invalide : ${quantite}`);
+  }
+  return prixCessionUnitaire * quantite;
+}
+
+/**
+ * Marge Sen Marché sur une ligne : ce que paie le client − ce que touche le
+ * partenaire. Conservée dans `PartnerOrder.margin` pour les statistiques.
+ */
+export function margeSenMarche(
+  prixPublicUnitaire: number,
+  prixCessionUnitaire: number,
+  quantite: number,
+): number {
+  assertFcfa(prixPublicUnitaire);
+  return prixPublicUnitaire * quantite - partPartenaire(prixCessionUnitaire, quantite);
 }

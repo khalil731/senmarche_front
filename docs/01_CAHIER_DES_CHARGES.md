@@ -1,7 +1,8 @@
 # SEN MARCHÉ — Cahier des charges fonctionnel
 
 > Nom : **Sen Marché** — le marché du Sénégal, dans ta poche. Centralisé dans `src/config/site.ts`.
-> Version 1.1 — 9 décembre 2026 — Rédigé pour Ibrahima Khaliloulaye MBALLO
+> Version 1.2 — 9 décembre 2026 — Rédigé pour Ibrahima Khaliloulaye MBALLO
+> Changements v1.2 : inscription en ligne des vendeurs de marché et des GIE (§ 4 bis, voie A), modèle **partenariat** explicite (le client achète à Sen Marché, pas au vendeur), prix de cession + marge.
 
 ---
 
@@ -23,7 +24,7 @@ Accessible à **tout le monde** : personnes instruites ou non, budgets modestes 
 | Beaucoup d'utilisateurs lisent peu ou pas le français | Pictogrammes, photos, audio en wolof, gros boutons, parcours guidé |
 | Risque d'impayés à la livraison pour le vendeur | Paiement obligatoire avant préparation (Wave / Orange Money), **pas de paiement à la livraison** |
 | Peu de fidélisation dans le commerce informel | Points de fidélité « Teranga » à chaque commande, niveaux, cadeaux et promos ciblées |
-| Les vendeuses des marchés et les GIE n'ont pas de vitrine en ligne | **Partenariats** : leurs produits, leur nom et leur histoire sur Sen Marché, paiement de leurs ventes par Wave |
+| Les vendeuses des marchés et les GIE n'ont pas de vitrine en ligne | **Partenariats** : elles s'inscrivent elles-mêmes sur le site (ou via un agent), leurs produits, leur nom et leur histoire sont sur Sen Marché, paiement de leurs ventes par Wave |
 | Trouver le fond de teint adapté aux peaux noires est difficile, on achète souvent la mauvaise teinte | **Conseiller teint** par photo, qui recommande la teinte idéale parmi les fonds de teint vendus sur Sen Marché |
 
 ## 3. Univers de l'application (MVP)
@@ -63,6 +64,37 @@ Sous-rubriques : soins visage, soins corps (karité, beurre de cacao, savon noir
 
 Sen Marché ne remplace pas le marché : **il le met en ligne**. Les produits viennent en priorité de partenaires locaux.
 
+Les vendeurs des marchés et les GIE **peuvent s'inscrire eux-mêmes sur le site** pour vendre leurs produits sur Sen Marché.
+
+### Modèle commercial : partenariat, pas vente directe
+
+C'est la règle qui structure tout le reste : **le client achète à Sen Marché, jamais au partenaire.**
+Le partenaire nous confie ses produits (dépôt-vente) ; Sen Marché les référence, les vend sous son propre nom, encaisse, livre, assure le service client, puis reverse au partenaire la part convenue.
+
+| | Qui le fait |
+|---|---|
+| Fiche produit, photos, texte, mise en avant | Partenaire propose → **Sen Marché valide et publie** |
+| Prix affiché au client | **Sen Marché** (prix de cession du partenaire + marge Sen Marché) |
+| Encaissement du client (Wave / OM) | **Sen Marché uniquement** |
+| Livraison et créneaux | **Sen Marché** (collecte chez le partenaire puis livraison) |
+| Service client, litiges, remboursements, garantie fraîcheur | **Sen Marché** |
+| Argent versé au partenaire | **Sen Marché** par Wave / OM (`Payout`) |
+
+Ce qu'un partenaire **ne fait jamais** :
+- vendre ou se faire payer directement par un client (aucun numéro de téléphone de client ne lui est communiqué, et aucun des siens n'est affiché au client) ;
+- fixer lui-même le prix affiché, ni publier un produit sans validation ;
+- livrer lui-même, ni traiter un litige client ;
+- utiliser Sen Marché comme vitrine pour renvoyer le client vers une vente hors plateforme (motif de suspension).
+
+> Conséquence pour le MVP : ce **n'est pas une marketplace ouverte**. L'inscription est libre, mais l'entrée au catalogue reste soumise à la validation de Sen Marché. La marketplace ouverte (publication immédiate, vendeur maître de ses prix) reste hors périmètre — voir § 12.
+
+### Prix : cession + marge
+
+- Le partenaire déclare son **prix de cession** par unité de vente : ce qu'il veut toucher (ex. tas de tomates = 300 FCFA).
+- Sen Marché calcule le **prix public** = prix de cession + marge (taux par défaut par partenaire, ajustable par produit) et le valide. Le prix public reste aligné sur le prix du marché : la marge se discute à l'inscription, pas sur le dos du client.
+- Reversement = **prix de cession × quantité livrée**, quel que soit le prix public du jour. Le partenaire sait donc toujours d'avance ce qu'il va toucher.
+- Pour le frais, le prix de cession du jour est mis à jour par le partenaire (ou par l'agent) ; un changement de prix est soumis à validation avant de passer au client.
+
 ### Types de partenaires
 | Type | Exemples | Ce qu'ils vendent |
 |---|---|---|
@@ -71,23 +103,37 @@ Sen Marché ne remplace pas le marché : **il le met en ligne**. Les produits vi
 | **Producteurs** | Maraîchers des Niayes, riziculteurs de la vallée du fleuve, apiculteurs de Casamance | Légumes, riz local, miel |
 | **Boutiques & distributeurs** | Boutiques de cosmétiques, grossistes | Produits de beauté de marque, épicerie |
 
-### Fonctionnement
-1. **Recrutement** : un agent Sen Marché rencontre la vendeuse ou le GIE, explique le modèle, prend les photos et les prix.
-2. **Inscription du partenaire** (par l'agent ou l'admin) : nom, type, marché ou siège, responsable, numéro Wave / Orange Money pour les reversements, pour un GIE : numéro d'immatriculation et nombre de membres.
-3. **Validation par l'admin** avant toute publication de produits.
-4. **Badge visible** sur chaque produit : « Vendeuse du marché Castors », « GIE de femmes — Thiès », « Producteur local ».
-5. **Page partenaire** : photo, petite histoire, marché, produits — le client sait à qui il achète (« Ma vendeuse »).
-6. **Commandes** : le partenaire reçoit ses commandes par notification et SMS/WhatsApp ; un agent ou un livreur passe collecter (tournée de collecte par marché).
-7. **Reversements** : la part du partenaire (prix de vente − commission Sen Marché) est payée par Wave / Orange Money, chaque semaine ou après chaque livraison selon l'accord.
-8. **Contrat simple** d'une page (prix, commission, qualité, fraîcheur, délai de préparation), signé ou validé à l'oral et enregistré.
+### Deux façons de devenir partenaire
+
+**Voie A — inscription en ligne par le vendeur lui-même** (nouveau) : page publique **« Devenir partenaire »**.
+1. Le vendeur ou le GIE crée un compte avec son **numéro de téléphone + code SMS** (même OTP que les clients).
+2. Formulaire guidé, court, en français ou en wolof, avec audio 🔊 et photos à chaque étape : type (vendeuse de marché / GIE / producteur / boutique), nom, marché ou siège, région, responsable, numéro Wave ou Orange Money pour les reversements, et pour un GIE son immatriculation et son nombre de membres.
+3. Acceptation du **contrat partenaire** d'une page, résumé à l'écran et lu en audio (prix de cession, marge, qualité, fraîcheur, délai de préparation, pas de vente directe au client). L'acceptation est horodatée.
+4. Le dossier passe **en attente de validation**. Sen Marché (agent ou admin) appelle, vérifie, visite l'étal si besoin, puis valide, demande un complément ou refuse avec un motif.
+5. Une fois validé, le partenaire **propose ses produits** depuis son espace : photo, nom, unité de vente, prix de cession, stock. Chaque fiche part « en attente » et n'est visible des clients **qu'après validation**.
+
+**Voie B — recrutement par un agent terrain** (déjà prévu, reste indispensable) : l'agent rencontre la vendeuse, explique le modèle, prend les photos et les prix, et remplit la fiche à sa place depuis son téléphone. Le partenaire **peut ne pas avoir de compte du tout**.
+
+Les deux voies aboutissent au même dossier partenaire ; on garde seulement la trace de son origine (`source`) et de son statut (brouillon → en attente → validé / refusé / suspendu).
+
+### Fonctionnement une fois le partenaire validé
+1. **Badge visible** sur chaque produit : « Vendeuse du marché Castors », « GIE de femmes — Thiès », « Producteur local ».
+2. **Page partenaire** : photo, petite histoire, marché, produits — le client sait à qui il achète (« Ma vendeuse »). Le bouton d'achat reste celui de Sen Marché ; aucun contact direct n'y figure.
+3. **Commandes** : le partenaire reçoit ses commandes par notification et SMS/WhatsApp (et dans son espace s'il en a un) ; un agent ou un livreur passe collecter (tournée de collecte par marché).
+4. **Reversements** : la part du partenaire (prix de cession × quantité livrée) est payée par Wave / Orange Money, chaque semaine ou après chaque livraison selon l'accord.
+5. **Contrat** d'une page accepté en ligne (voie A) ou signé / validé à l'oral et enregistré (voie B).
+6. **Suspension** possible à tout moment par l'admin, avec motif : qualité, ruptures répétées, tentative de vente directe. Les produits sont alors dépubliés.
 
 ### Accessibilité pour les partenaires
-Beaucoup de vendeuses ne liront pas un tableau de bord : elles reçoivent leurs commandes par **SMS / WhatsApp vocal**, et c'est l'agent Sen Marché ou le gestionnaire qui met à jour leurs prix et stocks. L'espace vendeur en ligne est un bonus pour celles qui le souhaitent.
+L'inscription en ligne doit être utilisable par une vendeuse qui lit peu : **une question par écran**, gros boutons, pictogrammes, audio wolof, photo prise directement avec le téléphone, aucun champ obligatoire inutile (pas d'email, pas de mot de passe), reprise possible plus tard (brouillon enregistré).
+Elle reste **facultative** : beaucoup de vendeuses ne liront pas un tableau de bord. Elles reçoivent leurs commandes par **SMS / WhatsApp vocal**, et c'est l'agent Sen Marché ou le gestionnaire qui met à jour leurs prix et stocks. L'espace vendeur en ligne est un bonus pour celles qui le souhaitent, pas une condition pour vendre.
 
 ### Avantages proposés aux partenaires
-- Nouveaux clients sans quitter leur étal, paiement garanti (jamais d'impayé).
-- Commission réduite pour les GIE et les premières vendeuses partenaires (paramétrable).
+- Nouveaux clients sans quitter leur étal, paiement garanti (jamais d'impayé), **prix de cession connu d'avance**.
+- Inscription libre depuis un téléphone, sans se déplacer et sans frais d'entrée.
+- Marge réduite pour les GIE et les premières vendeuses partenaires (paramétrable).
 - Mise en avant « Partenaire du mois », formation photo et hygiène, statistiques de leurs ventes.
+- Pas de gestion de livraison, d'encaissement ni de litige : c'est Sen Marché qui s'en charge.
 
 ## 4 ter. Conseiller teint — « Mon fond de teint idéal »
 
@@ -126,8 +172,8 @@ Beaucoup de vendeuses ne liront pas un tableau de bord : elles reçoivent leurs 
 |---|---|
 | **Visiteur** | Parcourir, voir les plats, voir les prix |
 | **Client** | Panier, commande, paiement, suivi, points de fidélité, favoris, adresses, historique, avis |
-| **Vendeur partenaire** (vendeuse du marché, GIE, producteur, boutique) | Ses produits, ses stocks, ses commandes, ses reversements (validation admin avant publication) |
-| **Agent terrain** | Recruter et inscrire des partenaires, mettre à jour leurs prix et stocks, organiser la collecte |
+| **Vendeur partenaire** (vendeuse du marché, GIE, producteur, boutique) | S'inscrire seul en ligne ; **proposer** des produits (photo, unité, prix de cession, stock), suivre ses commandes à préparer et ses reversements. Rien n'est publié sans validation. Aucun accès aux coordonnées des clients, aux paiements ni aux prix publics des autres partenaires |
+| **Agent terrain** | Recruter et inscrire des partenaires, instruire les demandes d'inscription en ligne (appel, visite), mettre à jour leurs prix de cession et stocks, organiser la collecte |
 | **Gestionnaire catalogue** | Créer/modifier produits, plats, catégories, promos |
 | **Livreur** | Liste de livraisons assignées, itinéraire, confirmation par code |
 | **Administrateur** | Tout : utilisateurs, rôles, commandes, paiements, remboursements, zones de livraison, fidélité, statistiques |
@@ -146,7 +192,10 @@ Seuls les rôles habilités ajoutent des produits.
 ### 6.2 Commande
 Accueil → univers (Marché / Beauté) → produit ou plat → panier → adresse + créneau → paiement **Wave** ou **Orange Money** → confirmation → suivi en temps réel (Reçue → Payée → En préparation → En route → Livrée) → code de livraison à donner au livreur → avis + points gagnés.
 
-### 6.3 Paiement
+### 6.3 Parcours partenaire (vendeuse de marché, GIE)
+« Devenir partenaire » (lien en pied de page et dans le compte) → téléphone + code SMS → type de partenaire → nom et marché/siège → numéro Wave ou OM pour les reversements → contrat accepté → **demande envoyée** → appel de Sen Marché → validé → ajout de ses produits (photo, unité, prix de cession, stock) → validation par Sen Marché → produits en ligne → commandes reçues par SMS → collecte → reversement Wave.
+
+### 6.4 Paiement
 - **Wave** (Checkout API, redirection vers l'app Wave / QR code sur ordinateur).
 - **Orange Money** (Web Payment / via agrégateur).
 - Aucun paiement à la livraison. La commande n'est préparée qu'une fois le paiement **vérifié côté serveur**.
@@ -189,7 +238,8 @@ Accueil → univers (Marché / Beauté) → produit ou plat → panier → adres
 - **Produits** : CRUD, photos, prix, unités (kg, tas, sachet, pièce), stock, saisonnalité, mise en avant.
 - **Plats** : CRUD, ingrédients et quantités par personne, substituts, audio, photo.
 - **Catégories / univers**.
-- **Partenaires (vendeuses, GIE, producteurs, boutiques)** : inscription par un agent, validation, type, marché, commission, reversements Wave/OM, ventes par partenaire, tournées de collecte par marché.
+- **Partenaires (vendeuses, GIE, producteurs, boutiques)** : **file des demandes d'inscription en ligne** à instruire (valider / demander un complément / refuser avec motif), inscription par un agent, type, marché, marge, reversements Wave/OM, ventes par partenaire, tournées de collecte par marché, suspension.
+- **Produits proposés par les partenaires** : file de modération (photo, unité, prix de cession), fixation du prix public, publication ou refus motivé.
 - **Conseiller teint** : nuancier des fonds de teint (valeurs de couleur mesurées par teinte), nombre d'analyses, taux de conversion analyse → achat, échanges « Bonne teinte ».
 - **Clients** : fiche, historique, points, niveau, blocage.
 - **Fidélité** : règles, classement, campagnes (promo ciblée, cadeau).
@@ -221,7 +271,9 @@ Toutes les suggestions supplémentaires sont détaillées dans `08_AMELIORATIONS
 
 ## 12. Hors périmètre du MVP (phase 2)
 
-Application mobile native (la PWA suffit au départ), livraison hors Dakar (affichée « bientôt » sur la carte), marketplace ouverte à tous les vendeurs, abonnement panier hebdomadaire, WhatsApp commerce, paiement par carte, Free Money, programme d'affiliation.
+Application mobile native (la PWA suffit au départ), livraison hors Dakar (affichée « bientôt » sur la carte), abonnement panier hebdomadaire, WhatsApp commerce, paiement par carte, Free Money, programme d'affiliation.
+
+**Marketplace ouverte** : hors périmètre. L'inscription des vendeurs est bien dans le MVP (§ 4 bis, voie A), mais la publication reste validée par Sen Marché, le prix public reste fixé par Sen Marché et la vente reste une vente Sen Marché. Un vrai modèle marketplace (publication immédiate, vendeur maître de son prix, facturation au nom du vendeur, note publique par vendeur) demande un autre cadre juridique et fiscal : phase 2 au plus tôt.
 
 ## 13. Exigences non fonctionnelles
 
@@ -230,6 +282,7 @@ Application mobile native (la PWA suffit au départ), livraison hors Dakar (affi
 | Performance | Lighthouse ≥ 90 mobile ; première page < 2,5 s en 4G |
 | Responsive | Du téléphone 360 px à l'écran 4K ; tablette ; installation PWA |
 | Sécurité | HTTPS, OTP, rôles côté serveur, vérification des paiements côté serveur + signature webhook, limitation de débit, données personnelles conformes à la loi sénégalaise 2008-12 (CDP) |
+| Cloisonnement des partenaires | Un partenaire connecté ne voit **que** ses produits, ses `PartnerOrder` et ses reversements : filtrage par `partnerId` côté serveur dans chaque requête. Jamais le nom, le téléphone ni l'adresse d'un client, jamais les données d'un autre partenaire |
 | Photo du conseiller teint | Analyse sur l'appareil uniquement, aucune photo envoyée ni stockée, consentement explicite, suppression des valeurs de teint sur demande |
 | Disponibilité | 99,5 % |
 | Animations | Fluides (60 fps), désactivées si « réduire les animations » est activé |
