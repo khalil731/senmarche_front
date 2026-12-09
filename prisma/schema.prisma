@@ -67,6 +67,32 @@ enum PartnerType {
   BOUTIQUE
 }
 
+// Cycle de vie d'un dossier partenaire. Seul VALIDE autorise la publication de produits.
+enum PartnerStatus {
+  BROUILLON // inscription en ligne commencée, reprise possible
+  EN_ATTENTE_VALIDATION
+  COMPLEMENT_DEMANDE // Sen Marché a demandé une info ou une photo en plus
+  VALIDE
+  REFUSE
+  SUSPENDU // qualité, ruptures, tentative de vente directe → produits dépubliés
+}
+
+// Comment le partenaire est entré dans le catalogue
+enum PartnerSource {
+  AUTO_INSCRIPTION // le vendeur s'est inscrit seul sur le site
+  AGENT // fiche remplie par un agent terrain
+  ADMIN
+}
+
+// Cycle de vie d'une fiche produit : le partenaire propose, Sen Marché publie
+enum ProductStatus {
+  BROUILLON
+  EN_ATTENTE_VALIDATION
+  PUBLIE
+  REFUSE
+  ARCHIVE
+}
+
 enum PayoutStatus {
   A_PAYER
   PAYE
@@ -124,6 +150,9 @@ model User {
   deliveries    Order[]      @relation("CourierOrders")
   partner       Partner?      @relation("PartnerAccount")
   managedPartners Partner[]   @relation("PartnerAgent")
+  reviewedPartners Partner[]  @relation("PartnerReviewer")
+  submittedProducts Product[] @relation("ProductSubmitter")
+  reviewedProducts  Product[] @relation("ProductReviewer")
   skinAnalyses  SkinAnalysis[]
   loyalty       LoyaltyAccount?
   reviews       Review[]
@@ -190,6 +219,8 @@ model Category {
 }
 
 // Vendeuses des marchés, GIE, producteurs, boutiques
+// Dépôt-vente : le partenaire nous confie ses produits, Sen Marché vend au client.
+// Les champs de contact (phone, payoutPhone, contactName) ne sortent JAMAIS vers un client.
 model Partner {
   id             String       @id @default(cuid())
   slug           String       @unique
@@ -205,9 +236,21 @@ model Partner {
   gieMembers     Int?
   story          String? // petite histoire affichée sur la page partenaire
   photo          String?
-  commission     Int          @default(10) // %
+  marginRate     Int          @default(10) // marge Sen Marché en % ajoutée au prix de cession
   reliability    Float        @default(5) // note interne 0..5
-  approved       Boolean      @default(false)
+
+  // Dossier d'inscription
+  status           PartnerStatus @default(BROUILLON)
+  source           PartnerSource @default(AGENT)
+  submittedAt      DateTime? // envoi de la demande par le vendeur
+  reviewedAt       DateTime?
+  reviewedById     String?
+  reviewedBy       User?         @relation("PartnerReviewer", fields: [reviewedById], references: [id])
+  reviewNote       String? // motif de refus ou complément demandé
+  suspendedAt      DateTime?
+  contractVersion  String? // version du contrat partenaire acceptée
+  contractAcceptedAt DateTime? // preuve du modèle partenariat
+
   userId         String?      @unique // compte VENDEUR facultatif
   user           User?        @relation("PartnerAccount", fields: [userId], references: [id])
   agentId        String? // agent terrain qui gère le partenaire
@@ -216,20 +259,28 @@ model Partner {
   partnerOrders  PartnerOrder[]
   payouts        Payout[]
   createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt @default(now())
+
+  @@index([status, type])
 }
 
+// Une commande client est découpée en un PartnerOrder par partenaire
+// (préparation, collecte, reversement). amount = partnerAmount + margin.
 model PartnerOrder {
-  id         String    @id @default(cuid())
-  orderId    String
-  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  partnerId  String
-  partner    Partner   @relation(fields: [partnerId], references: [id])
-  amount     Int // total des articles de ce partenaire
-  commission Int
-  readyAt    DateTime?
-  collectedAt DateTime?
-  payoutId   String?
-  payout     Payout?   @relation(fields: [payoutId], references: [id])
+  id            String    @id @default(cuid())
+  orderId       String
+  order         Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  partnerId     String
+  partner       Partner   @relation(fields: [partnerId], references: [id])
+  amount        Int // total public des articles de ce partenaire
+  partnerAmount Int // à reverser : Σ unitCostPrice × quantité
+  margin        Int // part Sen Marché, conservée pour les statistiques
+  readyAt       DateTime?
+  collectedAt   DateTime?
+  payoutId      String?
+  payout        Payout?   @relation(fields: [payoutId], references: [id])
+
+  @@unique([orderId, partnerId])
 }
 
 model Payout {
@@ -293,7 +344,8 @@ model Product {
   partner       Partner?            @relation(fields: [partnerId], references: [id])
   isFoundation  Boolean             @default(false)
   shades        FoundationShade[]
-  price         Int // FCFA
+  price         Int // prix public FCFA — écrit uniquement par GESTIONNAIRE/ADMIN
+  costPrice     Int? // prix de cession déclaré par le partenaire (ce qu'il touche par unité)
   compareAt     Int? // prix barré
   saleUnit      String // tas, kg, sachet, pièce, botte…
   unitWeightG   Int? // pour convertir les quantités des plats
@@ -302,6 +354,17 @@ model Product {
   seasonMonths  Int[]               @default([]) // 1..12
   isFeatured    Boolean             @default(false)
   isActive      Boolean             @default(true)
+
+  // Modération : une fiche proposée par un partenaire n'est publique qu'après validation
+  status         ProductStatus @default(PUBLIE)
+  submittedById  String? // partenaire ou agent qui a proposé la fiche
+  submittedBy    User?         @relation("ProductSubmitter", fields: [submittedById], references: [id])
+  submittedAt    DateTime?
+  reviewedById   String?
+  reviewedBy     User?         @relation("ProductReviewer", fields: [reviewedById], references: [id])
+  reviewedAt     DateTime?
+  reviewNote     String? // motif de refus
+
   images        String[]
   audioWo       String?
   genderTarget  Gender? // beauté : F, M ou null (mixte)
@@ -317,6 +380,7 @@ model Product {
   updatedAt     DateTime            @updatedAt
 
   @@index([universe, categoryId])
+  @@index([status, partnerId])
 }
 
 model Dish {
@@ -405,9 +469,10 @@ model OrderItem {
   order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   productId String
   product   Product @relation(fields: [productId], references: [id])
-  name      String // copie au moment de la commande
-  unitPrice Int
-  quantity  Int
+  name          String // copie au moment de la commande
+  unitPrice     Int // prix public payé par le client
+  unitCostPrice Int? // prix de cession figé : base du reversement au partenaire
+  quantity      Int
   dishId    String?
   dish      Dish?   @relation(fields: [dishId], references: [id])
   skinAnalysisId String?

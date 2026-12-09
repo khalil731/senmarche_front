@@ -19,8 +19,11 @@ import {
   PrismaClient,
   type DeliveryAvailability,
   type PaymentProvider,
+  type PartnerSource,
+  type PartnerStatus,
   type PartnerType,
 } from '../src/generated/prisma/client';
+import { assertFcfa } from '../src/lib/money';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -97,7 +100,9 @@ type PartenairesFile = {
     gieNumber?: string;
     gieMembers?: number;
     story?: string;
-    commission: number;
+    tauxMarge: number;
+    source: string;
+    statut: string;
     produits: string[];
   }[];
 };
@@ -300,10 +305,12 @@ async function seedPartenaires(data: PartenairesFile) {
       gieNumber: partenaire.gieNumber ?? null,
       gieMembers: partenaire.gieMembers ?? null,
       story: partenaire.story ?? null,
-      commission: partenaire.commission,
-      // Exemples fictifs : jamais publiés tant qu'un admin n'a pas validé
-      // de vrais partenaires (cahier des charges § 4 bis.3).
-      approved: false,
+      marginRate: partenaire.tauxMarge,
+      source: partenaire.source as PartnerSource,
+      // Exemples fictifs : aucun n'est VALIDE, donc aucun produit de partenaire
+      // n'est publiable tant qu'un admin n'a pas instruit le dossier
+      // (cahier des charges § 4 bis, voies A et B).
+      status: partenaire.statut as PartnerStatus,
     };
 
     const cree = await prisma.partner.upsert({
@@ -312,13 +319,33 @@ async function seedPartenaires(data: PartenairesFile) {
       create: { id: partenaire.slug, ...champs },
     });
 
-    await prisma.product.updateMany({
-      where: { id: { in: partenaire.produits } },
-      data: { partnerId: cree.id },
-    });
+    // Prix de cession de départ : on remonte depuis le prix public indicatif et
+    // la marge du partenaire. À remplacer par les prix déclarés par le partenaire.
+    for (const produitId of partenaire.produits) {
+      const produit = await prisma.product.findUnique({
+        where: { id: produitId },
+        select: { price: true },
+      });
+      if (!produit) continue;
+
+      await prisma.product.update({
+        where: { id: produitId },
+        data: {
+          partnerId: cree.id,
+          costPrice: assertFcfa(Math.round(produit.price / (1 + partenaire.tauxMarge / 100))),
+        },
+      });
+    }
   }
 
-  console.log(`  partenaires : ${data.partenaires.length} (exemples, non validés)`);
+  const parStatut = data.partenaires.reduce<Record<string, number>>((acc, p) => {
+    acc[p.statut] = (acc[p.statut] ?? 0) + 1;
+    return acc;
+  }, {});
+  const detail = Object.entries(parStatut)
+    .map(([statut, n]) => `${n} ${statut}`)
+    .join(', ');
+  console.log(`  partenaires : ${data.partenaires.length} exemples (${detail})`);
 }
 
 async function main() {

@@ -20,7 +20,12 @@ Propositions en plus de la demande initiale. **Priorité** : MVP = à faire dans
 
 | Idée | Pourquoi | Priorité |
 |---|---|---|
+| **Inscription en ligne libre** des vendeuses et des GIE, avec validation Sen Marché avant publication | On ne grandit pas au rythme d'un seul agent terrain ; les GIE structurés savent remplir un formulaire | MVP |
+| **Prix de cession plutôt que commission** : le partenaire déclare ce qu'il veut toucher, Sen Marché ajoute sa marge | Beaucoup plus clair pour une vendeuse qu'un pourcentage ; elle sait d'avance son gain et le prix public peut bouger sans la léser | MVP |
+| **Contrat accepté en ligne** (résumé à l'écran + audio wolof, horodaté, versionné) | Preuve du modèle partenariat sans papier, et argument de sérieux | MVP |
+| **Délai de réponse annoncé** (« réponse sous 72 h ») + SMS à chaque étape du dossier | Une vendeuse qui n'a pas de nouvelles pense qu'on l'a oubliée et ne revient pas | MVP |
 | **Agent terrain** qui gère les vendeuses sans compte (prix, stocks, photos) | La plupart ne vont pas utiliser un tableau de bord | MVP |
+| **Parrainage entre partenaires** (« Awa fait venir sa voisine ») avec bonus de marge réduite | Le recrutement le moins cher et le plus crédible, c'est le bouche-à-oreille du marché | V2 |
 | **Badge et page partenaire** (« Achète chez Awa, marché Castors ») | Confiance, émotion, différence avec Jumia/Auchan | MVP |
 | **Commission réduite pour les GIE de femmes** | Impact social, argument de communication et de partenariat (ONG, bailleurs) | MVP |
 | **Reversement rapide par Wave** (après chaque livraison) | Les vendeuses ont besoin de liquidités tous les jours ; c'est l'argument qui convainc | MVP |

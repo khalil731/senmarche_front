@@ -8,7 +8,9 @@
 ## 1. Où on va
 
 Un MVP **en ligne, payant, utilisable** sur Dakar en 1 mois :
-univers Marché + univers Beauté, « Je cuisine… » avec 15 plats, **partenaires locaux (vendeuses des marchés et GIE)**, **conseiller teint (version 1)**, paiement Wave + Orange Money, fidélité, carte du Sénégal, dashboard admin, PWA installable.
+univers Marché + univers Beauté, « Je cuisine… » avec 15 plats, **partenaires locaux (vendeuses des marchés et GIE), qui peuvent s'inscrire eux-mêmes sur le site**, **conseiller teint (version 1)**, paiement Wave + Orange Money, fidélité, carte du Sénégal, dashboard admin, PWA installable.
+
+> **Modèle à garder en tête partout** : les vendeuses et les GIE vendent **en partenariat avec Sen Marché**, pas en direct au client. Sen Marché référence, fixe le prix public, encaisse, livre, assure le service client, puis reverse au partenaire son prix de cession. Ce n'est pas une marketplace ouverte (voir `01_CAHIER_DES_CHARGES.md` § 4 bis).
 
 ## 2. Vue d'ensemble
 
@@ -17,7 +19,7 @@ univers Marché + univers Beauté, « Je cuisine… » avec 15 plats, **partenai
 | **Sprint 0 — Fondations** | 8 → 9 déc. | Cadrage, comptes marchands, maquettes clés, socle technique | Repo, base de données, design system, déploiement « Hello Sen Marché » |
 | **Sprint 1 — Catalogue & identité** | 10 → 16 déc. | Vitrine magnifique : accueil animé, univers, produits, plats, recherche | Site navigable (sans achat) sur téléphone et ordinateur |
 | **Sprint 2 — Compte, panier, paiement** | 17 → 23 déc. | Inscription OTP, genre/thème, adresse + carte, panier, Wave + OM | Première vraie commande payée en sandbox |
-| **Sprint 3 — Admin & fidélité** | 24 → 30 déc. | Dashboard admin, rôles, commandes, livreurs, partenaires & GIE, points Teranga | Admin gère tout le cycle d'une commande |
+| **Sprint 3 — Admin, partenaires & fidélité** | 24 → 30 déc. | Dashboard admin, rôles, commandes, livreurs, **auto-inscription des vendeuses et GIE + instruction des dossiers**, points Teranga | Admin gère tout le cycle d'une commande ; une vendeuse s'inscrit seule et vend |
 | **Sprint 4 — Finitions & lancement** | 31 déc. → 6 janv. | Conseiller teint v1, accessibilité (audio wolof), PWA, perf, tests terrain, contenu final, passage en production | Bêta publique le 7 janvier |
 | **Après lancement** | Janv. → mars 2027 | Mesure, corrections, phase 2 | Voir § 8 |
 
@@ -31,7 +33,8 @@ Ces actions ne dépendent pas du code et prennent du temps — elles bloquent la
 4. **Fournisseur SMS** pour les codes OTP.
 5. **Photos des produits et des plats** (voir `07_SOURCES_DE_DONNEES_ET_IMAGES.md`).
 6. **Enregistrements audio wolof** (≈ 150 courtes phrases/mots).
-7. **Premiers partenaires** : 3 à 5 vendeuses de marché (ex. Castors, Tilène) + 1 à 2 **GIE** (transformation de céréales, jus, cosmétiques naturels), avec prix, photos et contrat d'une page.
+7. **Premiers partenaires** : 3 à 5 vendeuses de marché (ex. Castors, Tilène) + 1 à 2 **GIE** (transformation de céréales, jus, cosmétiques naturels), avec prix de cession, photos et contrat d'une page.
+7 bis. **Contrat partenaire v1 à rédiger** (une page, version numérotée) : dépôt-vente, prix de cession, marge Sen Marché, délai de préparation, qualité/fraîcheur, interdiction de la vente directe au client, droit à l'image et au nom, reversement Wave/OM. C'est ce texte qui sera affiché et accepté en ligne à l'inscription (tâche 3.15) — il bloque la mise en ligne de l'auto-inscription.
 8. **Nuancier des fonds de teint** : choisir 2 à 3 marques disponibles à Dakar qui couvrent bien les teints foncés, acheter un testeur de chaque teinte et mesurer leur couleur (voir `04_ARCHITECTURE_TECHNIQUE.md` § 10).
 9. **Déclaration à la CDP** (Commission de protection des données personnelles).
 
@@ -73,7 +76,7 @@ Détail dans `07_SOURCES_DE_DONNEES_ET_IMAGES.md`. Résumé :
 - Produits et prix : relevés terrain chez les vendeurs partenaires (Castors, Tilène, Thiaroye, Kermel, Sandaga…).
 - Carte : limites administratives OCHA (HDX, COD-AB Sénégal) — 14 régions, 46 départements.
 - Saisonnalité : calendrier fourni dans `data/produits-marche.json`, à confirmer avec les vendeurs.
-- Partenaires et GIE : fiche d'inscription remplie par l'agent (modèle dans `data/partenaires-exemple.json`).
+- Partenaires et GIE : fiche d'inscription remplie en ligne par le vendeur lui-même ou par l'agent (modèle dans `data/partenaires-exemple.json`).
 - Fonds de teint : nuancier mesuré par Sen Marché (valeurs de couleur de chaque teinte vendue).
 
 ## 7. Risques et parades
@@ -86,7 +89,10 @@ Détail dans `07_SOURCES_DE_DONNEES_ET_IMAGES.md`. Résumé :
 | Délai d'1 mois serré | Moyenne | Haut | Périmètre MVP strict ; tout le reste en phase 2 |
 | Conseiller teint imprécis sur peaux foncées | Moyenne | Haut | Réglage sur des teints foncés réels, feuille blanche de calibration, garantie « Bonne teinte » (échange) |
 | Le client lit la teinte sur le produit reçu et rachète ailleurs | Moyenne | Faible | Il a déjà acheté chez nous ; on le fidélise avec les points, le réassort en 1 clic et le prix |
-| Vendeuses peu à l'aise avec le numérique | Haute | Moyen | Commandes par SMS / WhatsApp vocal, l'agent met à jour prix et stocks |
+| Vendeuses peu à l'aise avec le numérique | Haute | Moyen | Commandes par SMS / WhatsApp vocal, l'agent met à jour prix et stocks ; l'inscription en ligne reste facultative et guidée (une question par écran, audio wolof) |
+| Demandes d'inscription en ligne de mauvaise qualité ou fantaisistes | Haute | Moyen | Aucune publication sans validation : appel systématique, visite de l'étal si besoin, refus motivé ; limitation de débit sur le formulaire |
+| Partenaire qui tente de vendre en direct au client (contournement) | Moyenne | Moyen | Aucune coordonnée échangée entre client et partenaire, clause du contrat, suspension avec dépublication des produits |
+| Afflux de partenaires non géré (dossiers en attente qui s'accumulent) | Moyenne | Moyen | File d'instruction avec délai annoncé au vendeur (« réponse sous 72 h »), inscription des vendeuses prioritaires par l'agent en parallèle |
 | Retards de préparation chez les partenaires | Moyenne | Moyen | Tournées de collecte fixes, stock tampon pour les produits secs, note de fiabilité par partenaire |
 | Animations qui ralentissent les petits téléphones | Moyenne | Haut | Animations GPU uniquement, « mode léger » auto, tests sur Android d'entrée de gamme |
 | Fraude / faux paiements | Faible | Haut | Vérification serveur du statut + signature webhook ; jamais se fier au retour navigateur |
@@ -96,7 +102,7 @@ Détail dans `07_SOURCES_DE_DONNEES_ET_IMAGES.md`. Résumé :
 
 1. Livraison dans d'autres régions (Thiès, Mbour, Saint-Louis…), activées région par région sur la carte.
 2. Abonnement « panier de la semaine ».
-3. Espace vendeur complet (marketplace).
+3. Espace vendeur complet, puis éventuellement vraie marketplace (publication immédiate, vendeur maître de son prix) — décision à prendre au vu du cadre juridique et fiscal, le MVP reste en partenariat / dépôt-vente.
 4. Commande par WhatsApp / message vocal.
 5. Application mobile (Capacitor ou React Native) si besoin.
 6. Free Money, carte bancaire.
@@ -113,4 +119,6 @@ Détail dans `07_SOURCES_DE_DONNEES_ET_IMAGES.md`. Résumé :
 - Nombre de commandes passées via « Je cuisine… »
 - Note moyenne des avis (> 4,3/5)
 - Nombre de partenaires actifs (vendeuses + GIE) et part des ventes qui leur revient
+- Demandes d'inscription en ligne reçues, taux de validation, délai moyen d'instruction (cible < 72 h)
+- Délai moyen entre la validation d'un partenaire et son premier produit publié
 - Conseiller teint : taux analyse → achat (> 25 %) et taux d'échange « Bonne teinte » (< 10 %)

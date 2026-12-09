@@ -1,5 +1,7 @@
 {
-  "note": "Modèle de fiche partenaire remplie par l'agent terrain. Exemples FICTIFS à remplacer par les vrais partenaires.",
+  "note": "Modèle de fiche partenaire, remplie en ligne par le vendeur lui-même (source AUTO_INSCRIPTION) ou par l'agent terrain (source AGENT). Exemples FICTIFS à remplacer par les vrais partenaires.",
+  "modele": "Dépôt-vente : le partenaire déclare son prix de cession (ce qu'il touche), Sen Marché ajoute sa marge, vend au client en son propre nom, encaisse, livre, puis reverse. Le partenaire ne vend jamais en direct au client.",
+  "statuts": "BROUILLON → EN_ATTENTE_VALIDATION → COMPLEMENT_DEMANDE → VALIDE | REFUSE | SUSPENDU. Aucun produit publié tant que le partenaire n'est pas VALIDE.",
   "partenaires": [
     {
       "slug": "awa-castors",
@@ -12,7 +14,9 @@
       "market": "Marché Castors",
       "regionId": "SN-DK",
       "story": "Vend des légumes des Niayes au marché Castors depuis 15 ans.",
-      "commission": 8,
+      "tauxMarge": 8,
+      "source": "AGENT",
+      "statut": "EN_ATTENTE_VALIDATION",
       "produits": ["tomate", "oignon", "carotte", "chou", "jaxatu", "piment"]
     },
     {
@@ -28,7 +32,9 @@
       "gieNumber": "À renseigner",
       "gieMembers": 25,
       "story": "Groupement de femmes qui transforment le mil et les fruits locaux.",
-      "commission": 5,
+      "tauxMarge": 5,
+      "source": "AUTO_INSCRIPTION",
+      "statut": "EN_ATTENTE_VALIDATION",
       "produits": ["mil-arraw", "mil-thiere", "mil-sankhal", "bissap", "bouye"]
     },
     {
@@ -41,16 +47,26 @@
       "regionId": "SN-DK",
       "gieMembers": 12,
       "story": "Savons, beurre de karité et huiles fabriqués à la main.",
-      "commission": 5,
+      "tauxMarge": 5,
+      "source": "AUTO_INSCRIPTION",
+      "statut": "BROUILLON",
       "produits": []
     }
   ],
-  "contratUnePage": [
-    "Prix fixés avec le partenaire, mis à jour par l'agent (prix du jour pour le frais)",
-    "Commission Sen Marché (%) prélevée sur chaque vente",
-    "Reversement par Wave ou Orange Money (chaque semaine ou après livraison)",
-    "Qualité et fraîcheur : produit refusé = remplacé ou non payé",
-    "Délai de préparation avant le passage du collecteur",
-    "Accord pour l'utilisation des photos et du nom sur Sen Marché"
-  ]
+  "contratUnePage": {
+    "version": "v1-brouillon",
+    "aFaire": "Texte juridique à faire valider avant la mise en ligne de l'auto-inscription (tâche 3.15 du backlog). C'est ce contenu qui sera affiché et lu en audio wolof au moment de l'acceptation.",
+    "clauses": [
+      "Dépôt-vente : Sen Marché vend les produits en son nom ; le partenaire ne vend pas directement au client",
+      "Prix de cession déclaré par le partenaire (prix du jour pour le frais), prix public fixé par Sen Marché",
+      "Marge Sen Marché (%) ajoutée au prix de cession, convenue à l'inscription",
+      "Reversement du prix de cession × quantité livrée, par Wave ou Orange Money (chaque semaine ou après livraison)",
+      "Aucune publication de produit sans validation de Sen Marché",
+      "Qualité et fraîcheur : produit refusé = remplacé ou non payé",
+      "Délai de préparation avant le passage du collecteur",
+      "Pas de démarchage des clients Sen Marché hors de la plateforme (motif de suspension)",
+      "Accord pour l'utilisation des photos et du nom sur Sen Marché",
+      "Résiliation possible de part et d'autre, sans frais, après règlement des ventes en cours"
+    ]
+  }
 }
