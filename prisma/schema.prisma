@@ -1,0 +1,547 @@
+// SEN MARCHÉ — schéma de données (Prisma / PostgreSQL)
+// Tous les montants sont en FCFA entiers (Int).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENT
+  VENDEUR
+  AGENT
+  LIVREUR
+  GESTIONNAIRE
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum Gender {
+  F
+  M
+  X
+}
+
+enum Locale {
+  fr
+  wo
+}
+
+enum Universe {
+  MARCHE
+  BEAUTE
+}
+
+enum OrderStatus {
+  EN_ATTENTE_PAIEMENT
+  PAYEE
+  EN_PREPARATION
+  EN_LIVRAISON
+  LIVREE
+  ANNULEE
+  REMBOURSEE
+}
+
+enum PaymentProvider {
+  WAVE
+  ORANGE_MONEY
+  AGREGATEUR
+}
+
+enum PaymentStatus {
+  INITIE
+  SUCCES
+  ECHEC
+  EXPIRE
+  REMBOURSE
+}
+
+enum PartnerType {
+  VENDEUSE_MARCHE
+  GIE
+  PRODUCTEUR
+  BOUTIQUE
+}
+
+enum PayoutStatus {
+  A_PAYER
+  PAYE
+  ECHEC
+}
+
+enum Undertone {
+  CHAUD
+  NEUTRE
+  FROID
+  OLIVE
+}
+
+enum SkinDepth {
+  TRES_CLAIR
+  CLAIR
+  MOYEN
+  MAT
+  FONCE
+  TRES_FONCE
+}
+
+enum LoyaltyTier {
+  BRONZE
+  ARGENT
+  OR
+  DIAMANT
+}
+
+enum DeliveryAvailability {
+  AVAILABLE
+  SOON
+  LATER
+}
+
+model User {
+  id            String       @id @default(cuid())
+  phone         String       @unique // +221XXXXXXXXX
+  phoneVerified Boolean      @default(false)
+  email         String?      @unique
+  firstName     String?
+  lastName      String?
+  gender        Gender       @default(X)
+  locale        Locale       @default(fr)
+  largeText     Boolean      @default(false)
+  roles         Role[]       @default([CLIENT])
+  isBlocked     Boolean      @default(false)
+  birthday      DateTime?
+  referralCode  String       @unique @default(cuid())
+  referredById  String?
+  referredBy    User?        @relation("Referral", fields: [referredById], references: [id])
+  referrals     User[]       @relation("Referral")
+  addresses     Address[]
+  orders        Order[]      @relation("CustomerOrders")
+  deliveries    Order[]      @relation("CourierOrders")
+  partner       Partner?      @relation("PartnerAccount")
+  managedPartners Partner[]   @relation("PartnerAgent")
+  skinAnalyses  SkinAnalysis[]
+  loyalty       LoyaltyAccount?
+  reviews       Review[]
+  favorites     Favorite[]
+  cart          Cart?
+  auditLogs     AuditLog[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Region {
+  id           String               @id // ex: SN-DK
+  slug         String               @unique
+  name         String
+  capital      String
+  availability DeliveryAvailability @default(LATER)
+  zones        DeliveryZone[]
+  addresses    Address[]
+}
+
+model DeliveryZone {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  regionId  String
+  region    Region    @relation(fields: [regionId], references: [id])
+  fee       Int
+  minOrder  Int       @default(2000)
+  etaHours  Int       @default(3)
+  active    Boolean   @default(true)
+  addresses Address[]
+}
+
+model Address {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String        @default("Maison")
+  regionId  String
+  region    Region        @relation(fields: [regionId], references: [id])
+  zoneId    String?
+  zone      DeliveryZone? @relation(fields: [zoneId], references: [id])
+  district  String // quartier
+  landmark  String? // repère : "derrière la mosquée…"
+  lat       Float?
+  lng       Float?
+  isDefault Boolean       @default(false)
+  orders    Order[]
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  name      String
+  nameWo    String?
+  universe  Universe
+  icon      String?
+  image     String?
+  parentId  String?
+  parent    Category?  @relation("Sub", fields: [parentId], references: [id])
+  children  Category[] @relation("Sub")
+  sortOrder Int        @default(0)
+  products  Product[]
+}
+
+// Vendeuses des marchés, GIE, producteurs, boutiques
+model Partner {
+  id             String       @id @default(cuid())
+  slug           String       @unique
+  type           PartnerType
+  name           String // nom de la vendeuse ou du GIE
+  contactName    String?
+  phone          String
+  payoutPhone    String? // numéro Wave / Orange Money pour les reversements
+  payoutProvider PaymentProvider?
+  market         String? // ex: Marché Castors
+  regionId       String?
+  gieNumber      String? // immatriculation du GIE
+  gieMembers     Int?
+  story          String? // petite histoire affichée sur la page partenaire
+  photo          String?
+  commission     Int          @default(10) // %
+  reliability    Float        @default(5) // note interne 0..5
+  approved       Boolean      @default(false)
+  userId         String?      @unique // compte VENDEUR facultatif
+  user           User?        @relation("PartnerAccount", fields: [userId], references: [id])
+  agentId        String? // agent terrain qui gère le partenaire
+  agent          User?        @relation("PartnerAgent", fields: [agentId], references: [id])
+  products       Product[]
+  partnerOrders  PartnerOrder[]
+  payouts        Payout[]
+  createdAt      DateTime     @default(now())
+}
+
+model PartnerOrder {
+  id         String    @id @default(cuid())
+  orderId    String
+  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  partnerId  String
+  partner    Partner   @relation(fields: [partnerId], references: [id])
+  amount     Int // total des articles de ce partenaire
+  commission Int
+  readyAt    DateTime?
+  collectedAt DateTime?
+  payoutId   String?
+  payout     Payout?   @relation(fields: [payoutId], references: [id])
+}
+
+model Payout {
+  id            String         @id @default(cuid())
+  partnerId     String
+  partner       Partner        @relation(fields: [partnerId], references: [id])
+  amount        Int
+  status        PayoutStatus   @default(A_PAYER)
+  provider      PaymentProvider?
+  providerRef   String?
+  partnerOrders PartnerOrder[]
+  paidAt        DateTime?
+  createdAt     DateTime       @default(now())
+}
+
+// Nuancier maison : une ligne par teinte de fond de teint vendue
+model FoundationShade {
+  id         String     @id @default(cuid())
+  productId  String
+  product    Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  shadeName  String // ex: "530 Warm Ebony" — JAMAIS exposé avant paiement
+  sku        String     @unique
+  labL       Float
+  labA       Float
+  labB       Float
+  depth      SkinDepth
+  undertone  Undertone
+  stock      Int        @default(0)
+  active     Boolean    @default(true)
+  orderItems OrderItem[]
+}
+
+// Résultat d'une analyse (la photo n'est jamais stockée)
+model SkinAnalysis {
+  id          String     @id @default(cuid())
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  labL        Float
+  labA        Float
+  labB        Float
+  depth       SkinDepth
+  undertone   Undertone
+  confidence  Float // 0..1
+  calibrated  Boolean    @default(false) // feuille blanche détectée
+  consent     Boolean
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+  createdAt   DateTime   @default(now())
+}
+
+model Product {
+  id            String              @id @default(cuid())
+  slug          String              @unique
+  name          String
+  nameWo        String?
+  description   String?
+  universe      Universe
+  categoryId    String
+  category      Category            @relation(fields: [categoryId], references: [id])
+  partnerId     String?
+  partner       Partner?            @relation(fields: [partnerId], references: [id])
+  isFoundation  Boolean             @default(false)
+  shades        FoundationShade[]
+  price         Int // FCFA
+  compareAt     Int? // prix barré
+  saleUnit      String // tas, kg, sachet, pièce, botte…
+  unitWeightG   Int? // pour convertir les quantités des plats
+  stock         Int                 @default(0)
+  isLocal       Boolean             @default(true)
+  seasonMonths  Int[]               @default([]) // 1..12
+  isFeatured    Boolean             @default(false)
+  isActive      Boolean             @default(true)
+  images        String[]
+  audioWo       String?
+  genderTarget  Gender? // beauté : F, M ou null (mixte)
+  ratingAvg     Float               @default(0)
+  ratingCount   Int                 @default(0)
+  ingredients   DishIngredient[]
+  orderItems    OrderItem[]
+  cartItems     CartItem[]
+  reviews       Review[]
+  favorites     Favorite[]
+  flashSales    FlashSaleItem[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  @@index([universe, categoryId])
+}
+
+model Dish {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  nameWo      String?
+  description String?
+  prepMinutes Int
+  budgetLevel String // economique | moyen
+  image       String?
+  audioWo     String?
+  tags        String[]
+  isActive    Boolean          @default(true)
+  ingredients DishIngredient[]
+  orders      OrderItem[]
+}
+
+model DishIngredient {
+  id               String   @id @default(cuid())
+  dishId           String
+  dish             Dish     @relation(fields: [dishId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product  @relation(fields: [productId], references: [id])
+  qtyPerPerson     Float
+  unit             String // g, ml, pièce
+  optional         Boolean  @default(false)
+  substituteSlugs  String[] @default([])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  dishSlug  String? // ajouté via "Je cuisine…"
+  skinAnalysisId String? // fond de teint "teinte choisie pour toi"
+  skinAnalysis   SkinAnalysis? @relation(fields: [skinAnalysisId], references: [id])
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  number         String      @unique // SM-2601-000123
+  customerId     String
+  customer       User        @relation("CustomerOrders", fields: [customerId], references: [id])
+  addressId      String
+  address        Address     @relation(fields: [addressId], references: [id])
+  courierId      String?
+  courier        User?       @relation("CourierOrders", fields: [courierId], references: [id])
+  status         OrderStatus @default(EN_ATTENTE_PAIEMENT)
+  subtotal       Int
+  deliveryFee    Int
+  discount       Int         @default(0)
+  pointsUsed     Int         @default(0)
+  total          Int
+  slot           String? // matin | midi | soir
+  deliveryCode   String // code 4 chiffres
+  promoCodeId    String?
+  promoCode      PromoCode?  @relation(fields: [promoCodeId], references: [id])
+  items          OrderItem[]
+  payments       Payment[]
+  statusHistory  OrderStatusEvent[]
+  partnerOrders  PartnerOrder[]
+  expiresAt      DateTime // annulation auto si non payée
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  name      String // copie au moment de la commande
+  unitPrice Int
+  quantity  Int
+  dishId    String?
+  dish      Dish?   @relation(fields: [dishId], references: [id])
+  skinAnalysisId String?
+  skinAnalysis   SkinAnalysis?    @relation(fields: [skinAnalysisId], references: [id])
+  shadeId        String? // choisi par le serveur au paiement, révélé ensuite
+  shade          FoundationShade? @relation(fields: [shadeId], references: [id])
+  shadeExchanged Boolean @default(false) // garantie "Bonne teinte"
+}
+
+model OrderStatusEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  byUserId  String?
+  note      String?
+  createdAt DateTime    @default(now())
+}
+
+model Payment {
+  id              String          @id @default(cuid())
+  orderId         String
+  order           Order           @relation(fields: [orderId], references: [id])
+  provider        PaymentProvider
+  status          PaymentStatus   @default(INITIE)
+  amount          Int
+  providerRef     String?         @unique // id session Wave / OM
+  checkoutUrl     String?
+  rawPayload      Json?
+  verifiedAt      DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model LoyaltyAccount {
+  id           String              @id @default(cuid())
+  userId       String              @unique
+  user         User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  balance      Int                 @default(0)
+  points12m    Int                 @default(0) // pour le niveau
+  tier         LoyaltyTier         @default(BRONZE)
+  transactions LoyaltyTransaction[]
+}
+
+model LoyaltyTransaction {
+  id        String         @id @default(cuid())
+  accountId String
+  account   LoyaltyAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  points    Int // + gain / - utilisation
+  reason    String // COMMANDE | PREMIERE_COMMANDE | AVIS | PARRAINAGE | ANNIVERSAIRE | UTILISATION | CADEAU_ADMIN
+  orderId   String?
+  createdAt DateTime       @default(now())
+}
+
+model PromoCode {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  percentOff  Int?
+  amountOff   Int?
+  minOrder    Int       @default(0)
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  tierOnly    LoyaltyTier?
+  userId      String? // promo ciblée
+  startsAt    DateTime
+  endsAt      DateTime
+  active      Boolean   @default(true)
+  orders      Order[]
+}
+
+model FlashSale {
+  id       String          @id @default(cuid())
+  title    String
+  startsAt DateTime
+  endsAt   DateTime
+  items    FlashSaleItem[]
+}
+
+model FlashSaleItem {
+  id          String    @id @default(cuid())
+  flashSaleId String
+  flashSale   FlashSale @relation(fields: [flashSaleId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product   @relation(fields: [productId], references: [id])
+  salePrice   Int
+  stockLimit  Int?
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  rating    Int // 1..5
+  comment   String?
+  photos    String[]
+  approved  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Favorite {
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+}
+
+model Banner {
+  id       String   @id @default(cuid())
+  title    String
+  image    String
+  link     String?
+  universe Universe?
+  active   Boolean  @default(true)
+  sort     Int      @default(0)
+}
+
+model Setting {
+  key   String @id // ex: loyalty.pointsPer100, loyalty.pointValueFcfa
+  value Json
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  createdAt DateTime @default(now())
+}

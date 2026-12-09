@@ -1,0 +1,56 @@
+{
+  "note": "Modèle de fiche partenaire remplie par l'agent terrain. Exemples FICTIFS à remplacer par les vrais partenaires.",
+  "partenaires": [
+    {
+      "slug": "awa-castors",
+      "type": "VENDEUSE_MARCHE",
+      "name": "Awa — légumes frais",
+      "contactName": "Awa (exemple)",
+      "phone": "+22177XXXXXXX",
+      "payoutProvider": "WAVE",
+      "payoutPhone": "+22177XXXXXXX",
+      "market": "Marché Castors",
+      "regionId": "SN-DK",
+      "story": "Vend des légumes des Niayes au marché Castors depuis 15 ans.",
+      "commission": 8,
+      "produits": ["tomate", "oignon", "carotte", "chou", "jaxatu", "piment"]
+    },
+    {
+      "slug": "gie-femmes-transformatrices-thies",
+      "type": "GIE",
+      "name": "GIE des femmes transformatrices (exemple)",
+      "contactName": "Présidente du GIE",
+      "phone": "+22178XXXXXXX",
+      "payoutProvider": "ORANGE_MONEY",
+      "payoutPhone": "+22178XXXXXXX",
+      "market": null,
+      "regionId": "SN-TH",
+      "gieNumber": "À renseigner",
+      "gieMembers": 25,
+      "story": "Groupement de femmes qui transforment le mil et les fruits locaux.",
+      "commission": 5,
+      "produits": ["mil-arraw", "mil-thiere", "mil-sankhal", "bissap", "bouye"]
+    },
+    {
+      "slug": "gie-karite-cosmetiques-naturels",
+      "type": "GIE",
+      "name": "GIE cosmétiques naturels (exemple)",
+      "phone": "+22176XXXXXXX",
+      "payoutProvider": "WAVE",
+      "payoutPhone": "+22176XXXXXXX",
+      "regionId": "SN-DK",
+      "gieMembers": 12,
+      "story": "Savons, beurre de karité et huiles fabriqués à la main.",
+      "commission": 5,
+      "produits": []
+    }
+  ],
+  "contratUnePage": [
+    "Prix fixés avec le partenaire, mis à jour par l'agent (prix du jour pour le frais)",
+    "Commission Sen Marché (%) prélevée sur chaque vente",
+    "Reversement par Wave ou Orange Money (chaque semaine ou après livraison)",
+    "Qualité et fraîcheur : produit refusé = remplacé ou non payé",
+    "Délai de préparation avant le passage du collecteur",
+    "Accord pour l'utilisation des photos et du nom sur Sen Marché"
+  ]
+}

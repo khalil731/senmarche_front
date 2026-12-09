@@ -1,0 +1,1135 @@
+{
+  "note": "Prix = fourchettes INDICATIVES à remplacer par les relevés des vendeurs partenaires. nomWolof null = à compléter par un locuteur.",
+  "categories": [
+    {
+      "id": "fruits-legumes",
+      "nom": "Fruits & Légumes",
+      "univers": "marche"
+    },
+    {
+      "id": "fruits",
+      "nom": "Fruits",
+      "univers": "marche",
+      "parent": "fruits-legumes"
+    },
+    {
+      "id": "produits-locaux",
+      "nom": "Produits locaux",
+      "univers": "marche"
+    },
+    {
+      "id": "poissons-viandes",
+      "nom": "Poissons & Viandes",
+      "univers": "marche"
+    },
+    {
+      "id": "epicerie",
+      "nom": "Épicerie & condiments",
+      "univers": "marche"
+    }
+  ],
+  "produits": [
+    {
+      "id": "tomate",
+      "slug": "tomate",
+      "nom": "Tomate fraîche",
+      "nomWolof": "tamaate",
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/tomate.jpg",
+      "audio": "audio/wo/tomate.mp3"
+    },
+    {
+      "id": "oignon",
+      "slug": "oignon",
+      "nom": "Oignon",
+      "nomWolof": "soble",
+      "categorie": "fruits-legumes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        500,
+        900
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/oignon.jpg",
+      "audio": "audio/wo/oignon.mp3"
+    },
+    {
+      "id": "carotte",
+      "slug": "carotte",
+      "nom": "Carotte",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/carotte.jpg",
+      "audio": "audio/wo/carotte.mp3"
+    },
+    {
+      "id": "chou",
+      "slug": "chou",
+      "nom": "Chou",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "pièce",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        300,
+        700
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/chou.jpg",
+      "audio": "audio/wo/chou.mp3"
+    },
+    {
+      "id": "manioc",
+      "slug": "manioc",
+      "nom": "Manioc",
+      "nomWolof": "ñambi",
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/manioc.jpg",
+      "audio": "audio/wo/manioc.mp3"
+    },
+    {
+      "id": "navet",
+      "slug": "navet",
+      "nom": "Navet",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        200,
+        400
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/navet.jpg",
+      "audio": "audio/wo/navet.mp3"
+    },
+    {
+      "id": "aubergine",
+      "slug": "aubergine",
+      "nom": "Aubergine",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        200,
+        400
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/aubergine.jpg",
+      "audio": "audio/wo/aubergine.mp3"
+    },
+    {
+      "id": "jaxatu",
+      "slug": "jaxatu",
+      "nom": "Aubergine amère (jaxatu)",
+      "nomWolof": "jaxatu",
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 400,
+      "prixIndicatifFCFA": [
+        200,
+        400
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/jaxatu.jpg",
+      "audio": "audio/wo/jaxatu.mp3"
+    },
+    {
+      "id": "gombo",
+      "slug": "gombo",
+      "nom": "Gombo",
+      "nomWolof": "kànja",
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 300,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/gombo.jpg",
+      "audio": "audio/wo/gombo.mp3"
+    },
+    {
+      "id": "patate-douce",
+      "slug": "patate-douce",
+      "nom": "Patate douce",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/patate-douce.jpg",
+      "audio": "audio/wo/patate-douce.mp3"
+    },
+    {
+      "id": "pomme-de-terre",
+      "slug": "pomme-de-terre",
+      "nom": "Pomme de terre",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        500,
+        800
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/pomme-de-terre.jpg",
+      "audio": "audio/wo/pomme-de-terre.mp3"
+    },
+    {
+      "id": "piment",
+      "slug": "piment",
+      "nom": "Piment frais",
+      "nomWolof": "kaani",
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/piment.jpg",
+      "audio": "audio/wo/piment.mp3"
+    },
+    {
+      "id": "poivron",
+      "slug": "poivron",
+      "nom": "Poivron",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 300,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/poivron.jpg",
+      "audio": "audio/wo/poivron.mp3"
+    },
+    {
+      "id": "citron",
+      "slug": "citron",
+      "nom": "Citron vert",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 300,
+      "prixIndicatifFCFA": [
+        100,
+        300
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/citron.jpg",
+      "audio": "audio/wo/citron.mp3"
+    },
+    {
+      "id": "ail",
+      "slug": "ail",
+      "nom": "Ail",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "tas",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        100,
+        300
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/ail.jpg",
+      "audio": "audio/wo/ail.mp3"
+    },
+    {
+      "id": "persil",
+      "slug": "persil",
+      "nom": "Persil",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "botte",
+      "poidsUniteG": 50,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/persil.jpg",
+      "audio": "audio/wo/persil.mp3"
+    },
+    {
+      "id": "courge",
+      "slug": "courge",
+      "nom": "Courge / citrouille",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "morceau",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/courge.jpg",
+      "audio": "audio/wo/courge.mp3"
+    },
+    {
+      "id": "haricot-vert",
+      "slug": "haricot-vert",
+      "nom": "Haricot vert",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "tas",
+      "poidsUniteG": 300,
+      "prixIndicatifFCFA": [
+        300,
+        600
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/haricot-vert.jpg",
+      "audio": "audio/wo/haricot-vert.mp3"
+    },
+    {
+      "id": "feuille-oseille",
+      "slug": "feuille-oseille",
+      "nom": "Feuilles d'oseille (bissap vert)",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "botte",
+      "poidsUniteG": 200,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/feuille-oseille.jpg",
+      "audio": "audio/wo/feuille-oseille.mp3"
+    },
+    {
+      "id": "mangue",
+      "slug": "mangue",
+      "nom": "Mangue",
+      "nomWolof": "mango",
+      "categorie": "fruits",
+      "uniteVente": "tas",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        300,
+        1000
+      ],
+      "local": true,
+      "saison": [
+        "mai",
+        "juin",
+        "juillet",
+        "aout"
+      ],
+      "image": "produits/mangue.jpg",
+      "audio": "audio/wo/mangue.mp3"
+    },
+    {
+      "id": "banane",
+      "slug": "banane",
+      "nom": "Banane",
+      "nomWolof": null,
+      "categorie": "fruits",
+      "uniteVente": "régime / main",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        500,
+        1500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/banane.jpg",
+      "audio": "audio/wo/banane.mp3"
+    },
+    {
+      "id": "papaye",
+      "slug": "papaye",
+      "nom": "Papaye",
+      "nomWolof": null,
+      "categorie": "fruits",
+      "uniteVente": "pièce",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        300,
+        800
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/papaye.jpg",
+      "audio": "audio/wo/papaye.mp3"
+    },
+    {
+      "id": "pasteque",
+      "slug": "pasteque",
+      "nom": "Pastèque",
+      "nomWolof": null,
+      "categorie": "fruits",
+      "uniteVente": "pièce",
+      "poidsUniteG": 4000,
+      "prixIndicatifFCFA": [
+        1000,
+        2500
+      ],
+      "local": true,
+      "saison": [
+        "mars",
+        "avril",
+        "mai",
+        "juin"
+      ],
+      "image": "produits/pasteque.jpg",
+      "audio": "audio/wo/pasteque.mp3"
+    },
+    {
+      "id": "orange",
+      "slug": "orange",
+      "nom": "Orange",
+      "nomWolof": null,
+      "categorie": "fruits",
+      "uniteVente": "tas",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        300,
+        700
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/orange.jpg",
+      "audio": "audio/wo/orange.mp3"
+    },
+    {
+      "id": "madd",
+      "slug": "madd",
+      "nom": "Madd (saba senegalensis)",
+      "nomWolof": "madd",
+      "categorie": "fruits",
+      "uniteVente": "tas",
+      "poidsUniteG": 300,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": [
+        "avril",
+        "mai",
+        "juin"
+      ],
+      "image": "produits/madd.jpg",
+      "audio": "audio/wo/madd.mp3"
+    },
+    {
+      "id": "riz-brise",
+      "slug": "riz-brise",
+      "nom": "Riz brisé",
+      "nomWolof": "ceeb",
+      "categorie": "epicerie",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        400,
+        550
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/riz-brise.jpg",
+      "audio": "audio/wo/riz-brise.mp3"
+    },
+    {
+      "id": "riz-local",
+      "slug": "riz-local",
+      "nom": "Riz local de la vallée",
+      "nomWolof": "ceebu réew mi",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        400,
+        600
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/riz-local.jpg",
+      "audio": "audio/wo/riz-local.mp3"
+    },
+    {
+      "id": "huile",
+      "slug": "huile",
+      "nom": "Huile végétale",
+      "nomWolof": "diwlin",
+      "categorie": "epicerie",
+      "uniteVente": "litre",
+      "poidsUniteG": 900,
+      "prixIndicatifFCFA": [
+        1200,
+        1600
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/huile.jpg",
+      "audio": "audio/wo/huile.mp3"
+    },
+    {
+      "id": "huile-palme",
+      "slug": "huile-palme",
+      "nom": "Huile de palme",
+      "nomWolof": "diwtiir",
+      "categorie": "produits-locaux",
+      "uniteVente": "litre",
+      "poidsUniteG": 900,
+      "prixIndicatifFCFA": [
+        1000,
+        2000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/huile-palme.jpg",
+      "audio": "audio/wo/huile-palme.mp3"
+    },
+    {
+      "id": "concentre-tomate",
+      "slug": "concentre-tomate",
+      "nom": "Concentré de tomate",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "boîte 70 g",
+      "poidsUniteG": 70,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/concentre-tomate.jpg",
+      "audio": "audio/wo/concentre-tomate.mp3"
+    },
+    {
+      "id": "cube",
+      "slug": "cube",
+      "nom": "Bouillon cube",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "sachet de 4",
+      "poidsUniteG": 40,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/cube.jpg",
+      "audio": "audio/wo/cube.mp3"
+    },
+    {
+      "id": "sel",
+      "slug": "sel",
+      "nom": "Sel",
+      "nomWolof": "xorom",
+      "categorie": "epicerie",
+      "uniteVente": "sachet 500 g",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/sel.jpg",
+      "audio": "audio/wo/sel.mp3"
+    },
+    {
+      "id": "poivre",
+      "slug": "poivre",
+      "nom": "Poivre noir moulu",
+      "nomWolof": "poobar",
+      "categorie": "epicerie",
+      "uniteVente": "sachet",
+      "poidsUniteG": 25,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/poivre.jpg",
+      "audio": "audio/wo/poivre.mp3"
+    },
+    {
+      "id": "moutarde",
+      "slug": "moutarde",
+      "nom": "Moutarde",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "pot",
+      "poidsUniteG": 250,
+      "prixIndicatifFCFA": [
+        500,
+        1200
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/moutarde.jpg",
+      "audio": "audio/wo/moutarde.mp3"
+    },
+    {
+      "id": "vinaigre",
+      "slug": "vinaigre",
+      "nom": "Vinaigre",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "bouteille",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        300,
+        700
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/vinaigre.jpg",
+      "audio": "audio/wo/vinaigre.mp3"
+    },
+    {
+      "id": "sucre",
+      "slug": "sucre",
+      "nom": "Sucre",
+      "nomWolof": "suukar",
+      "categorie": "epicerie",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        650,
+        800
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/sucre.jpg",
+      "audio": "audio/wo/sucre.mp3"
+    },
+    {
+      "id": "pate-arachide",
+      "slug": "pate-arachide",
+      "nom": "Pâte d'arachide",
+      "nomWolof": "tigadege",
+      "categorie": "produits-locaux",
+      "uniteVente": "pot 500 g",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        800,
+        1500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/pate-arachide.jpg",
+      "audio": "audio/wo/pate-arachide.mp3"
+    },
+    {
+      "id": "arachide",
+      "slug": "arachide",
+      "nom": "Arachide décortiquée",
+      "nomWolof": "gerte",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        800,
+        1500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/arachide.jpg",
+      "audio": "audio/wo/arachide.mp3"
+    },
+    {
+      "id": "netetou",
+      "slug": "netetou",
+      "nom": "Nététou (néré fermenté)",
+      "nomWolof": "netetu",
+      "categorie": "produits-locaux",
+      "uniteVente": "boule",
+      "poidsUniteG": 30,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/netetou.jpg",
+      "audio": "audio/wo/netetou.mp3"
+    },
+    {
+      "id": "yeet",
+      "slug": "yeet",
+      "nom": "Yeet (cymbium fermenté)",
+      "nomWolof": "yeet",
+      "categorie": "produits-locaux",
+      "uniteVente": "morceau",
+      "poidsUniteG": 50,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/yeet.jpg",
+      "audio": "audio/wo/yeet.mp3"
+    },
+    {
+      "id": "guedj",
+      "slug": "guedj",
+      "nom": "Poisson séché (guedj)",
+      "nomWolof": "geej",
+      "categorie": "produits-locaux",
+      "uniteVente": "morceau",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/guedj.jpg",
+      "audio": "audio/wo/guedj.mp3"
+    },
+    {
+      "id": "kethiakh",
+      "slug": "kethiakh",
+      "nom": "Poisson fumé (kéthiakh)",
+      "nomWolof": "ketiax",
+      "categorie": "produits-locaux",
+      "uniteVente": "tas",
+      "poidsUniteG": 200,
+      "prixIndicatifFCFA": [
+        300,
+        700
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/kethiakh.jpg",
+      "audio": "audio/wo/kethiakh.mp3"
+    },
+    {
+      "id": "thiof",
+      "slug": "thiof",
+      "nom": "Thiof (mérou)",
+      "nomWolof": "cof",
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        4000,
+        7000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/thiof.jpg",
+      "audio": "audio/wo/thiof.mp3"
+    },
+    {
+      "id": "yaboy",
+      "slug": "yaboy",
+      "nom": "Yaboy (sardinelle)",
+      "nomWolof": "yaboy",
+      "categorie": "poissons-viandes",
+      "uniteVente": "tas",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        500,
+        1500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/yaboy.jpg",
+      "audio": "audio/wo/yaboy.mp3"
+    },
+    {
+      "id": "capitaine",
+      "slug": "capitaine",
+      "nom": "Capitaine",
+      "nomWolof": null,
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        3000,
+        5000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/capitaine.jpg",
+      "audio": "audio/wo/capitaine.mp3"
+    },
+    {
+      "id": "poulet",
+      "slug": "poulet",
+      "nom": "Poulet entier",
+      "nomWolof": "ganaar",
+      "categorie": "poissons-viandes",
+      "uniteVente": "pièce",
+      "poidsUniteG": 1300,
+      "prixIndicatifFCFA": [
+        3000,
+        4500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/poulet.jpg",
+      "audio": "audio/wo/poulet.mp3"
+    },
+    {
+      "id": "cuisses-poulet",
+      "slug": "cuisses-poulet",
+      "nom": "Cuisses de poulet",
+      "nomWolof": null,
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        2000,
+        3000
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/cuisses-poulet.jpg",
+      "audio": "audio/wo/cuisses-poulet.mp3"
+    },
+    {
+      "id": "viande-boeuf",
+      "slug": "viande-boeuf",
+      "nom": "Viande de bœuf",
+      "nomWolof": "yàppu nag",
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        3500,
+        4500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/viande-boeuf.jpg",
+      "audio": "audio/wo/viande-boeuf.mp3"
+    },
+    {
+      "id": "viande-mouton",
+      "slug": "viande-mouton",
+      "nom": "Viande de mouton",
+      "nomWolof": "yàppu xar",
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        4000,
+        5500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/viande-mouton.jpg",
+      "audio": "audio/wo/viande-mouton.mp3"
+    },
+    {
+      "id": "crevettes",
+      "slug": "crevettes",
+      "nom": "Crevettes",
+      "nomWolof": null,
+      "categorie": "poissons-viandes",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        4000,
+        7000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/crevettes.jpg",
+      "audio": "audio/wo/crevettes.mp3"
+    },
+    {
+      "id": "mil-arraw",
+      "slug": "mil-arraw",
+      "nom": "Granulés de mil (arraw)",
+      "nomWolof": "araw",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        700,
+        1000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/mil-arraw.jpg",
+      "audio": "audio/wo/mil-arraw.mp3"
+    },
+    {
+      "id": "mil-thiere",
+      "slug": "mil-thiere",
+      "nom": "Couscous de mil (thiéré)",
+      "nomWolof": "cere",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        700,
+        1000
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/mil-thiere.jpg",
+      "audio": "audio/wo/mil-thiere.mp3"
+    },
+    {
+      "id": "mil-sankhal",
+      "slug": "mil-sankhal",
+      "nom": "Mil concassé (sankhal)",
+      "nomWolof": "sanxal",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        600,
+        900
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/mil-sankhal.jpg",
+      "audio": "audio/wo/mil-sankhal.mp3"
+    },
+    {
+      "id": "niebe",
+      "slug": "niebe",
+      "nom": "Niébé (haricot)",
+      "nomWolof": "ñebbe",
+      "categorie": "produits-locaux",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        800,
+        1200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/niebe.jpg",
+      "audio": "audio/wo/niebe.mp3"
+    },
+    {
+      "id": "lait-caille",
+      "slug": "lait-caille",
+      "nom": "Lait caillé",
+      "nomWolof": "soow",
+      "categorie": "produits-locaux",
+      "uniteVente": "sachet 500 ml",
+      "poidsUniteG": 500,
+      "prixIndicatifFCFA": [
+        500,
+        800
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/lait-caille.jpg",
+      "audio": "audio/wo/lait-caille.mp3"
+    },
+    {
+      "id": "bissap",
+      "slug": "bissap",
+      "nom": "Fleurs de bissap séchées",
+      "nomWolof": "bissap",
+      "categorie": "produits-locaux",
+      "uniteVente": "sachet",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/bissap.jpg",
+      "audio": "audio/wo/bissap.mp3"
+    },
+    {
+      "id": "bouye",
+      "slug": "bouye",
+      "nom": "Poudre de pain de singe (bouye)",
+      "nomWolof": "buy",
+      "categorie": "produits-locaux",
+      "uniteVente": "sachet",
+      "poidsUniteG": 200,
+      "prixIndicatifFCFA": [
+        300,
+        700
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/bouye.jpg",
+      "audio": "audio/wo/bouye.mp3"
+    },
+    {
+      "id": "moringa",
+      "slug": "moringa",
+      "nom": "Feuilles de moringa",
+      "nomWolof": "nebeday",
+      "categorie": "produits-locaux",
+      "uniteVente": "sachet",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        200,
+        500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/moringa.jpg",
+      "audio": "audio/wo/moringa.mp3"
+    },
+    {
+      "id": "menthe",
+      "slug": "menthe",
+      "nom": "Menthe fraîche",
+      "nomWolof": null,
+      "categorie": "fruits-legumes",
+      "uniteVente": "botte",
+      "poidsUniteG": 50,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/menthe.jpg",
+      "audio": "audio/wo/menthe.mp3"
+    },
+    {
+      "id": "farine",
+      "slug": "farine",
+      "nom": "Farine de blé",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "kg",
+      "poidsUniteG": 1000,
+      "prixIndicatifFCFA": [
+        500,
+        700
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/farine.jpg",
+      "audio": "audio/wo/farine.mp3"
+    },
+    {
+      "id": "raisins-secs",
+      "slug": "raisins-secs",
+      "nom": "Raisins secs",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "sachet",
+      "poidsUniteG": 100,
+      "prixIndicatifFCFA": [
+        300,
+        600
+      ],
+      "local": false,
+      "saison": null,
+      "image": "produits/raisins-secs.jpg",
+      "audio": "audio/wo/raisins-secs.mp3"
+    },
+    {
+      "id": "pain",
+      "slug": "pain",
+      "nom": "Pain (baguette)",
+      "nomWolof": "mburu",
+      "categorie": "epicerie",
+      "uniteVente": "pièce",
+      "poidsUniteG": 190,
+      "prixIndicatifFCFA": [
+        150,
+        175
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/pain.jpg",
+      "audio": "audio/wo/pain.mp3"
+    },
+    {
+      "id": "oeuf",
+      "slug": "oeuf",
+      "nom": "Œufs",
+      "nomWolof": null,
+      "categorie": "poissons-viandes",
+      "uniteVente": "plateau de 30",
+      "poidsUniteG": 1800,
+      "prixIndicatifFCFA": [
+        2500,
+        3500
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/oeuf.jpg",
+      "audio": "audio/wo/oeuf.mp3"
+    },
+    {
+      "id": "piment-sec",
+      "slug": "piment-sec",
+      "nom": "Piment sec moulu",
+      "nomWolof": null,
+      "categorie": "epicerie",
+      "uniteVente": "sachet",
+      "poidsUniteG": 25,
+      "prixIndicatifFCFA": [
+        100,
+        200
+      ],
+      "local": true,
+      "saison": null,
+      "image": "produits/piment-sec.jpg",
+      "audio": "audio/wo/piment-sec.mp3"
+    }
+  ]
+}

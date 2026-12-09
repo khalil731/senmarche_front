@@ -1,0 +1,29 @@
+{
+  "source": "14 régions administratives du Sénégal (codes ISO 3166-2:SN). Tracés à générer depuis OCHA COD-AB / GADM.",
+  "regions": [
+    { "code": "SN-DK", "slug": "dakar", "name": "Dakar", "capital": "Dakar", "delivery": "available", "deliveryFee": 1000, "etaHours": 3 },
+    { "code": "SN-TH", "slug": "thies", "name": "Thiès", "capital": "Thiès", "delivery": "soon", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-DB", "slug": "diourbel", "name": "Diourbel", "capital": "Diourbel", "delivery": "soon", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-FK", "slug": "fatick", "name": "Fatick", "capital": "Fatick", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-KA", "slug": "kaffrine", "name": "Kaffrine", "capital": "Kaffrine", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-KL", "slug": "kaolack", "name": "Kaolack", "capital": "Kaolack", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-KE", "slug": "kedougou", "name": "Kédougou", "capital": "Kédougou", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-KD", "slug": "kolda", "name": "Kolda", "capital": "Kolda", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-LG", "slug": "louga", "name": "Louga", "capital": "Louga", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-MT", "slug": "matam", "name": "Matam", "capital": "Matam", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-SL", "slug": "saint-louis", "name": "Saint-Louis", "capital": "Saint-Louis", "delivery": "soon", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-SE", "slug": "sedhiou", "name": "Sédhiou", "capital": "Sédhiou", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-TC", "slug": "tambacounda", "name": "Tambacounda", "capital": "Tambacounda", "delivery": "later", "deliveryFee": null, "etaHours": null },
+    { "code": "SN-ZG", "slug": "ziguinchor", "name": "Ziguinchor", "capital": "Ziguinchor", "delivery": "later", "deliveryFee": null, "etaHours": null }
+  ],
+  "dakarZones": [
+    { "slug": "dakar-plateau", "name": "Dakar Plateau / Médina", "fee": 1000 },
+    { "slug": "grand-dakar", "name": "Grand Dakar / Sicap / Liberté / HLM", "fee": 1000 },
+    { "slug": "almadies", "name": "Almadies / Ngor / Ouakam / Yoff", "fee": 1500 },
+    { "slug": "parcelles", "name": "Parcelles Assainies / Grand Yoff / Patte d'Oie", "fee": 1500 },
+    { "slug": "pikine", "name": "Pikine / Guédiawaye", "fee": 1500 },
+    { "slug": "keur-massar", "name": "Keur Massar / Thiaroye / Mbao", "fee": 2000 },
+    { "slug": "rufisque", "name": "Rufisque / Diamniadio", "fee": 2500 }
+  ],
+  "note": "Frais de livraison en FCFA = exemples à ajuster par l'admin."
+}

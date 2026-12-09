@@ -1,0 +1,1286 @@
+{
+  "note": "Quantités indicatives par personne — À VALIDER par une cuisinière. Noms wolof à faire relire (orthographe officielle CLAD vs courante).",
+  "plats": [
+    {
+      "id": "ceebu-jen",
+      "slug": "ceebu-jen",
+      "nom": "Riz au poisson",
+      "nomWolof": "Ceebu jën",
+      "description": "Le plat national, inscrit au patrimoine immatériel de l'UNESCO en 2023.",
+      "tempsPreparationMin": 120,
+      "niveauBudget": "moyen",
+      "image": "plats/ceebu-jen.jpg",
+      "audio": "audio/wo/plat-ceebu-jen.mp3",
+      "tags": [
+        "plat national",
+        "poisson",
+        "midi"
+      ],
+      "ingredients": [
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 125,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "thiof",
+          "quantiteParPersonne": 200,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "tomate",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "concentre-tomate",
+          "quantiteParPersonne": 17,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "chou",
+          "quantiteParPersonne": 100,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "manioc",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "navet",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "aubergine",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "jaxatu",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "courge",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "gombo",
+          "quantiteParPersonne": 20,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "persil",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "guedj",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "yeet",
+          "quantiteParPersonne": 8,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 60,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "citron",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivre",
+          "quantiteParPersonne": 2,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "thiof": [
+          "yaboy",
+          "capitaine"
+        ],
+        "riz-brise": [
+          "riz-local"
+        ]
+      }
+    },
+    {
+      "id": "ceebu-yapp",
+      "slug": "ceebu-yapp",
+      "nom": "Riz à la viande",
+      "nomWolof": "Ceebu yàpp",
+      "description": "Riz cuit dans le bouillon de viande, servi avec oignons et légumes.",
+      "tempsPreparationMin": 90,
+      "niveauBudget": "moyen",
+      "image": "plats/ceebu-yapp.jpg",
+      "audio": "audio/wo/plat-ceebu-yapp.mp3",
+      "tags": [
+        "viande",
+        "midi",
+        "fête"
+      ],
+      "ingredients": [
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 125,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "viande-mouton",
+          "quantiteParPersonne": 180,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pomme-de-terre",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivre",
+          "quantiteParPersonne": 2,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "moutarde",
+          "quantiteParPersonne": 8,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 40,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "viande-mouton": [
+          "viande-boeuf"
+        ]
+      }
+    },
+    {
+      "id": "yassa-poulet",
+      "slug": "yassa-poulet",
+      "nom": "Yassa au poulet",
+      "nomWolof": "Yassa ganaar",
+      "description": "Poulet mariné au citron, sauce aux oignons fondants et moutarde.",
+      "tempsPreparationMin": 75,
+      "niveauBudget": "moyen",
+      "image": "plats/yassa-poulet.jpg",
+      "audio": "audio/wo/plat-yassa-poulet.mp3",
+      "tags": [
+        "poulet",
+        "facile"
+      ],
+      "ingredients": [
+        {
+          "produit": "poulet",
+          "quantiteParPersonne": 0.25,
+          "unite": "pièce",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 200,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "citron",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "moutarde",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "vinaigre",
+          "quantiteParPersonne": 10,
+          "unite": "ml",
+          "optionnel": true
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 40,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivre",
+          "quantiteParPersonne": 2,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "poulet": [
+          "cuisses-poulet"
+        ]
+      }
+    },
+    {
+      "id": "yassa-poisson",
+      "slug": "yassa-poisson",
+      "nom": "Yassa au poisson",
+      "nomWolof": "Yassa jën",
+      "description": "La version poisson du yassa, très appréciée en Casamance.",
+      "tempsPreparationMin": 60,
+      "niveauBudget": "moyen",
+      "image": "plats/yassa-poisson.jpg",
+      "audio": "audio/wo/plat-yassa-poisson.mp3",
+      "tags": [
+        "poisson"
+      ],
+      "ingredients": [
+        {
+          "produit": "capitaine",
+          "quantiteParPersonne": 200,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 200,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "citron",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "moutarde",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 40,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivre",
+          "quantiteParPersonne": 2,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "capitaine": [
+          "yaboy",
+          "thiof"
+        ]
+      }
+    },
+    {
+      "id": "mafe",
+      "slug": "mafe",
+      "nom": "Mafé (sauce arachide)",
+      "nomWolof": "Maafe",
+      "description": "Ragoût à la pâte d'arachide, viande et légumes, servi avec du riz.",
+      "tempsPreparationMin": 90,
+      "niveauBudget": "economique",
+      "image": "plats/mafe.jpg",
+      "audio": "audio/wo/plat-mafe.mp3",
+      "tags": [
+        "arachide",
+        "économique"
+      ],
+      "ingredients": [
+        {
+          "produit": "viande-boeuf",
+          "quantiteParPersonne": 120,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pate-arachide",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "tomate",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "concentre-tomate",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "patate-douce",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "chou",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 20,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "viande-boeuf": [
+          "poulet",
+          "viande-mouton"
+        ]
+      }
+    },
+    {
+      "id": "domoda",
+      "slug": "domoda",
+      "nom": "Domoda",
+      "nomWolof": "Domoda",
+      "description": "Sauce tomate épaisse, viande ou poisson, courge, servie avec du riz.",
+      "tempsPreparationMin": 75,
+      "niveauBudget": "economique",
+      "image": "plats/domoda.jpg",
+      "audio": "audio/wo/plat-domoda.mp3",
+      "tags": [
+        "économique"
+      ],
+      "ingredients": [
+        {
+          "produit": "viande-boeuf",
+          "quantiteParPersonne": 100,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "concentre-tomate",
+          "quantiteParPersonne": 20,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "courge",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pomme-de-terre",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "farine",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 30,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "viande-boeuf": [
+          "poulet",
+          "yaboy"
+        ]
+      }
+    },
+    {
+      "id": "soupou-kanja",
+      "slug": "soupou-kanja",
+      "nom": "Sauce gombo",
+      "nomWolof": "Supu kànja",
+      "description": "Sauce au gombo et huile de palme, poisson et fruits de mer.",
+      "tempsPreparationMin": 90,
+      "niveauBudget": "moyen",
+      "image": "plats/soupou-kanja.jpg",
+      "audio": "audio/wo/plat-soupou-kanja.mp3",
+      "tags": [
+        "huile de palme",
+        "poisson"
+      ],
+      "ingredients": [
+        {
+          "produit": "gombo",
+          "quantiteParPersonne": 120,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile-palme",
+          "quantiteParPersonne": 40,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "yaboy",
+          "quantiteParPersonne": 120,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "crevettes",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "guedj",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "yeet",
+          "quantiteParPersonne": 8,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "netetou",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 8,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "yaboy": [
+          "capitaine"
+        ]
+      }
+    },
+    {
+      "id": "caldou",
+      "slug": "caldou",
+      "nom": "Caldou",
+      "nomWolof": "Kaldu",
+      "description": "Poisson poché dans un bouillon citronné aux oignons et piment, spécialité casamançaise.",
+      "tempsPreparationMin": 45,
+      "niveauBudget": "economique",
+      "image": "plats/caldou.jpg",
+      "audio": "audio/wo/plat-caldou.mp3",
+      "tags": [
+        "poisson",
+        "léger"
+      ],
+      "ingredients": [
+        {
+          "produit": "capitaine",
+          "quantiteParPersonne": 200,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "citron",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "tomate",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 8,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "gombo",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "capitaine": [
+          "yaboy"
+        ]
+      }
+    },
+    {
+      "id": "thiou",
+      "slug": "thiou",
+      "nom": "Thiou (ragoût)",
+      "nomWolof": "Ceeb ak cu",
+      "description": "Ragoût de viande ou poisson en sauce tomate légère, servi avec du riz blanc.",
+      "tempsPreparationMin": 60,
+      "niveauBudget": "economique",
+      "image": "plats/thiou.jpg",
+      "audio": "audio/wo/plat-thiou.mp3",
+      "tags": [
+        "économique",
+        "facile"
+      ],
+      "ingredients": [
+        {
+          "produit": "poulet",
+          "quantiteParPersonne": 0.2,
+          "unite": "pièce",
+          "optionnel": false
+        },
+        {
+          "produit": "tomate",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "concentre-tomate",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pomme-de-terre",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivron",
+          "quantiteParPersonne": 20,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 25,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "riz-brise",
+          "quantiteParPersonne": 110,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "poulet": [
+          "viande-boeuf",
+          "yaboy"
+        ]
+      }
+    },
+    {
+      "id": "thiere",
+      "slug": "thiere",
+      "nom": "Thiéré (couscous de mil)",
+      "nomWolof": "Cere",
+      "description": "Couscous de mil servi avec une sauce viande, chou et niébé.",
+      "tempsPreparationMin": 120,
+      "niveauBudget": "moyen",
+      "image": "plats/thiere.jpg",
+      "audio": "audio/wo/plat-thiere.mp3",
+      "tags": [
+        "mil",
+        "dîner",
+        "fête"
+      ],
+      "ingredients": [
+        {
+          "produit": "mil-thiere",
+          "quantiteParPersonne": 150,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "viande-mouton",
+          "quantiteParPersonne": 120,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "chou",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "navet",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "niebe",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "poivre",
+          "quantiteParPersonne": 2,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 20,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {
+        "viande-mouton": [
+          "poulet"
+        ]
+      }
+    },
+    {
+      "id": "lakh",
+      "slug": "lakh",
+      "nom": "Lakh (bouillie de mil au lait caillé)",
+      "nomWolof": "Laax",
+      "description": "Bouillie de mil servie avec du lait caillé sucré.",
+      "tempsPreparationMin": 40,
+      "niveauBudget": "economique",
+      "image": "plats/lakh.jpg",
+      "audio": "audio/wo/plat-lakh.mp3",
+      "tags": [
+        "mil",
+        "dîner",
+        "dessert"
+      ],
+      "ingredients": [
+        {
+          "produit": "mil-arraw",
+          "quantiteParPersonne": 80,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "lait-caille",
+          "quantiteParPersonne": 150,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "sucre",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pate-arachide",
+          "quantiteParPersonne": 15,
+          "unite": "g",
+          "optionnel": true
+        }
+      ],
+      "substituts": {}
+    },
+    {
+      "id": "ngalakh",
+      "slug": "ngalakh",
+      "nom": "Ngalakh",
+      "nomWolof": "Ngalax",
+      "description": "Dessert de mil, pâte d'arachide et bouye, préparé notamment pour Pâques.",
+      "tempsPreparationMin": 60,
+      "niveauBudget": "moyen",
+      "image": "plats/ngalakh.jpg",
+      "audio": "audio/wo/plat-ngalakh.mp3",
+      "tags": [
+        "dessert",
+        "fête"
+      ],
+      "ingredients": [
+        {
+          "produit": "mil-arraw",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pate-arachide",
+          "quantiteParPersonne": 50,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "bouye",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sucre",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "raisins-secs",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": true
+        }
+      ],
+      "substituts": {}
+    },
+    {
+      "id": "bassi-salte",
+      "slug": "bassi-salte",
+      "nom": "Bassi salté",
+      "nomWolof": "Baasi salte",
+      "description": "Couscous de mil avec sauce à la viande, légumes, raisins secs et œufs.",
+      "tempsPreparationMin": 120,
+      "niveauBudget": "moyen",
+      "image": "plats/bassi-salte.jpg",
+      "audio": "audio/wo/plat-bassi-salte.mp3",
+      "tags": [
+        "mil",
+        "fête"
+      ],
+      "ingredients": [
+        {
+          "produit": "mil-thiere",
+          "quantiteParPersonne": 150,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "viande-mouton",
+          "quantiteParPersonne": 120,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "chou",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "carotte",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "navet",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pate-arachide",
+          "quantiteParPersonne": 20,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "raisins-secs",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": true
+        },
+        {
+          "produit": "oeuf",
+          "quantiteParPersonne": 0.5,
+          "unite": "pièce",
+          "optionnel": true
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "cube",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 4,
+          "unite": "g",
+          "optionnel": false
+        }
+      ],
+      "substituts": {}
+    },
+    {
+      "id": "accara",
+      "slug": "accara",
+      "nom": "Accara (beignets de niébé)",
+      "nomWolof": "Akara",
+      "description": "Beignets de niébé servis avec une sauce oignon pimentée.",
+      "tempsPreparationMin": 60,
+      "niveauBudget": "economique",
+      "image": "plats/accara.jpg",
+      "audio": "audio/wo/plat-accara.mp3",
+      "tags": [
+        "petit-déjeuner",
+        "street food",
+        "économique"
+      ],
+      "ingredients": [
+        {
+          "produit": "niebe",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "oignon",
+          "quantiteParPersonne": 40,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "piment",
+          "quantiteParPersonne": 5,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "ail",
+          "quantiteParPersonne": 3,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "huile",
+          "quantiteParPersonne": 50,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "sel",
+          "quantiteParPersonne": 3,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "pain",
+          "quantiteParPersonne": 0.5,
+          "unite": "pièce",
+          "optionnel": true
+        }
+      ],
+      "substituts": {}
+    },
+    {
+      "id": "thiakry",
+      "slug": "thiakry",
+      "nom": "Thiakry (dégué)",
+      "nomWolof": "Cakri",
+      "description": "Dessert de granulés de mil au lait caillé, sucre et vanille.",
+      "tempsPreparationMin": 30,
+      "niveauBudget": "economique",
+      "image": "plats/thiakry.jpg",
+      "audio": "audio/wo/plat-thiakry.mp3",
+      "tags": [
+        "dessert",
+        "économique"
+      ],
+      "ingredients": [
+        {
+          "produit": "mil-arraw",
+          "quantiteParPersonne": 60,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "lait-caille",
+          "quantiteParPersonne": 200,
+          "unite": "ml",
+          "optionnel": false
+        },
+        {
+          "produit": "sucre",
+          "quantiteParPersonne": 30,
+          "unite": "g",
+          "optionnel": false
+        },
+        {
+          "produit": "raisins-secs",
+          "quantiteParPersonne": 10,
+          "unite": "g",
+          "optionnel": true
+        }
+      ],
+      "substituts": {}
+    }
+  ]
+}
