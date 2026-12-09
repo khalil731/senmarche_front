@@ -1,0 +1,143 @@
+/* SEN MARCHÉ — tokens de design
+   Usage : <html data-universe="marche|beaute" data-gender="f|m|x">
+   Règle n° 6 de CLAUDE.md : aucune couleur en dur dans les composants,
+   tout passe par ces variables. */
+
+:root {
+  /* Marque */
+  --baobab: #0b6e4f;
+  --soleil: #ffc53d;
+  --piment: #e23d28;
+  --sable: #f6ebdd;
+  --nuit: #14121f;
+  --teranga: #fffdf9;
+  /* Rose bissap de la charte. Réservé aux grands aplats (dégradés, illustrations) :
+     en blanc dessus il ne fait que 3,96:1, donc jamais pour du texte courant. */
+  --bissap: #e0457b;
+
+  /* Texte & surfaces */
+  --background: var(--teranga);
+  --foreground: var(--nuit);
+  --muted: #f3ede4;
+  --muted-foreground: #5d5866;
+  --border: #e8dfd2;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Typo */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-jakarta), system-ui, sans-serif;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-micro: 180ms;
+  --dur-trans: 500ms;
+
+  /* Thème par défaut = Marché */
+  --primary: #0b6e4f;
+  --primary-foreground: #ffffff;
+  --secondary: #ff8a00;
+  --accent: #e8442e;
+  --soft: #d9f2e3;
+  --hero-gradient: linear-gradient(135deg, #0b6e4f 0%, #18a15f 55%, #ffb020 100%);
+  --shadow-color: 11 110 79;
+}
+
+/* Univers Marché */
+[data-universe='marche'] {
+  --primary: #0b6e4f;
+  --secondary: #ff8a00;
+  --accent: #e8442e;
+  --soft: #d9f2e3;
+  --hero-gradient: linear-gradient(135deg, #0b6e4f 0%, #18a15f 55%, #ffb020 100%);
+  --shadow-color: 11 110 79;
+}
+
+/* Univers Beauté — neutre (genre non renseigné ou visiteur) */
+[data-universe='beaute'] {
+  --primary: #6b3e26;
+  --secondary: #c9a227;
+  --accent: #e9d8c0;
+  --soft: #f5ecdf;
+  --hero-gradient: linear-gradient(135deg, #6b3e26 0%, #c9a227 100%);
+  --shadow-color: 107 62 38;
+}
+
+/* Univers Beauté — Femme : rose bissap + or */
+[data-universe='beaute'][data-gender='f'] {
+  /* Rose bissap assombri : le #e0457b de la charte ne passe qu'à 3,96:1 avec du
+     texte blanc, sous le minimum AA de 4,5:1 (règle n° 7). Celui-ci monte à
+     5,00:1 et reste le même rose à l'œil. Le #e0457b d'origine vit dans
+     --bissap et garde sa place dans le dégradé du hero. */
+  --primary: #c9356a;
+  --secondary: #b5179e;
+  --accent: #d4a24c;
+  --soft: #fde7ef;
+  --hero-gradient: linear-gradient(135deg, #ff7eb3 0%, var(--bissap) 50%, #b5179e 100%);
+  --shadow-color: 224 69 123;
+}
+
+/* Univers Beauté — Homme : bleu nuit Gorée + cuivre */
+[data-universe='beaute'][data-gender='m'] {
+  --primary: #1c2b5a;
+  --secondary: #2e6fd8;
+  --accent: #c77d3a;
+  --soft: #e6ecf8;
+  --hero-gradient: linear-gradient(135deg, #0e1a3d 0%, #1c2b5a 50%, #2e6fd8 100%);
+  --shadow-color: 28 43 90;
+}
+
+/* Mode gros texte (accessibilité § 9.4 du cahier des charges) */
+[data-text='large'] {
+  font-size: 125%;
+}
+
+/* Ombre colorée — jamais de gris (design system § 4) */
+.shadow-theme {
+  box-shadow: 0 12px 32px -12px rgb(var(--shadow-color) / 0.45);
+}
+
+/* Respect des préférences de mouvement (règle n° 8 de CLAUDE.md) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pont vers Tailwind v4 : expose les tokens comme utilitaires
+   (bg-primary, text-muted-foreground, rounded-card, font-display…).
+   `inline` garde la référence à la variable CSS, pour que le changement
+   de thème par attribut reste instantané et sans recompilation. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --color-baobab: var(--baobab);
+  --color-soleil: var(--soleil);
+  --color-piment: var(--piment);
+  --color-sable: var(--sable);
+  --color-nuit: var(--nuit);
+  --color-teranga: var(--teranga);
+  --color-bissap: var(--bissap);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+
+  --ease-sen: var(--ease-out);
+}

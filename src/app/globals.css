@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  /* Chiffres tabulaires : les prix en FCFA ne doivent pas « danser »
+     d'une carte produit à l'autre (design system § 3). */
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Cible de touche minimale de 48 px (règle n° 7 de CLAUDE.md) :
+   on la rend visible en développement plutôt que de la découvrir sur le terrain. */
+@layer utilities {
+  .touch-48 {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}

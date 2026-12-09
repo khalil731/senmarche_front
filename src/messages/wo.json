@@ -1,0 +1,39 @@
+{
+  "commun": {
+    "chargement": "Mungi ñëw…",
+    "erreur": "Am na njuumte.",
+    "ecouter": "Dégluleel tur wi",
+    "reessayer": "Jéemaat"
+  },
+  "accueil": {
+    "salutation": "Dalal ak jàmm",
+    "titre": "Sen Marché",
+    "promesse": "Marse bi ci sa poos",
+    "accroche": "Mbirum marse yi, ñu yóbbu ko ci sa kër ci Dakar. Fey ak Wave walla Orange Money.",
+    "etape": "Sprint 0 — fondu bi taxaw na"
+  },
+  "themes": {
+    "titre": "Ñeenti melokaan yi",
+    "description": "Melokaan yi ñungi jóge ci variable CSS yi rekk, data-universe ak data-gender yu leen jiite.",
+    "marche": "Marse",
+    "beauteNeutre": "Rafet — ku mu mën a doon",
+    "beauteFemme": "Rafet — jigéen",
+    "beauteHomme": "Rafet — góor",
+    "exempleAction": "Yokk ci panyee bi",
+    "exemplePrix": "Njëg bu ñu misaal"
+  },
+  "verification": {
+    "titre": "Base de données bi",
+    "description": "Dataa yi ñungi jóge ci PostgreSQL jaarale ko ci Prisma.",
+    "regions": "Diiwaan yi",
+    "zonesDakar": "Barab yu ñu yóbbe (Dakar)",
+    "categories": "Xeet yi",
+    "produits": "Mbir yi",
+    "plats": "Ñam yi « Maa ngi togg… »",
+    "ingredients": "Cakkiray ñam yi",
+    "partenaires": "Ndawal yi",
+    "livraisonOuverte": "Yóbbu bi ubbeeku na",
+    "fraisMinimum": "Njëgu yóbbu bi gëna yomb",
+    "indisponible": "Base bi jotaatul — doxal « pnpm db:up » ba noppi « pnpm db:seed »."
+  }
+}

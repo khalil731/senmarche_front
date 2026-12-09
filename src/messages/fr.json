@@ -1,0 +1,39 @@
+{
+  "commun": {
+    "chargement": "Chargement…",
+    "erreur": "Une erreur est survenue.",
+    "ecouter": "Écouter le nom",
+    "reessayer": "Réessayer"
+  },
+  "accueil": {
+    "salutation": "Dalal ak jàmm",
+    "titre": "Sen Marché",
+    "promesse": "Le marché dans ta poche",
+    "accroche": "Les produits de nos marchés, livrés chez toi à Dakar. Paiement Wave ou Orange Money.",
+    "etape": "Sprint 0 — socle technique en place"
+  },
+  "themes": {
+    "titre": "Les quatre thèmes",
+    "description": "Les couleurs viennent uniquement des variables CSS, pilotées par data-universe et data-gender.",
+    "marche": "Marché",
+    "beauteNeutre": "Beauté — neutre",
+    "beauteFemme": "Beauté — femme",
+    "beauteHomme": "Beauté — homme",
+    "exempleAction": "Ajouter au panier",
+    "exemplePrix": "Prix d'exemple"
+  },
+  "verification": {
+    "titre": "Base de données",
+    "description": "Données lues en direct depuis PostgreSQL via Prisma.",
+    "regions": "Régions",
+    "zonesDakar": "Zones de livraison (Dakar)",
+    "categories": "Catégories",
+    "produits": "Produits",
+    "plats": "Plats « Je cuisine… »",
+    "ingredients": "Ingrédients de plats",
+    "partenaires": "Partenaires",
+    "livraisonOuverte": "Livraison ouverte",
+    "fraisMinimum": "Frais de livraison les moins chers",
+    "indisponible": "Base de données injoignable — lancer « pnpm db:up » puis « pnpm db:seed »."
+  }
+}
