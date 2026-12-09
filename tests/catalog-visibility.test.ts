@@ -72,7 +72,7 @@ describe('PARTENAIRE_CHAMPS_PUBLICS', () => {
     expect(interdits.filter((champ) => exposes.includes(champ))).toEqual([]);
   });
 
-  it('expose ce qu\'il faut pour le badge et la page partenaire', () => {
+  it("expose ce qu'il faut pour le badge et la page partenaire", () => {
     expect(Object.keys(PARTENAIRE_CHAMPS_PUBLICS)).toEqual(
       expect.arrayContaining(['slug', 'name', 'type', 'market', 'story', 'photo']),
     );
