@@ -36,8 +36,6 @@
   "aVenir": {
     "etiquette": "Mu ngi ñëw",
     "texte": "Xët wii dina ñëw ak liggéey {tache} bi.",
-    "marche": "Marse bi",
-    "beaute": "Rafet",
     "jeCuisine": "Maa ngi togg…",
     "compte": "Sama kont",
     "panier": "Sama panyee",
@@ -83,6 +81,35 @@
     "reboursHeures": "w",
     "reboursMinutes": "sim",
     "reboursSecondes": "s"
+  },
+  "catalogue": {
+    "marcheTitre": "Marse bi",
+    "marcheDescription": "Fruit, legim, jën, ceeb, cakkiray : li nekk ci etal yi, ñu yóbbu ko ci sa kër.",
+    "beauteTitre": "Rafet",
+    "beauteDescription": "Karite, saabu, cuuraay, latkoloñ ak fondeteñ.",
+    "categoriesLabel": "Xeet yi",
+    "toutes": "Lépp",
+    "toutDans": "Lépp ci {categorie}",
+    "filtresLabel": "Tànn ak toftal",
+    "triLabel": "Toftal",
+    "tri": {
+      "recommande": "Yi ñu digle",
+      "prix-croissant": "Njëg: ndaw ba kaw",
+      "prix-decroissant": "Njëg: kaw ba ndaw",
+      "nouveautes": "Yu bees"
+    },
+    "prixLabel": "Njëg (FCFA)",
+    "prixMin": "Njëg gi gën a ndaw",
+    "prixMax": "Njëg gi gën a kawe",
+    "localLabel": "Réew mi",
+    "promoLabel": "Ci promo",
+    "appliquer": "Sotal",
+    "effacer": "Far lépp",
+    "compteur": "Mbir yi feeñ : {affiches} ci {total}",
+    "chargerPlus": "Xoolal yeneen mbir",
+    "aucunResultat": "Amul mbir mu ànd ak tànn yi. Yaatalal njëg gi walla far benn tànn.",
+    "catalogueAVenir": "Rayoŋ bii amagul mbir. Dina feesal bu ñu duggee katalog bi.",
+    "indisponible": "Katalog bi mënul woo. Xoolal sa konekaasioŋ."
   },
   "produit": {
     "local": "Réew mi",
