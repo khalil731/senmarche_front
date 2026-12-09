@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: senmarche-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: senmarche
+      POSTGRES_PASSWORD: senmarche
+      POSTGRES_DB: sen_marche
+    # 5433 côté hôte : le port 5432 est déjà pris par le Postgres système.
+    ports:
+      - '5433:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./prisma/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U senmarche -d sen_marche']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
