@@ -58,6 +58,20 @@ export function appliquerRemise(montant: number, pourcentage: number): number {
 }
 
 /**
+ * Pourcentage de remise à afficher sur un prix barré (« −25 % »).
+ *
+ * Arrondi à l'entier inférieur : mieux vaut annoncer 24 % et en donner 25 que
+ * l'inverse. Renvoie 0 si le « prix barré » n'est pas réellement plus élevé,
+ * pour qu'une donnée incohérente n'affiche pas une fausse promotion.
+ */
+export function remisePourcent(prixInitial: number, prixRemise: number): number {
+  assertFcfa(prixInitial);
+  assertFcfa(prixRemise);
+  if (prixInitial <= 0 || prixRemise >= prixInitial) return 0;
+  return Math.floor(((prixInitial - prixRemise) / prixInitial) * 100);
+}
+
+/**
  * Prix public suggéré à partir du prix de cession déclaré par le partenaire.
  *
  * Modèle de dépôt-vente (docs/01_CAHIER_DES_CHARGES.md § 4 bis) : le partenaire

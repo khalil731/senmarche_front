@@ -46,37 +46,53 @@
     "cgv": "Conditions de vente",
     "confidentialite": "Confidentialité",
     "livraison": "Livraison",
-    "aide": "Aide"
+    "aide": "Aide",
+    "produit": "Le produit",
+    "plat": "Le plat"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
     "titre": "Sen Marché",
     "promesse": "Le marché dans ta poche",
     "accroche": "Les produits de nos marchés, livrés chez toi à Dakar. Paiement Wave ou Orange Money.",
-    "etape": "Sprint 0 — socle technique en place"
+    "actionCuisine": "Je cuisine…",
+    "actionMarche": "Voir le marché",
+    "universTitre": "Par où tu commences ?",
+    "universDescription": "Choisis ton univers : les couleurs de l'app suivent.",
+    "univers": {
+      "marche": {
+        "titre": "Le marché",
+        "texte": "Riz, poisson, légumes, épices et produits locaux."
+      },
+      "beaute": {
+        "titre": "Beauté",
+        "texte": "Karité, savons, encens, parfums et fonds de teint."
+      }
+    },
+    "produitsDuMoment": "Produits du moment",
+    "produitsDuMomentDescription": "Ce qu'on trouve de mieux sur les étals en ce moment.",
+    "platsPopulaires": "Plats populaires",
+    "platsPopulairesDescription": "Choisis ton plat, on te donne la liste des ingrédients.",
+    "toutVoir": "Tout voir",
+    "precedent": "Voir les articles précédents",
+    "suivant": "Voir les articles suivants",
+    "venteFlash": "Vente flash",
+    "venteFlashFin": "Vente flash jusqu'au {echeance}.",
+    "venteFlashTerminee": "Vente terminée.",
+    "reboursJours": "jours",
+    "reboursHeures": "h",
+    "reboursMinutes": "min",
+    "reboursSecondes": "s"
   },
-  "themes": {
-    "titre": "Les quatre thèmes",
-    "description": "Les couleurs viennent uniquement des variables CSS, pilotées par data-universe et data-gender.",
-    "marche": "Marché",
-    "beauteNeutre": "Beauté — neutre",
-    "beauteFemme": "Beauté — femme",
-    "beauteHomme": "Beauté — homme",
-    "exempleAction": "Ajouter au panier",
-    "exemplePrix": "Prix d'exemple"
+  "produit": {
+    "local": "Local",
+    "deSaison": "De saison",
+    "remise": "−{pourcent} %",
+    "unite": "par {unite}"
   },
-  "verification": {
-    "titre": "Base de données",
-    "description": "Données lues en direct depuis PostgreSQL via Prisma.",
-    "regions": "Régions",
-    "zonesDakar": "Zones de livraison (Dakar)",
-    "categories": "Catégories",
-    "produits": "Produits",
-    "plats": "Plats « Je cuisine… »",
-    "ingredients": "Ingrédients de plats",
-    "partenaires": "Partenaires",
-    "livraisonOuverte": "Livraison ouverte",
-    "fraisMinimum": "Frais de livraison les moins chers",
-    "indisponible": "Base de données injoignable — lancer « pnpm db:up » puis « pnpm db:seed »."
+  "plat": {
+    "minutes": "{minutes} min",
+    "budgetEconomique": "Petit budget",
+    "budgetMoyen": "Budget moyen"
   }
 }

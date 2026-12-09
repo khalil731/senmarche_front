@@ -23,7 +23,7 @@ import {
   type PartnerStatus,
   type PartnerType,
 } from '../src/generated/prisma/client';
-import { assertFcfa } from '../src/lib/money';
+import { appliquerRemise, arrondiPiece, assertFcfa } from '../src/lib/money';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 
@@ -348,6 +348,75 @@ async function seedPartenaires(data: PartenairesFile) {
   console.log(`  partenaires : ${data.partenaires.length} exemples (${detail})`);
 }
 
+/**
+ * Mise en avant et vente flash de démonstration, pour que l'accueil
+ * (tâche 1.2) ait quelque chose à montrer avant la saisie du vrai catalogue.
+ *
+ * ⚠️ Données de démonstration, comme les prix : la mise en avant et les ventes
+ * flash seront pilotées depuis l'administration (tâches 3.4 et 3.9).
+ */
+const PRODUITS_EN_AVANT = [
+  'riz-brise',
+  'thiof',
+  'tomate',
+  'oignon',
+  'huile',
+  'carotte',
+  'concentre-tomate',
+  'netetou',
+  'yaboy',
+  'bissap',
+  'pate-arachide',
+  'lait-caille',
+] as const;
+
+/** Remise de la vente flash de démonstration, en pourcentage. */
+const REMISE_FLASH = 20;
+const PRODUITS_FLASH = ['oignon', 'huile', 'riz-brise', 'concentre-tomate', 'sucre'] as const;
+const ID_VENTE_FLASH = 'demo-vente-flash';
+
+async function seedPromotions() {
+  await prisma.product.updateMany({
+    where: { id: { in: [...PRODUITS_EN_AVANT] } },
+    data: { isFeatured: true },
+  });
+
+  // Fenêtre recalculée à chaque seed : relancer le script remet la vente de
+  // démonstration en cours, sans jamais en créer une deuxième.
+  const debut = new Date();
+  const fin = new Date(debut.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+  await prisma.flashSale.upsert({
+    where: { id: ID_VENTE_FLASH },
+    update: { startsAt: debut, endsAt: fin },
+    create: {
+      id: ID_VENTE_FLASH,
+      title: 'Les prix du ceebu jën',
+      startsAt: debut,
+      endsAt: fin,
+    },
+  });
+
+  const produits = await prisma.product.findMany({
+    where: { id: { in: [...PRODUITS_FLASH] } },
+    select: { id: true, price: true },
+  });
+
+  await prisma.flashSaleItem.deleteMany({ where: { flashSaleId: ID_VENTE_FLASH } });
+  await prisma.flashSaleItem.createMany({
+    data: produits.map((produit) => ({
+      flashSaleId: ID_VENTE_FLASH,
+      productId: produit.id,
+      // Arrondi à 5 FCFA : au marché, on ne rend pas la monnaie sur 1 F.
+      salePrice: assertFcfa(arrondiPiece(appliquerRemise(produit.price, REMISE_FLASH))),
+    })),
+  });
+
+  console.log(
+    `  promotions : ${PRODUITS_EN_AVANT.length} produits mis en avant · vente flash de démonstration (${produits.length} articles, −${REMISE_FLASH} %)`,
+  );
+}
+
 async function main() {
   console.log('Seed Sen Marché');
 
@@ -363,6 +432,7 @@ async function main() {
   await seedProduits(produits);
   await seedPlats(plats);
   await seedPartenaires(partenaires);
+  await seedPromotions();
 
   console.log('Terminé.');
 }

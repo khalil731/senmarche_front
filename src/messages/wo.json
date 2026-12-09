@@ -46,37 +46,53 @@
     "cgv": "Sart yu jaay bi",
     "confidentialite": "Kumpa",
     "livraison": "Yóbbu",
-    "aide": "Ndimbal"
+    "aide": "Ndimbal",
+    "produit": "Mbir mi",
+    "plat": "Ñam wi"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
     "titre": "Sen Marché",
     "promesse": "Marse bi ci sa poos",
     "accroche": "Mbirum marse yi, ñu yóbbu ko ci sa kër ci Dakar. Fey ak Wave walla Orange Money.",
-    "etape": "Sprint 0 — fondu bi taxaw na"
+    "actionCuisine": "Maa ngi togg…",
+    "actionMarche": "Xoolal marse bi",
+    "universTitre": "Fan ngay tàmbali ?",
+    "universDescription": "Tannal sa wàll : melokaan yu app bi dinañu topp.",
+    "univers": {
+      "marche": {
+        "titre": "Marse bi",
+        "texte": "Ceeb, jën, legim, cakkiray ak mbirum réew mi."
+      },
+      "beaute": {
+        "titre": "Rafet",
+        "texte": "Karite, saabu, cuuraay, latkoloñ ak fondeteñ."
+      }
+    },
+    "produitsDuMoment": "Mbir yi gën ci jamono jii",
+    "produitsDuMomentDescription": "Li gën ci etal yi ci jamono jii.",
+    "platsPopulaires": "Ñam yi ñu gën a bëgg",
+    "platsPopulairesDescription": "Tannal sa ñam, ñu bind la limu cakkiray yi.",
+    "toutVoir": "Xoolal lépp",
+    "precedent": "Xoolal mbir yi jiitu",
+    "suivant": "Xoolal mbir yi topp",
+    "venteFlash": "Jaay bu gaaw",
+    "venteFlashFin": "Jaay bu gaaw ba {echeance}.",
+    "venteFlashTerminee": "Jaay bi jeex na.",
+    "reboursJours": "fan",
+    "reboursHeures": "w",
+    "reboursMinutes": "sim",
+    "reboursSecondes": "s"
   },
-  "themes": {
-    "titre": "Ñeenti melokaan yi",
-    "description": "Melokaan yi ñungi jóge ci variable CSS yi rekk, data-universe ak data-gender yu leen jiite.",
-    "marche": "Marse",
-    "beauteNeutre": "Rafet — ku mu mën a doon",
-    "beauteFemme": "Rafet — jigéen",
-    "beauteHomme": "Rafet — góor",
-    "exempleAction": "Yokk ci panyee bi",
-    "exemplePrix": "Njëg bu ñu misaal"
+  "produit": {
+    "local": "Réew mi",
+    "deSaison": "Ci jamono",
+    "remise": "−{pourcent} %",
+    "unite": "ci {unite} bi"
   },
-  "verification": {
-    "titre": "Base de données bi",
-    "description": "Dataa yi ñungi jóge ci PostgreSQL jaarale ko ci Prisma.",
-    "regions": "Diiwaan yi",
-    "zonesDakar": "Barab yu ñu yóbbe (Dakar)",
-    "categories": "Xeet yi",
-    "produits": "Mbir yi",
-    "plats": "Ñam yi « Maa ngi togg… »",
-    "ingredients": "Cakkiray ñam yi",
-    "partenaires": "Ndawal yi",
-    "livraisonOuverte": "Yóbbu bi ubbeeku na",
-    "fraisMinimum": "Njëgu yóbbu bi gëna yomb",
-    "indisponible": "Base bi jotaatul — doxal « pnpm db:up » ba noppi « pnpm db:seed »."
+  "plat": {
+    "minutes": "{minutes} sim",
+    "budgetEconomique": "Njëg bu yomb",
+    "budgetMoyen": "Njëg bu diggu"
   }
 }

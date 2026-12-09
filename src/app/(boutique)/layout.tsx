@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+
 import { getTranslations } from 'next-intl/server';
 
 import { BoutonWhatsApp } from '@/components/layout/BoutonWhatsApp';
@@ -20,7 +22,12 @@ export default async function LayoutBoutique({ children }: LayoutProps<'/'>) {
 
   return (
     <>
-      <UniversSelonRoute />
+      {/* Suspension : ce composant lit le chemin courant, ce qui empêcherait
+          sinon de préparer la coquille des routes dynamiques. Il ne rend rien,
+          donc le repli est vide et il n'y a aucun décalage à l'écran. */}
+      <Suspense fallback={null}>
+        <UniversSelonRoute />
+      </Suspense>
 
       {/* Évitement : premier élément focusable de la page, pour ne pas avoir à
           traverser l'en-tête au clavier à chaque navigation. */}
