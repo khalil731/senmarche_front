@@ -100,15 +100,7 @@ function compter() {
   );
 }
 
-function Mesure({
-  libelle,
-  valeur,
-  detail,
-}: {
-  libelle: string;
-  valeur: string;
-  detail?: string;
-}) {
+function Mesure({ libelle, valeur, detail }: { libelle: string; valeur: string; detail?: string }) {
   return (
     <div className="rounded-card border border-border bg-background p-4">
       <dt className="text-xs text-muted-foreground">{libelle}</dt>
@@ -123,7 +115,7 @@ export function EtatBaseSquelette() {
   return (
     <div aria-hidden className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {Array.from({ length: 9 }, (_, index) => (
-        <div key={index} className="rounded-card h-[88px] border border-border bg-muted" />
+        <div key={index} className="h-[88px] rounded-card border border-border bg-muted" />
       ))}
     </div>
   );

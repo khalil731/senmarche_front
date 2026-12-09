@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale } from 'next-intl/server';
+
 import { site } from '@/config/site';
 
 import './globals.css';
@@ -38,17 +41,25 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const locale = await getLocale();
+
   return (
     // data-universe / data-gender pilotent les 4 thèmes (src/styles/tokens.css).
+    // L'univers est réaligné sur la section courante par <UniversSelonRoute />.
     // Le genre viendra du profil utilisateur en sprint 2 ; « x » = neutre.
     <html
-      lang="fr"
+      lang={locale}
       data-universe="marche"
       data-gender="x"
       className={`${bricolage.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {/* Les composants clients (barre basse, recherche) lisent leurs textes
+            via `useTranslations` : sans ce fournisseur, ils n'ont pas de
+            contexte et toute la page tombe. */}
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      </body>
     </html>
   );
 }

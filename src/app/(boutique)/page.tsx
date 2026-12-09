@@ -3,13 +3,13 @@ import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 
 import { EtatBase, EtatBaseSquelette } from '@/components/dev/EtatBase';
-import { site } from '@/config/site';
 import { formatFcfa } from '@/lib/money';
 
 /**
  * Page de vérification du sprint 0 : les 4 thèmes + une lecture en base.
  * La vraie page d'accueil (hero animé, sélecteur d'univers, carrousels)
- * arrive en tâche 1.2.
+ * arrive en tâche 1.2. L'en-tête, la barre basse et le pied de page viennent
+ * du layout de la boutique (tâche 1.1).
  */
 export default async function PageAccueil() {
   const t = await getTranslations('accueil');
@@ -17,16 +17,16 @@ export default async function PageAccueil() {
   const tv = await getTranslations('verification');
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <section
-        className="rounded-card shadow-theme px-6 py-10 text-white sm:px-10 sm:py-14"
+        className="shadow-theme rounded-card px-6 py-10 text-white sm:px-10 sm:py-14"
         style={{ background: 'var(--hero-gradient)' }}
       >
         <p className="text-sm font-semibold tracking-wide uppercase opacity-90">
           {t('salutation')}
         </p>
-        <h1 className="font-display mt-2 text-4xl font-extrabold sm:text-6xl">{t('titre')}</h1>
-        <p className="font-display mt-1 text-xl font-semibold sm:text-2xl">{t('promesse')}</p>
+        <h1 className="mt-2 font-display text-4xl font-extrabold sm:text-6xl">{t('titre')}</h1>
+        <p className="mt-1 font-display text-xl font-semibold sm:text-2xl">{t('promesse')}</p>
         <p className="mt-4 max-w-prose text-sm opacity-95 sm:text-base">{t('accroche')}</p>
         <p className="mt-6 inline-block rounded-pill bg-white/20 px-4 py-2 text-xs font-semibold">
           {t('etape')}
@@ -59,11 +59,7 @@ export default async function PageAccueil() {
           </Suspense>
         </div>
       </section>
-
-      <footer className="mt-10 text-xs text-muted-foreground">
-        {site.nom} · {site.promesse}
-      </footer>
-    </main>
+    </div>
   );
 }
 
