@@ -55,15 +55,11 @@ Sable `#E9D8C0` · Or `#C9A227` · Brun Kola `#6B3E26`.
 
 Tous les couples texte/fond doivent respecter un contraste **WCAG AA (≥ 4,5:1)** pour le texte courant.
 
-## 3. Typographie (SIL Open Font License)
+## 3. Typographie (Google Fonts, gratuites)
 
 - Titres : **Bricolage Grotesque** (800) — généreuse, expressive.
 - Texte : **Plus Jakarta Sans** (400/600) — très lisible sur petit écran.
 - Chiffres/prix : Plus Jakarta Sans 800, chiffres tabulaires, taille ≥ 18 px.
-- Les deux fichiers `.woff2` (variables, sous-ensemble latin) sont **versionnés**
-  dans `src/app/fonts/` et chargés via `next/font/local` : le build ne doit
-  dépendre d'aucun accès à fonts.googleapis.com (réseau instable à Dakar).
-  Licence dans `src/app/fonts/OFL.txt`.
 - Taille de base 16 px mobile, 17 px desktop. Mode « Gros texte » = ×1,25.
 
 ## 4. Formes et composants
