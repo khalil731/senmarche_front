@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
 import { IllustrationCatalogue } from '@/components/shop/IllustrationCatalogue';
-import type { ProduitVignette } from '@/features/catalog/accueil';
 import { estDeSaison } from '@/features/catalog/saison';
+import type { ProduitVignette } from '@/features/catalog/vignette';
 import { formatFcfa, remisePourcent } from '@/lib/money';
 
 /**
