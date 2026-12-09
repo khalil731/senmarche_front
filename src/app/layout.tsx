@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 
 import { site } from '@/config/site';
 
 import './globals.css';
 
-const bricolage = Bricolage_Grotesque({
+// Polices servies depuis le repo (et non next/font/google) : le build ne doit
+// dépendre d'aucun accès réseau à fonts.googleapis.com. Ce sont les fichiers
+// variables sous-ensemble latin que Google renvoyait déjà, licence SIL OFL
+// (voir fonts/OFL.txt). Axe wght disponible : 200 → 800.
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque-latin.woff2',
   variable: '--font-bricolage',
-  subsets: ['latin'],
-  weight: ['600', '800'],
+  weight: '600 800',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
   variable: '--font-jakarta',
-  subsets: ['latin'],
-  weight: ['400', '600', '800'],
+  weight: '400 800',
   display: 'swap',
 });
 
