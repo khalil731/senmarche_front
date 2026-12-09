@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 
+import { PreferencesMouvement } from '@/components/motion/PreferencesMouvement';
 import { site } from '@/config/site';
 
 import './globals.css';
@@ -55,6 +56,10 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${bricolage.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {/* Économie de données → data-motion="reduced" sur <html>, d'où toutes
+            les animations se taisent (règle n° 8). */}
+        <PreferencesMouvement />
+
         {/* Les composants clients (barre basse, recherche) lisent leurs textes
             via `useTranslations` : sans ce fournisseur, ils n'ont pas de
             contexte et toute la page tombe. */}

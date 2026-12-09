@@ -1,0 +1,128 @@
+/* SEN MARCHÉ — animations maison (design system § 5)
+
+   Règle n° 8 de CLAUDE.md : on n'anime que `transform` et `opacity`, et rien
+   ne bouge si l'utilisateur demande moins d'animations ou s'il économise ses
+   données.
+
+   D'où le parti pris : les animations sont **ajoutées** sous
+   `prefers-reduced-motion: no-preference`, au lieu d'être coupées après coup.
+   Une apparition en fondu doit laisser un élément visible quand l'animation
+   n'a pas lieu — pas invisible. Le sélecteur `:root:not([data-motion='reduced'])`
+   couvre le mode économie de données, posé sur `<html>` par
+   <PreferencesMouvement />.
+
+   Les durées et la courbe viennent de tokens.css (--dur-micro, --dur-trans,
+   --ease-out) : aucune valeur de mouvement en dur ici non plus. */
+
+/* Fond : le motif wax dérive lentement et en boucle. La translation est un
+   multiple exact de la tuile (--tuile), sinon la boucle « saute ». */
+@keyframes sen-derive {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(var(--tuile, 80px) * -2), calc(var(--tuile, 80px) * -1), 0);
+  }
+}
+
+/* Formes du héros : flottement en parallaxe, chacune avec son tempo. */
+@keyframes sen-flottement {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(var(--amplitude, 16px) * -1), 0);
+  }
+}
+
+/* Listes : apparition en cascade (stagger 40 ms, design system § 5). */
+@keyframes sen-apparition {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Titre du héros : les lettres arrivent une à une. */
+@keyframes sen-lettre {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ventes flash : la pastille respire pour attirer l'œil sans clignoter. */
+@keyframes sen-pulsation {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Changement d'univers : un cercle de couleur s'étend depuis le bouton cliqué
+   (design system § 5). Une *animation* et non une transition : elle démarre
+   d'elle-même à l'insertion de l'élément, sans dépendre d'une deuxième frame. */
+@keyframes sen-cercle {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .anim-derive {
+    animation: sen-derive var(--duree, 60s) linear infinite;
+  }
+
+  :root:not([data-motion='reduced']) .anim-flottement {
+    animation: sen-flottement var(--duree, 9s) var(--ease-out) var(--delai, 0s) infinite;
+  }
+
+  :root:not([data-motion='reduced']) .anim-apparition {
+    animation: sen-apparition var(--dur-trans) var(--ease-out) calc(var(--rang, 0) * 40ms) both;
+  }
+
+  :root:not([data-motion='reduced']) .anim-lettre {
+    animation: sen-lettre var(--dur-trans) var(--ease-out) calc(var(--rang, 0) * 40ms) both;
+  }
+
+  :root:not([data-motion='reduced']) .anim-pulsation {
+    animation: sen-pulsation 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* Le cercle d'univers n'est monté que lorsque le mouvement est autorisé
+   (voir <SelecteurUnivers />) : il garde donc son animation sans condition,
+   mais la garde reste pour le cas où il serait réutilisé ailleurs. */
+.cercle-univers {
+  position: absolute;
+  top: var(--origine-y, 50%);
+  left: var(--origine-x, 50%);
+  /* 240 vmax : depuis n'importe quel point de l'écran, le rayon (120 vmax)
+     dépasse toujours la diagonale. */
+  width: 240vmax;
+  height: 240vmax;
+  border-radius: var(--radius-pill);
+  background: var(--hero-gradient);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .cercle-univers {
+    animation: sen-cercle var(--dur-trans) var(--ease-out) both;
+  }
+}

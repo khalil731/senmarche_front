@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '../styles/tokens.css';
+@import '../styles/animations.css';
 
 body {
   background: var(--background);
@@ -23,5 +24,16 @@ h3,
   .touch-48 {
     min-height: 48px;
     min-width: 48px;
+  }
+
+  /* Carrousels : la barre de défilement sous une rangée de cartes est laide et
+     inutile sur téléphone. Le défilement reste possible au doigt, à la molette,
+     au clavier (tabulation d'une carte à l'autre) et par les flèches. */
+  .defilement-discret {
+    scrollbar-width: none;
+  }
+
+  .defilement-discret::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -97,16 +97,33 @@
   box-shadow: 0 12px 32px -12px rgb(var(--shadow-color) / 0.45);
 }
 
-/* Respect des préférences de mouvement (règle n° 8 de CLAUDE.md) */
+/* Respect des préférences de mouvement (règle n° 8 de CLAUDE.md).
+   Filet de sécurité pour les animations qui ne passeraient pas par
+   styles/animations.css (lesquelles, elles, ne s'activent que si le mouvement
+   est autorisé). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    animation-delay: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Mode économie de données (règle n° 8) : même traitement que ci-dessus.
+   L'attribut est posé sur <html> par <PreferencesMouvement /> quand le
+   navigateur signale `navigator.connection.saveData`. */
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-delay: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Pont vers Tailwind v4 : expose les tokens comme utilitaires

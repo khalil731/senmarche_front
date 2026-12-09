@@ -9,6 +9,7 @@ import {
   margeSenMarche,
   partPartenaire,
   prixPublicSuggere,
+  remisePourcent,
 } from '@/lib/money';
 
 describe('assertFcfa', () => {
@@ -50,6 +51,27 @@ describe('appliquerRemise', () => {
 
   it('refuse un pourcentage hors bornes', () => {
     expect(() => appliquerRemise(2000, 120)).toThrow();
+  });
+});
+
+describe('remisePourcent', () => {
+  it('calcule la remise affichée sur un prix barré', () => {
+    expect(remisePourcent(2000, 1500)).toBe(25);
+  });
+
+  it("arrondit vers le bas : on n'annonce pas plus que ce qu'on donne", () => {
+    // 500 → 400 fait 20 % ; 500 → 401 fait 19,8 % et doit s'afficher « 19 % ».
+    expect(remisePourcent(500, 401)).toBe(19);
+  });
+
+  it('ne montre aucune remise si le prix barré est incohérent', () => {
+    expect(remisePourcent(1000, 1000)).toBe(0);
+    expect(remisePourcent(1000, 1200)).toBe(0);
+    expect(remisePourcent(0, 0)).toBe(0);
+  });
+
+  it('refuse un montant à décimales (règle n° 1 de CLAUDE.md)', () => {
+    expect(() => remisePourcent(1000.5, 800)).toThrow(MontantInvalideError);
   });
 });
 
