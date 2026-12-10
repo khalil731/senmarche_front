@@ -17,7 +17,7 @@ import { UniversSelonRoute } from '@/components/layout/UniversSelonRoute';
  * `pb-24 md:pb-0` : sur téléphone, la barre basse est en `fixed` et
  * recouvrirait le bas du contenu sans cette réserve.
  */
-export default async function LayoutBoutique({ children }: LayoutProps<'/'>) {
+export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('navigation');
 
   return (

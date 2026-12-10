@@ -6,8 +6,17 @@
     "ecouterNom": "Dégluleel « {nom} »",
     "reessayer": "Jéemaat"
   },
+  "metadata": {
+    "promesse": "Marse bi ci sa poos",
+    "modeleTitre": "%s · Sen Marché",
+    "description": "Mbirum marse Sénégal ak ñam yi ñu togg, ñu yóbbu ko ci sa kër."
+  },
   "navigation": {
     "nomApp": "Sen Marché",
+    "nomFrancais": "Français",
+    "nomWolof": "Wolof",
+    "changerLangue": "Jëm ci làkk {langue}",
+    "promesse": "Marse bi ci sa poos",
     "titreBarreBasse": "Yoon wi gëna mag",
     "titreSections": "Barab yi",
     "allerAuContenu": "Dem ci mbind mi",

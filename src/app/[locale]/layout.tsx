@@ -2,39 +2,42 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
 
 import { PreferencesMouvement } from '@/components/motion/PreferencesMouvement';
-import { site } from '@/config/site';
+import { locales, site } from '@/config/site';
 
-import './globals.css';
+import '../globals.css';
 
 // Polices servies depuis le repo (et non next/font/google) : le build ne doit
 // dépendre d'aucun accès réseau à fonts.googleapis.com. Ce sont les fichiers
 // variables sous-ensemble latin que Google renvoyait déjà, licence SIL OFL
 // (voir fonts/OFL.txt). Axe wght disponible : 200 → 800.
 const bricolage = localFont({
-  src: './fonts/bricolage-grotesque-latin.woff2',
+  src: '../fonts/bricolage-grotesque-latin.woff2',
   variable: '--font-bricolage',
   weight: '600 800',
   display: 'swap',
 });
 
 const jakarta = localFont({
-  src: './fonts/plus-jakarta-sans-latin.woff2',
+  src: '../fonts/plus-jakarta-sans-latin.woff2',
   variable: '--font-jakarta',
   weight: '400 800',
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${site.nom} — ${site.promesse}`,
-    template: `%s · ${site.nom}`,
-  },
-  description: site.accroche,
-  applicationName: site.nom,
-};
+export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!locales.includes(locale as (typeof locales)[number])) notFound();
+  const textes = (await import(`../../messages/${locale}.json`)).default.metadata;
+
+  return {
+    title: { default: `${site.nom} — ${textes.promesse}`, template: textes.modeleTitre },
+    description: textes.description,
+    applicationName: site.nom,
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#0b6e4f',
@@ -42,8 +45,14 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({ children }: LayoutProps<'/'>) {
-  const locale = await getLocale();
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {
+  const { locale } = await params;
+  if (!locales.includes(locale as (typeof locales)[number])) notFound();
+  const messages = (await import(`../../messages/${locale}.json`)).default;
 
   return (
     // data-universe / data-gender pilotent les 4 thèmes (src/styles/tokens.css).
@@ -63,7 +72,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         {/* Les composants clients (barre basse, recherche) lisent leurs textes
             via `useTranslations` : sans ce fournisseur, ils n'ont pas de
             contexte et toute la page tombe. */}
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

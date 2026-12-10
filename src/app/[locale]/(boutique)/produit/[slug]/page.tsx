@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { notFound } from 'next/navigation';
 
@@ -17,7 +17,7 @@ import { formatFcfa } from '@/lib/money';
 /** Cette route dépend du catalogue à jour et ne peut pas être figée au build. */
 export const instant = false;
 
-export default async function PageProduit({ params }: PageProps<'/produit/[slug]'>) {
+export default async function PageProduit({ params }: PageProps<'/[locale]/produit/[slug]'>) {
   const { slug } = await params;
   const donnees = await chargerFicheProduit(slug);
 
@@ -30,7 +30,7 @@ export default async function PageProduit({ params }: PageProps<'/produit/[slug]
       <div className="mx-auto w-full max-w-3xl px-4 py-16 text-center sm:px-6">
         <h1 className="font-display text-2xl font-extrabold">{t('indisponible')}</h1>
         <a
-          href={`/produit/${encodeURIComponent(slug)}`}
+          href={`/${locale}/produit/${encodeURIComponent(slug)}`}
           className="touch-48 mt-5 inline-flex items-center gap-2 rounded-pill bg-primary px-5 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <RotateCw aria-hidden className="size-5" />

@@ -2,7 +2,7 @@
 
 import { useRef, useTransition } from 'react';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 
 import { lireFiltres, versUrl } from '@/features/catalog/filtres';
 

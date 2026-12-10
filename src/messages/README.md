@@ -2,8 +2,10 @@
 
 Règle n° 5 de `CLAUDE.md` : **aucun texte en dur dans les composants**. Tout vit ici.
 
-- `fr.json` — français, langue de référence. C'est la seule source où l'on ajoute une clé.
+- `fr.json` — français, langue de référence.
 - `wo.json` — wolof. Doit avoir exactement les mêmes clés que `fr.json`.
+- Toute nouvelle clé est ajoutée aux deux fichiers dans le même changement ; sa valeur wolof doit être renseignée avant livraison.
+- Les pages sont préfixées par la langue (`/fr/...` ou `/wo/...`). Le sélecteur conserve la page et ses paramètres.
 
 ## ⚠️ Relecture wolof à faire
 

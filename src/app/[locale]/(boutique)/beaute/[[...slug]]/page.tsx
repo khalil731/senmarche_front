@@ -21,7 +21,7 @@ export const instant = false;
 export default async function PageBeaute({
   params,
   searchParams,
-}: PageProps<'/beaute/[[...slug]]'>) {
+}: PageProps<'/[locale]/beaute/[[...slug]]'>) {
   const [{ slug = [] }, requete] = await Promise.all([params, searchParams]);
 
   if (slug.length > 1) notFound();

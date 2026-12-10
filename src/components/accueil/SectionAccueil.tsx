@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
@@ -34,9 +34,7 @@ export async function SectionAccueil({
           <h2 id={idTitre} className="font-display text-2xl font-extrabold sm:text-3xl">
             {titre}
           </h2>
-          {description ? (
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-          ) : null}
+          {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
         </div>
 
         {hrefTout ? (
