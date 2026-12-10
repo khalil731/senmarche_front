@@ -25,14 +25,21 @@ export const navigationPrincipale: readonly LienNavigation[] = [
   { cle: 'marche', href: '/marche', icone: 'marche', univers: 'marche' },
   { cle: 'jeCuisine', href: '/je-cuisine', icone: 'cuisine', univers: 'marche' },
   { cle: 'beaute', href: '/beaute', icone: 'beaute', univers: 'beaute' },
-  { cle: 'compte', href: '/connexion', icone: 'compte', univers: 'marche' },
+  { cle: 'compte', href: '/compte', icone: 'compte', univers: 'marche' },
 ] as const;
 
-/** Destinations de l'en-tête qui ne sont pas dans la barre basse. */
+/**
+ * Destinations de l'en-tête qui ne sont pas dans la barre basse.
+ *
+ * `compte` pointe sur `/compte`, pas sur `/connexion` : la page décide
+ * elle-même, côté serveur, de rediriger un visiteur non connecté vers la
+ * connexion. L'icône mène donc à ses adresses quand on est connecté, sans
+ * renvoyer au formulaire de connexion ceux qui le sont déjà.
+ */
 export const liensEntete = {
   recherche: '/recherche',
   panier: '/panier',
-  compte: '/connexion',
+  compte: '/compte',
 } as const;
 
 /** Liens du pied de page — les pages légales arrivent en tâche 1.9. */
