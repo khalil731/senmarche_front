@@ -84,6 +84,24 @@
     "reboursMinutes": "sim",
     "reboursSecondes": "s"
   },
+  "recherche": {
+    "titreVide": "Seet ci Sen Marché",
+    "titreResultats": "Li nu gis ci « {requete} »",
+    "suggestionsTitre": "Mbir yi ñu digle ci seet bi",
+    "suggestionProduit": "Mbir",
+    "suggestionPlat": "Ñam",
+    "voirTous": "Xoolal li nu gis yépp",
+    "chargement": "Seet bi am na…",
+    "aucuneSuggestion": "Amul mbir mu ñu digle leegi.",
+    "synonyme": "Seet nañu itam « {synonyme} ».",
+    "aide": "Bindal ñaari araf walla lu ëpp ngir seet mbir walla ñam.",
+    "produitsTitre": "Mbir yi",
+    "platsTitre": "Ñam yi",
+    "aucunResultat": "Amul mbir walla ñam mu ànd ak seet bii.",
+    "conseil": "Jéemaat ak baat bu gatt, walla soppi ni ñu bind tur wi.",
+    "indisponible": "Seet bi mënul am. Xoolal sa konekaasioŋ te jéemaat.",
+    "retourCatalogue": "Xoolal marse bi"
+  },
   "catalogue": {
     "marcheTitre": "Marse bi",
     "marcheDescription": "Fruit, legim, jën, ceeb, cakkiray : li nekk ci etal yi, ñu yóbbu ko ci sa kër.",
