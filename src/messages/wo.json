@@ -204,5 +204,173 @@
     "minutes": "{minutes} sim",
     "budgetEconomique": "Njëg bu yomb",
     "budgetMoyen": "Njëg bu diggu"
+  },
+  "legal": {
+    "cgv": {
+      "titre": "Sart yi ci jaay bi",
+      "intro": "Sart yi gën a am solo ci jënd bi nga def ci Sen Marché.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Kan moo jaay te kan moo la dimbali ?",
+          "paragraphes": [
+            "Yaa ngi jënd ci Sen Marché. Sen Marché moo nangu fey gi, waajal yóbbu bi, te mooy sa benn waxtaanukaay ci toppandoo, jottali ak delloo xaalis. Ndaw yi bokk ak Sen Marché ñooy jox mbir yi Sen Marché."
+          ]
+        },
+        {
+          "titre": "Mbir yi ak njëg yi",
+          "paragraphes": [
+            "Xët u mbir mi dafay wone li ñu xam ci mbir mi, njëg ci FCFA ak ni ñuy jaayee ko. Xoolal li nekk ci sa panyee ak mépp njëg laata nga dëggal jënd gi. Njëg yi ak li nekk ci marse bi mën nañu soppi laata nga tëj jënd gi."
+          ]
+        },
+        {
+          "titre": "Jënd ak fey",
+          "paragraphes": [
+            "Jënd gi dëgg na bu fey gi jaar ci Wave walla Orange Money. Fey ci yóbbu bi amul. Ñu tàmbali waajal bi gannaaw dëggal fey gi. Dañu lay wone njëg ak waxtu yóbbu bi laata nga dëggal jënd gi."
+          ]
+        },
+        {
+          "titre": "Neenal, dellu ci sa xalaat ak jottali",
+          "paragraphes": [
+            "Ngir neenal jënd walla nettali jafe-jafe, waxtaanal ak ñun bu gaaw ak limu sa jënd. Sa sañ-sañ yi ci yoonu réew mi, rawatina ci jaay bu sore, dañu leen di sàmm. Mën nga yónnee laaj dellu ci sa xalaat ci yoon wi mën a firndeel; dinañu la wax ni ñuy saytu ko."
+          ]
+        },
+        {
+          "titre": "Mbir mu amul walla jafe-jafe",
+          "paragraphes": [
+            "Su mbir mi amul gannaaw fey, walla am na jafe-jafe ci jënd gi, Sen Marché dina saytu ko te la digal delloo xaalisu mbir mi walla beneen ndigal bu ngeen nangu. Bu mëntee, dañu delloo xaalis ci yoonu fey bi nga jëfandikoo."
+          ]
+        },
+        {
+          "titre": "Garanti « Bonne teinte »",
+          "paragraphes": [
+            "Su fondeteñ bi nga jënd ak ndigal te melokaan bi nga jot neexul, waxtaanal ak ñun gannaaw yóbbu bi. Dinañu la digal soppi ko te nga feyul, walla ñu delloo la xaalis ci avoir. Mbir mi war na bañ a ubbi; testeur mën nañu nangu bu ñu ko defare woon ni testeur. Garanti bii yokk na sañ-sañ yi yoonu réew mi jox."
+          ]
+        }
+      ]
+    },
+    "confidentialite": {
+      "titre": "Kumpa sa xibaar",
+      "intro": "Ni Sen Marché di jëfandikoo xibaar yi mu soxla ngir liggéey bi.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Xibaar yi ñuy jëfandikoo",
+          "paragraphes": [
+            "Ngir waajal te yóbbu sa jënd, dañuy jëfandikoo xibaar yi nga joxe, ni sa tur, nimero telefon, adres, mbir yi nga jënd ak xibaar yi soxla ngir fey. Yooni fey yi dañuy saytu xibaaru fey gi ci sart yu ñoom; Sen Marché laajul sa kumpa Wave walla Orange Money."
+          ]
+        },
+        {
+          "titre": "Lu tax ñuy jëfandikoo xibaar yi",
+          "paragraphes": [
+            "Xibaar yi dañuy dimbali saytu sa kont ak jënd, yóbbu, xamal la fu jënd gi tollu, tontu sa laaj ak moytu njuumte walla nax. Dañu jaayul sa xibaaru bopp."
+          ]
+        },
+        {
+          "titre": "Joxe ak denc",
+          "paragraphes": [
+            "Dañuy séddoo xibaar yi rekk ak nit ak liggéeykat yi soxla leen ngir matal sa jënd (misaal: yóbbu ak fey). Dañu leen di denc ba waxtu bi liggéey bi ak sart yoonu réew mi soxla, te gannaaw loolu far leen walla dindi li mën a xam sa tur."
+          ]
+        },
+        {
+          "titre": "Sa tànn ak sa sañ-sañ",
+          "paragraphes": [
+            "Mën nga laaj xool, jubal walla far xibaar yi aju ci sa kont, te laaj ni ñuy jëfandikoo leen ci ndimbal Sen Marché. Yenn xibaar mën nañu sax ndax yoonu réew mi dafa ko laaj. Yoonu Senegaal n° 2008-12 moo saytu dencum xibaaru nit."
+          ]
+        },
+        {
+          "titre": "Ndimbal ci rafet",
+          "paragraphes": [
+            "Jumtukaay bu di saytu melokaanu kanam bi amul ci liggéey bi leegi. Bu ñu ko joxe, dinañu la leeral xibaar yi ñuy jël ak li ñuy def ak ñoom laata nga tàmbali, te dañu lay laaj nangu."
+          ]
+        }
+      ]
+    },
+    "livraison": {
+      "titre": "Yóbbu, delloo xaalis ak garanti",
+      "intro": "Xibaar yi laajul ci laata nga jot sa jënd ak gannaaw bi.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Barab ak xaalisu yóbbu",
+          "paragraphes": [
+            "Barab yi ñuy yóbbu, xaalis bi ak waxtu yi ñu am dañu leen di wone ci jënd gi, aju ci adres bi nga bind. Dañu lay wone mépp xaalis, ak yóbbu bi, laata fey."
+          ]
+        },
+        {
+          "titre": "Waajal ak toppandoo",
+          "paragraphes": [
+            "Dañuy waajal jënd gi bu fey gi dëggalee. Waxtu walla fan bi ñu yaakaar a yóbbu dañu koy leeral ci jënd gi. Toppandoo bi dina feeñ bu jënd gi duggee ci yoonu yóbbu. Su yóbbu bi yéex lool, waxtaanal ak ndimbal te joxe limu sa jënd."
+          ]
+        },
+        {
+          "titre": "Bu ñu la joxee",
+          "paragraphes": [
+            "Xoolal mbir yi bu ñu leen joxee. Su mbir amul, yàqu, walla wuute ak li nga jënd, nettalil Sen Marché bu gaaw te yokk nataal su mëntee ak limu sa jënd."
+          ]
+        },
+        {
+          "titre": "Delloo xaalis",
+          "paragraphes": [
+            "Su mbir mi nga fey amul walla ñu nangu sa jottali, Sen Marché dina la xamal li ñu tànn: delloo xaalisu mbir mi walla beneen ndigal bu ngeen nangu. Bu mëntee dañuy delloo ci yoonu fey bi. Waxtu bi xaalis bi di dugg aju na itam ci yoonu fey bi. Sa sañ-sañ ci yoonu réew mi ci dellu ci sa xalaat ak jottali dañu koy sàmm."
+          ]
+        },
+        {
+          "titre": "Garanti mbir yu yees ak « Bonne teinte »",
+          "paragraphes": [
+            "Su mbirum lekk bi yàqu ci yóbbu bi, yónneeel nataal ak sa jottali ci ndimbal: Sen Marché dina saytu ko te digal la beneen mbir walla avoir. Ci garanti « Bonne teinte », xoolal sart yi ci xët Sart yi ci jaay bi."
+          ]
+        }
+      ]
+    },
+    "aide": {
+      "titre": "Ndimbal ak laaj yi ñu gën a laaj",
+      "intro": "Tontu yi ci laaj yi nit ñu gën a laaj ci jënd ci Sen Marché.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Naka lañuy fey ?",
+          "paragraphes": [
+            "Fey gi dañu koy def laata yóbbu bi ak Wave walla Orange Money. Fey bu ñu defee ci yóbbu bi amul."
+          ]
+        },
+        {
+          "titre": "Kan moo jaay mbir yi ?",
+          "paragraphes": [
+            "Yaa ngi jënd ci Sen Marché. Ndaw yi ñoo indi mbir yi ci marse bi; Sen Marché moo nangu fey, waajal yóbbu ak saytu laaj yi gannaaw jënd."
+          ]
+        },
+        {
+          "titre": "Kaay lañuy waajal sama jënd ?",
+          "paragraphes": [
+            "Gannaaw bu fey gi dëggalee. Xibaaru yóbbu ak waxtu bi ñu yaakaar dañu leen di wone ci yoonu jënd."
+          ]
+        },
+        {
+          "titre": "Mbir amul walla yàqu, lan laay def ?",
+          "paragraphes": [
+            "Waxtaanal ak ndimbal bu gaaw ak limu sa jënd te yokk nataal su mëntee ngir leeral jafe-jafe bi. Sen Marché dina saytu laaj bi te digal la benn ndigal."
+          ]
+        },
+        {
+          "titre": "Naka laay laaj xaalis bi ?",
+          "paragraphes": [
+            "Bindal ndimbal ak limu sa jënd ak lu tax nga laaj. Su mbir amul walla ñu nangu sa laaj, dañuy delloo xaalis ci yoonu fey bi bu mëntee."
+          ]
+        },
+        {
+          "titre": "Melokaanu sama fondeteñ neexul",
+          "paragraphes": [
+            "Garanti « Bonne teinte » dafay jox la soppi bu amul fey walla avoir. Mbir mi war na bañ a ubbi; testeur mën nañu ko nangu su ñu ko defare woon ni testeur. Sart yi nekk nañu ci xët Sart yi ci jaay bi."
+          ]
+        },
+        {
+          "titre": "Naka laay jot Sen Marché ?",
+          "paragraphes": [
+            "Jëfandikool butoŋ WhatsApp bi feeñ ci xët wi. Bindal limu sa jënd ngir gaawal tontu bi."
+          ]
+        }
+      ]
+    }
   }
 }
