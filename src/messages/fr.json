@@ -530,5 +530,181 @@
     "terminer": "Terminer",
     "enregistrement": "Enregistrement…",
     "erreur": "Impossible d’enregistrer pour le moment. Vérifie tes réponses et réessaie."
+  },
+  "adresses": {
+    "titre": "Mes adresses",
+    "intro": "Enregistre les lieux où nous pouvons te livrer.",
+    "ajouter": "Ajouter une adresse",
+    "nouvelle": "Nouvelle adresse",
+    "modifier": "Modifier",
+    "annuler": "Annuler",
+    "libelle": "Nom de l’adresse",
+    "libelleExemple": "Maison, travail…",
+    "region": "Région",
+    "quartier": "Quartier ou commune",
+    "quartierExemple": "Ex. Liberté 6, Dakar",
+    "zone": "Zone de livraison",
+    "zoneAucune": "Je ne connais pas ma zone",
+    "repere": "Repère pour le livreur (facultatif)",
+    "repereExemple": "Derrière la mosquée, portail bleu…",
+    "position": "Épingle sur la carte",
+    "aideCarte": "Appuie sur la carte ou déplace l’épingle pour marquer l’entrée.",
+    "gps": "Utiliser ma position GPS",
+    "gpsChargement": "Recherche de ta position…",
+    "gpsErreur": "Position indisponible. Autorise la localisation ou place l’épingle manuellement.",
+    "epingle": "Épingle de ton adresse. Fais-la glisser pour déplacer le point.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "attribution": "Carte",
+    "adresseParDefaut": "Utiliser comme adresse par défaut",
+    "parDefaut": "Par défaut",
+    "definirParDefaut": "Choisir par défaut",
+    "supprimer": "Supprimer",
+    "enregistrer": "Enregistrer l’adresse",
+    "enregistrement": "Enregistrement…",
+    "aucune": "Tu n’as pas encore enregistré d’adresse.",
+    "erreur": "Impossible d’enregistrer cette adresse. Vérifie les informations et réessaie.",
+    "adresseLieeCommande": "Cette adresse est liée à une commande et ne peut plus être modifiée ou supprimée.",
+    "positionChoisie": "Épingle placée : {latitude}, {longitude}",
+    "positionAucune": "Aucune épingle placée pour l’instant. Appuie sur la carte ou renseigne les deux champs ci-dessous.",
+    "livraison": {
+      "AVAILABLE": "Livraison disponible dans cette région.",
+      "SOON": "Livraison bientôt disponible dans cette région.",
+      "LATER": "Livraison pas encore disponible dans cette région."
+    },
+    "erreurs": {
+      "label": "Donne un nom de 2 à 40 caractères, par exemple « Maison ».",
+      "regionId": "Choisis une région.",
+      "zoneId": "Choisis une zone de livraison de cette région.",
+      "district": "Indique le quartier ou la commune (2 caractères minimum).",
+      "landmark": "Le repère ne peut pas dépasser 200 caractères.",
+      "lat": "L’épingle doit être posée au Sénégal, et les deux champs remplis.",
+      "lng": "La longitude doit être comprise entre -17,8 et -11,2."
+    }
+  },
+  "panier": {
+    "titre": "Mon panier",
+    "nombre": "{nombre} article(s)",
+    "vide": "Ton panier est vide pour le moment.",
+    "continuer": "Continuer mes achats",
+    "chargement": "Récupération de ton panier…",
+    "resume": "Résumé de la commande",
+    "sousTotal": "Sous-total",
+    "adresse": "Adresse de livraison",
+    "aucuneAdresse": "Ajoute une adresse pour calculer la livraison.",
+    "gererAdresses": "Gérer mes adresses",
+    "connexionAdresse": "Connecte-toi pour retrouver tes adresses et calculer la livraison.",
+    "seConnecter": "Se connecter",
+    "livraison": "Livraison",
+    "aDeterminer": "À déterminer",
+    "zone": "Zone : {zone}",
+    "minimumAtteint": "Le minimum de commande est atteint.",
+    "resteMinimum": "Encore {montant} pour atteindre le minimum de {minimum}.",
+    "creneau": "Créneau souhaité",
+    "creneaux": {
+      "matin": "Matin (8 h–12 h)",
+      "midi": "Après-midi (12 h–16 h)",
+      "soir": "Fin de journée (16 h–20 h)"
+    },
+    "totalIndicatif": "Total indicatif",
+    "paiementBientot": "Payer avec Wave",
+    "prixConfirme": "Les prix et le stock seront confirmés avant le paiement.",
+    "retirer": "Retirer",
+    "vider": "Vider le panier",
+    "diminuer": "Diminuer la quantité de {nom}",
+    "augmenter": "Augmenter la quantité de {nom}",
+    "syncErreur": "La synchronisation du panier a échoué. Vérifie ta connexion puis recharge la page.",
+    "paiementEnCours": "Connexion au paiement…",
+    "erreurs": {
+      "non-connecte": "Connecte-toi pour confirmer la commande.",
+      "adresse": "Choisis une adresse dans une zone actuellement livrée.",
+      "panier": "Le panier est vide ou contient des quantités invalides.",
+      "stock": "Un article n’est plus disponible dans la quantité demandée. Actualise le panier.",
+      "minimum": "Le minimum de commande de cette zone n’est pas atteint.",
+      "configuration": "Ce moyen de paiement n’est pas encore configuré.",
+      "indisponible": "Le paiement est momentanément indisponible. Réessaie dans quelques instants.",
+      "session-en-cours": "Une session de paiement est déjà ouverte. Termine-la ou attends son expiration avant de choisir un autre moyen de paiement."
+    },
+    "moyenPaiement": "Moyen de paiement",
+    "moyens": {
+      "WAVE": "Wave",
+      "ORANGE_MONEY": "Orange Money"
+    },
+    "payerAvec": "Payer avec {moyen}"
+  },
+  "commande": {
+    "numero": "Commande {number}",
+    "accueil": "Retour à l’accueil",
+    "retourPanier": "Retour au panier",
+    "suivre": "Suivre ma commande",
+    "payee": {
+      "titre": "Paiement confirmé",
+      "texte": "Ton paiement est vérifié. Ta commande est confirmée et sa préparation peut commencer."
+    },
+    "attente": {
+      "titre": "Vérification du paiement en cours",
+      "texte": "Le prestataire de paiement n’a pas encore confirmé la transaction à notre serveur. Cette page affichera la confirmation après vérification.",
+      "conseil": "Ne relance pas le paiement. Actualise cette page dans quelques instants pour vérifier le statut."
+    },
+    "annulee": {
+      "titre": "Commande annulée",
+      "texte": "La session de paiement a échoué ou a expiré. Les articles réservés ont été remis en stock."
+    }
+  },
+  "profil": {
+    "titre": "Mes informations",
+    "prenom": "Prénom",
+    "genre": "Thème personnel",
+    "genres": { "F": "Femme", "M": "Homme", "X": "Neutre" },
+    "langue": "Langue préférée",
+    "langues": { "fr": "Français", "wo": "Wolof" },
+    "region": "Région préférée",
+    "disponibilite": {
+      "AVAILABLE": "Livraison disponible",
+      "SOON": "Bientôt disponible",
+      "LATER": "Pas encore disponible"
+    },
+    "telephone": "Téléphone",
+    "email": "Adresse e-mail",
+    "sauver": "Enregistrer mes informations",
+    "enregistrement": "Enregistrement…",
+    "enregistre": "Tes informations ont été enregistrées.",
+    "erreur": "Impossible d’enregistrer tes informations. Vérifie les champs et réessaie.",
+    "historique": "Mes commandes",
+    "articles": "{nombre} article(s)",
+    "aucuneCommande": "Tu n’as pas encore passé de commande.",
+    "suivre": "Détails et suivi",
+    "recommander": "Recommander cette commande",
+    "ajoute": "Les articles encore disponibles ont été ajoutés.",
+    "voirPanier": "Voir le panier",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "En attente de paiement",
+      "PAYEE": "Payée",
+      "EN_PREPARATION": "En préparation",
+      "EN_LIVRAISON": "En livraison",
+      "LIVREE": "Livrée",
+      "ANNULEE": "Annulée",
+      "REMBOURSEE": "Remboursée"
+    }
+  },
+  "suiviCommande": {
+    "titre": "Suivi de commande",
+    "numero": "Commande {number}",
+    "etapes": "Étapes de la commande",
+    "timeline": "Progression",
+    "resume": "Récapitulatif",
+    "total": "Total payé",
+    "livraison": "Adresse de livraison",
+    "codeTitre": "Code à donner au livreur à la réception",
+    "codeAccessible": "Code de livraison à quatre chiffres",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "En attente de paiement",
+      "PAYEE": "Paiement confirmé",
+      "EN_PREPARATION": "Commande en préparation",
+      "EN_LIVRAISON": "Commande en livraison",
+      "LIVREE": "Commande livrée",
+      "ANNULEE": "Commande annulée",
+      "REMBOURSEE": "Commande remboursée"
+    }
   }
 }

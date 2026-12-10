@@ -37,3 +37,40 @@ h3,
     display: none;
   }
 }
+
+/* Épingle d'adresse sur la carte MapLibre (tâche 2.4).
+   Couleurs prises aux variables du design system : l'épingle suit donc le
+   thème de l'univers courant (`data-universe`, `data-gender`).
+
+   MapLibre réécrit la `transform` de l'élément du marqueur à chaque rendu pour
+   le positionner : la goutte tourne donc sur un enfant, sinon la rotation est
+   écrasée et l'épingle s'affiche de travers. */
+.senmarche-map-pin {
+  width: 24px;
+  height: 24px;
+  cursor: grab;
+}
+
+.senmarche-map-pin > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--primary-foreground);
+  border-radius: 50% 50% 50% 0;
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgb(var(--shadow-color) / 35%);
+  transform: rotate(-45deg);
+}
+
+/* Zoom + / − de MapLibre : la bibliothèque les dessine en 29 px, sous la cible
+   tactile de 48 px imposée par la règle n° 7. On les agrandit sans toucher à
+   l'icône, que MapLibre pose en image de fond centrée.
+
+   Le sélecteur passe par `.senmarche-carte` à dessein : la règle de MapLibre
+   (`.maplibregl-ctrl-group button`) a la même spécificité que la nôtre, et sa
+   feuille est importée par le composant, donc après `globals.css` — à égalité,
+   c'est elle qui gagnerait. Le conteneur en plus nous met devant. */
+.senmarche-carte .maplibregl-ctrl-group button {
+  width: 48px;
+  height: 48px;
+}

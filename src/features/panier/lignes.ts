@@ -1,15 +1,13 @@
 /**
  * Lignes de panier — logique pure, sans React ni navigateur.
  *
- * Le panier complet (persistance serveur, fusion connecté/non connecté, frais
- * de livraison par zone, minimum de commande) est la tâche 2.5. Ici on ne
- * couvre que ce dont la tâche 1.4 a besoin : savoir ce que contient le panier
- * pour que le bouton « + » d'une carte produit fasse quelque chose de vrai, et
- * que le compteur de l'en-tête affiche un nombre juste.
+ * Ces fonctions pures servent au store local, au compteur d'en-tête et à la
+ * page panier. La synchronisation serveur et les règles de livraison vivent
+ * dans leurs composants/actions respectifs.
  *
  * Tout est écrit en fonctions pures sur un tableau immuable pour que cette
  * logique soit testable sans monter de composant — et réutilisable telle quelle
- * quand 2.5 branchera le serveur par-dessus.
+ * et côté serveur quand le compte est connecté.
  *
  * Règle n° 1 de CLAUDE.md : les montants sont des entiers de FCFA.
  */
@@ -108,7 +106,7 @@ export function nombreArticles(lignes: readonly LignePanier[]): number {
   return lignes.reduce((total, ligne) => total + ligne.quantite, 0);
 }
 
-/** Total des lignes en FCFA, hors livraison (ajoutée en tâche 2.5). */
+/** Total des lignes en FCFA, hors frais de livraison. */
 export function totalLignes(lignes: readonly LignePanier[]): number {
   return lignes.reduce((total, ligne) => total + ligne.prixUnitaire * ligne.quantite, 0);
 }

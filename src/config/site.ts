@@ -50,3 +50,18 @@ export const otp = {
 export const locales = ['fr', 'wo'] as const;
 export const localeParDefaut = 'fr' satisfies (typeof locales)[number];
 export type Locale = (typeof locales)[number];
+
+/**
+ * Fond de carte MapLibre (tâche 2.4).
+ *
+ * `NEXT_PUBLIC_MAP_STYLE_URL` permet de changer de fournisseur de tuiles sans
+ * toucher au code. Le défaut, OpenFreeMap, est gratuit et **sans clé** : aucun
+ * secret n'est donc nécessaire pour faire tourner la carte en local. Un
+ * fournisseur à clé (MapTiler, Stadia…) met sa clé dans l'URL du style, et
+ * cette URL part dans le navigateur — n'y mettre qu'une clé restreinte par
+ * domaine, jamais un secret serveur.
+ */
+export const carte = {
+  styleUrl:
+    process.env.NEXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/positron',
+} as const;
