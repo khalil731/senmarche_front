@@ -215,6 +215,9 @@ model Verification {
   @@index([identifier])
 }
 
+// `id` est généré par Better Auth, comme pour Session / Account / Verification :
+// son générateur de tables ajoute cette colonne à tous ses modèles, et sans elle
+// la vérification de schéma fait échouer chaque lecture de session.
 model RateLimit {
   id          String @id
   key         String @unique
