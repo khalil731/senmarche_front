@@ -3,6 +3,7 @@
 import { usePathname } from '@/i18n/navigation';
 import { useEffect } from 'react';
 
+import { authClient } from '@/lib/auth-client';
 import { universDepuisChemin } from '@/features/navigation/liens';
 
 /**
@@ -12,9 +13,8 @@ import { universDepuisChemin } from '@/features/navigation/liens';
  * la barre basse et le fond changent de couleur ensemble quand on entre dans
  * l'univers Beauté (règle n° 6 : la couleur ne vient que des tokens).
  *
- * `data-gender` reste à `x` (thème sable/or neutre) : le genre vient du profil,
- * en sprint 2. La transition animée en cercle depuis le bouton cliqué est la
- * tâche 1.2 ; ici c'est un simple fondu de couleurs, piloté en CSS.
+ * `data-gender` suit le profil Better Auth (ou la préférence locale pendant
+ * l'onboarding) ; les tokens CSS appliquent alors le thème Beauté adapté.
  *
  * Ne rend rien — c'est un effet de bord assumé sur le document.
  */
@@ -24,6 +24,23 @@ export function UniversSelonRoute() {
   useEffect(() => {
     document.documentElement.dataset.universe = universDepuisChemin(chemin);
   }, [chemin]);
+
+  useEffect(() => {
+    const appliquerGenre = (genre: string | null | undefined) => {
+      if (genre !== 'F' && genre !== 'M' && genre !== 'X') return;
+      const valeur = genre.toLowerCase();
+      document.documentElement.dataset.gender = valeur;
+      window.localStorage.setItem('senmarche:genre', valeur);
+    };
+
+    const preference = window.localStorage.getItem('senmarche:genre');
+    if (preference) appliquerGenre(preference.toUpperCase());
+
+    void authClient
+      .getSession()
+      .then(({ data }) => appliquerGenre(data?.user.gender))
+      .catch(() => undefined);
+  }, []);
 
   return null;
 }

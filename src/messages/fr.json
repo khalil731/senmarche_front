@@ -480,5 +480,35 @@
     "confidentialite": "Ton numéro sert à sécuriser ton compte et à suivre tes commandes. Il n’est jamais affiché aux vendeuses partenaires.",
     "ou": "ou",
     "google": "Continuer avec Google"
+  },
+  "bienvenue": {
+    "progression": "Étape {etape} sur {total}",
+    "prenomTitre": "Comment tu t’appelles ?",
+    "prenomIntro": "On utilise ton prénom pour personnaliser ton accueil.",
+    "prenomLabel": "Ton prénom",
+    "genreTitre": "Quel thème te ressemble ?",
+    "genreIntro": "Choisis une option. Tu peux préférer le thème neutre. Le thème Beauté s’adapte tout de suite à ton choix.",
+    "genre": {
+      "F": "Femme",
+      "M": "Homme",
+      "X": "Je préfère ne pas préciser"
+    },
+    "apercuTitre": "Aperçu du thème Beauté",
+    "apercuCarte": "Ravie de te voir, {prenom} !",
+    "apercuPrenom": "toi",
+    "apercuBouton": "Découvrir Beauté",
+    "regionTitre": "Où habites-tu ?",
+    "regionIntro": "Choisis ta région. On te dira si la livraison y est déjà disponible.",
+    "regionLabel": "Ta région",
+    "livraison": {
+      "AVAILABLE": "Livraison disponible",
+      "SOON": "Bientôt disponible",
+      "LATER": "Pas encore disponible"
+    },
+    "continuer": "Continuer",
+    "retour": "Retour",
+    "terminer": "Terminer",
+    "enregistrement": "Enregistrement…",
+    "erreur": "Impossible d’enregistrer pour le moment. Vérifie tes réponses et réessaie."
   }
 }

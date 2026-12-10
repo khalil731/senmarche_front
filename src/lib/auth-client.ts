@@ -1,6 +1,10 @@
 'use client';
 
 import { createAuthClient } from 'better-auth/react';
-import { phoneNumberClient } from 'better-auth/client/plugins';
+import { inferAdditionalFields, phoneNumberClient } from 'better-auth/client/plugins';
 
-export const authClient = createAuthClient({ plugins: [phoneNumberClient()] });
+import type { auth } from '@/lib/auth';
+
+export const authClient = createAuthClient({
+  plugins: [phoneNumberClient(), inferAdditionalFields<typeof auth>()],
+});
