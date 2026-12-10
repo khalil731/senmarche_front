@@ -72,6 +72,7 @@ export const schemaFiltresCatalogue = z
     /** Règle d'or du projet : mettre en avant ce qui est produit au Sénégal. */
     local: drapeau,
     promo: drapeau,
+    gie: drapeau,
     page: z.coerce.number().int().min(1).max(PAGES_MAX).catch(1),
   })
   .transform((filtres) => {
@@ -96,6 +97,7 @@ export const CHAMPS_FILTRE = {
   prixMax: 'prixMax',
   local: 'local',
   promo: 'promo',
+  gie: 'gie',
   page: 'page',
 } as const;
 
@@ -127,6 +129,7 @@ export function versParametres(filtres: Partial<FiltresCatalogue>): URLSearchPar
   if (filtres.prixMax !== undefined) params.set(CHAMPS_FILTRE.prixMax, String(filtres.prixMax));
   if (filtres.local) params.set(CHAMPS_FILTRE.local, '1');
   if (filtres.promo) params.set(CHAMPS_FILTRE.promo, '1');
+  if (filtres.gie) params.set(CHAMPS_FILTRE.gie, '1');
   if (filtres.page !== undefined && filtres.page > 1) {
     params.set(CHAMPS_FILTRE.page, String(filtres.page));
   }
@@ -149,6 +152,10 @@ export function versUrl(chemin: string, filtres: Partial<FiltresCatalogue>): str
  */
 export function aMoinsUnFiltre(filtres: FiltresCatalogue): boolean {
   return (
-    filtres.local || filtres.promo || filtres.prixMin !== undefined || filtres.prixMax !== undefined
+    filtres.local ||
+    filtres.promo ||
+    filtres.gie ||
+    filtres.prixMin !== undefined ||
+    filtres.prixMax !== undefined
   );
 }

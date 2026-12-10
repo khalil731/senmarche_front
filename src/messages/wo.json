@@ -138,7 +138,8 @@
     "chargerPlus": "Xoolal yeneen mbir",
     "aucunResultat": "Amul mbir mu ànd ak tànn yi. Yaatalal njëg gi walla far benn tànn.",
     "catalogueAVenir": "Rayoŋ bii amagul mbir. Dina feesal bu ñu duggee katalog bi.",
-    "indisponible": "Katalog bi mënul woo. Xoolal sa konekaasioŋ."
+    "indisponible": "Katalog bi mënul woo. Xoolal sa konekaasioŋ.",
+    "gieLabel": "Mbir yu GIE"
   },
   "produit": {
     "marche": "Marse",
@@ -372,5 +373,17 @@
         }
       ]
     }
+  },
+  "partenaires": {
+    "badge": "{type} · {nom}",
+    "types": {
+      "VENDEUSE_MARCHE": "Ndaw jaaykat",
+      "GIE": "GIE",
+      "PRODUCTEUR": "Jëfandikukat",
+      "BOUTIQUE": "Buutik"
+    },
+    "photoAlt": "Nataalu {nom}",
+    "produitsTitre": "Mbir yi {nom} di jaay",
+    "aucunProduit": "Ndaw bii amagul mbir mu ñu mën a jënd leegi."
   }
 }
