@@ -505,6 +505,26 @@
       "SOON": "Bientôt disponible",
       "LATER": "Pas encore disponible"
     },
+    "carte": {
+      "carteSenegal": "Carte interactive des 14 régions du Sénégal",
+      "carteRegion": "Carte des départements de {region}",
+      "region": "{nom} : {statut}. Activer pour voir les départements.",
+      "departement": "Département {nom}",
+      "statut": {
+        "AVAILABLE": "Livraison disponible",
+        "SOON": "Bientôt disponible",
+        "LATER": "Pas encore disponible"
+      },
+      "autresRegions": "Autres régions",
+      "legende": "Légende des statuts de livraison",
+      "regionSelectionnee": "Ta région",
+      "choisirRegion": "Choisis ta région",
+      "aideCarte": "Appuie sur une région pour la sélectionner et voir ses départements.",
+      "voirDepartements": "Voir les départements",
+      "retourCarte": "Retour à la carte du Sénégal",
+      "zoomDans": "Départements de {region}",
+      "choisirDepartement": "Choisis un département"
+    },
     "continuer": "Continuer",
     "retour": "Retour",
     "terminer": "Terminer",

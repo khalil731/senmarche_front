@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 
 import { useRouter } from '@/i18n/navigation';
 
-import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { enregistrerOnboarding } from '@/features/auth/onboarding-action';
+import { CarteSenegal } from '@/components/map/CarteSenegal';
 
 type Genre = 'F' | 'M' | 'X';
 type Region = { id: string; name: string; availability: 'AVAILABLE' | 'SOON' | 'LATER' };
@@ -26,7 +27,9 @@ export function OnboardingForm({
   const [etape, setEtape] = useState(0);
   const [prenom, setPrenom] = useState(prenomInitial);
   const [genre, setGenre] = useState<Genre>(genreInitial);
-  const [regionId, setRegionId] = useState(regions[0]?.id ?? '');
+  const [regionId, setRegionId] = useState(
+    regions.find((region) => region.availability === 'AVAILABLE')?.id ?? regions[0]?.id ?? '',
+  );
   const [erreur, setErreur] = useState(false);
   const [enCours, setEnCours] = useState(false);
 
@@ -139,26 +142,11 @@ export function OnboardingForm({
           <div>
             <h1 className="font-display text-3xl font-extrabold">{t('regionTitre')}</h1>
             <p className="mt-2 leading-relaxed text-muted-foreground">{t('regionIntro')}</p>
-            <div role="radiogroup" aria-label={t('regionLabel')} className="mt-5 grid gap-2 sm:grid-cols-2">
-              {regions.map((region) => (
-                <button
-                  key={region.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={regionId === region.id}
-                  onClick={() => setRegionId(region.id)}
-                  className={`touch-48 flex items-center gap-3 rounded-card border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${regionId === region.id ? 'border-primary bg-soft' : 'border-border bg-background hover:bg-soft'}`}
-                >
-                  <MapPin aria-hidden className="size-5 shrink-0 text-primary" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{region.name}</span>
-                    <span className="block text-xs text-muted-foreground">
-                      {t(`livraison.${region.availability}`)}
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
+            <CarteSenegal
+              regions={regions}
+              regionId={regionId}
+              onSelect={setRegionId}
+            />
           </div>
         ) : null}
 
