@@ -3,6 +3,7 @@
     "chargement": "Mungi ñëw…",
     "erreur": "Am na njuumte.",
     "ecouter": "Dégluleel tur wi",
+    "ecouterNom": "Dégluleel « {nom} »",
     "reessayer": "Jéemaat"
   },
   "navigation": {
@@ -16,6 +17,7 @@
     "beaute": "Rafet",
     "compte": "Sama kont",
     "panier": "Panyee",
+    "panierArticles": "Panyee : {nombre} mbir",
     "rechercherLabel": "Seet mbir walla ñam",
     "rechercherPlaceholder": "Tamaate, ceebu jën…",
     "aide": "Ndimbal",
@@ -114,8 +116,11 @@
   "produit": {
     "local": "Réew mi",
     "deSaison": "Ci jamono",
+    "promo": "Wañi",
     "remise": "−{pourcent} %",
-    "unite": "ci {unite} bi"
+    "unite": "ci {unite} bi",
+    "ajouterAuPanier": "Yokk {nom} ci panyee bi",
+    "ajouteAuPanier": "{nom} dañu ko yokk ci panyee bi"
   },
   "plat": {
     "minutes": "{minutes} sim",

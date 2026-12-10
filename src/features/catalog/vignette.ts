@@ -25,6 +25,10 @@ export const CHAMPS_VIGNETTE_PRODUIT = {
   saleUnit: true,
   isLocal: true,
   seasonMonths: true,
+  // Audio wolof du nom, pour le bouton 🔊 de la carte (tâche 1.4). C'est une
+  // URL de fichier public : rien de sensible, contrairement aux champs de
+  // modération ou au prix de cession.
+  audioWo: true,
 } as const satisfies Prisma.ProductSelect;
 
 export type ProduitVignette = Prisma.ProductGetPayload<{
