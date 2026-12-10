@@ -204,5 +204,173 @@
     "minutes": "{minutes} min",
     "budgetEconomique": "Petit budget",
     "budgetMoyen": "Budget moyen"
+  },
+  "legal": {
+    "cgv": {
+      "titre": "Conditions de vente",
+      "intro": "Les règles essentielles applicables à une commande passée sur Sen Marché.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Qui vend et qui vous accompagne ?",
+          "paragraphes": [
+            "Vous achetez auprès de Sen Marché. Sen Marché encaisse le paiement, organise la livraison et reste votre interlocuteur pour le suivi, les réclamations et les remboursements. Les vendeuses partenaires fournissent les produits à Sen Marché."
+          ]
+        },
+        {
+          "titre": "Produits et prix",
+          "paragraphes": [
+            "Les fiches précisent les caractéristiques disponibles, le prix en FCFA et l’unité de vente. Vérifiez le contenu de votre panier et le total affiché avant de confirmer. Le prix et la disponibilité peuvent évoluer avant la validation de la commande."
+          ]
+        },
+        {
+          "titre": "Commande et paiement",
+          "paragraphes": [
+            "La commande est confirmée après validation du paiement par Wave ou Orange Money. Le paiement à la livraison n’est pas proposé. La préparation commence après confirmation du paiement. Les modalités et le montant de livraison sont affichés avant la confirmation finale."
+          ]
+        },
+        {
+          "titre": "Annulation, rétractation et réclamation",
+          "paragraphes": [
+            "Pour annuler une commande ou signaler un problème, contactez notre assistance dès que possible avec votre numéro de commande. Les droits prévus par la réglementation sénégalaise applicable, notamment en matière de vente à distance, restent applicables. Une demande de rétractation peut être adressée à Sen Marché par un moyen permettant d’en garder la trace ; nous vous indiquerons les modalités de traitement."
+          ]
+        },
+        {
+          "titre": "Produits manquants ou litige",
+          "paragraphes": [
+            "Si un article est indisponible après paiement, ou si un problème est constaté sur la commande, Sen Marché examine la situation et vous propose le remboursement de l’article concerné ou une solution convenue avec vous. Un remboursement est effectué via le moyen de paiement d’origine lorsque cela est possible."
+          ]
+        },
+        {
+          "titre": "Garantie « Bonne teinte »",
+          "paragraphes": [
+            "Pour un fond de teint acheté avec une recommandation de teinte Sen Marché, si la teinte reçue ne convient pas, contactez-nous après la livraison. Nous proposons un échange sans frais ou un avoir. Le produit doit être non ouvert ; un testeur peut être accepté si le produit a été préparé comme testeur. Cette garantie commerciale s’ajoute aux droits légaux applicables."
+          ]
+        }
+      ]
+    },
+    "confidentialite": {
+      "titre": "Confidentialité",
+      "intro": "Comment Sen Marché utilise les informations nécessaires au service.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Informations utilisées",
+          "paragraphes": [
+            "Pour préparer et livrer une commande, nous utilisons les informations que vous fournissez, comme votre nom, votre numéro de téléphone, votre adresse, les articles commandés et les informations nécessaires au paiement. Les prestataires de paiement traitent les données de paiement selon leurs propres conditions ; Sen Marché ne demande pas votre code secret Wave ou Orange Money."
+          ]
+        },
+        {
+          "titre": "Pourquoi nous les utilisons",
+          "paragraphes": [
+            "Ces informations servent à gérer votre compte et vos commandes, organiser la livraison, vous informer du suivi, répondre à vos demandes et prévenir les erreurs ou les fraudes. Nous ne vendons pas vos données personnelles."
+          ]
+        },
+        {
+          "titre": "Partage et conservation",
+          "paragraphes": [
+            "Les informations utiles sont communiquées uniquement aux personnes et prestataires qui en ont besoin pour traiter votre commande (par exemple, livraison et paiement). Elles sont conservées le temps nécessaire au service et aux obligations légales applicables, puis supprimées ou rendues non identifiantes lorsque cela est possible."
+          ]
+        },
+        {
+          "titre": "Vos choix et vos droits",
+          "paragraphes": [
+            "Vous pouvez demander l’accès, la correction ou la suppression des informations liées à votre compte et poser une question sur leur utilisation en contactant l’assistance Sen Marché. Certains éléments peuvent être conservés lorsque la loi l’exige. Les traitements sont encadrés par la loi sénégalaise n° 2008-12 relative à la protection des données à caractère personnel."
+          ]
+        },
+        {
+          "titre": "Conseil beauté",
+          "paragraphes": [
+            "La fonctionnalité d’analyse du teint n’est pas encore disponible dans le service actuel. Si elle est proposée, les informations collectées et leur usage seront expliqués avant activation et soumis à votre consentement."
+          ]
+        }
+      ]
+    },
+    "livraison": {
+      "titre": "Livraison, remboursements et garanties",
+      "intro": "Les informations utiles avant et après la réception de votre commande.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Zone et frais",
+          "paragraphes": [
+            "Les zones desservies, les frais et les créneaux disponibles sont indiqués pendant la commande selon l’adresse renseignée. Le montant total, livraison comprise, est présenté avant le paiement."
+          ]
+        },
+        {
+          "titre": "Préparation et suivi",
+          "paragraphes": [
+            "Nous préparons la commande après confirmation du paiement. Le délai ou le créneau estimé est communiqué au moment de la commande. Le suivi est disponible dès que la commande entre dans le circuit de livraison. Si un retard important survient, contactez l’assistance avec votre numéro de commande."
+          ]
+        },
+        {
+          "titre": "À la réception",
+          "paragraphes": [
+            "Vérifiez les articles dès la livraison. Si un produit est manquant, endommagé ou ne correspond pas à la commande, signalez-le à Sen Marché dès que possible en joignant, si vous le pouvez, une photo et votre numéro de commande."
+          ]
+        },
+        {
+          "titre": "Remboursement",
+          "paragraphes": [
+            "Lorsqu’un article payé ne peut pas être fourni, ou qu’une réclamation est acceptée, Sen Marché vous informe de la solution retenue : remboursement de l’article concerné ou autre solution convenue. Le remboursement est renvoyé sur le moyen de paiement d’origine lorsque cela est possible. Le délai de crédit dépend ensuite du prestataire de paiement. Les droits légaux de rétractation et de recours restent applicables."
+          ]
+        },
+        {
+          "titre": "Garantie de fraîcheur et « Bonne teinte »",
+          "paragraphes": [
+            "Pour un article frais ou endommagé à la livraison, envoyez un signalement avec une photo à l’assistance : Sen Marché examine la demande et propose un remplacement ou un avoir. Pour la garantie « Bonne teinte », consultez les conditions détaillées sur la page Conditions de vente."
+          ]
+        }
+      ]
+    },
+    "aide": {
+      "titre": "Aide et questions fréquentes",
+      "intro": "Les réponses aux questions les plus courantes sur les commandes Sen Marché.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Comment payer ?",
+          "paragraphes": [
+            "Le paiement se fait avant la livraison par Wave ou Orange Money. Le paiement à la livraison n’est pas disponible."
+          ]
+        },
+        {
+          "titre": "Qui vend les produits ?",
+          "paragraphes": [
+            "Vous achetez auprès de Sen Marché. Les partenaires approvisionnent le marché ; Sen Marché encaisse, organise la livraison et traite les demandes après-vente."
+          ]
+        },
+        {
+          "titre": "Quand ma commande est-elle préparée ?",
+          "paragraphes": [
+            "Après confirmation du paiement. Les informations de livraison et le créneau estimé apparaissent pendant le parcours de commande."
+          ]
+        },
+        {
+          "titre": "Un article est manquant ou abîmé, que faire ?",
+          "paragraphes": [
+            "Contactez l’assistance dès que possible avec votre numéro de commande et une photo si elle aide à décrire le problème. Sen Marché étudie la demande et vous propose une solution."
+          ]
+        },
+        {
+          "titre": "Comment demander un remboursement ?",
+          "paragraphes": [
+            "Écrivez à l’assistance en indiquant votre numéro de commande et le motif. En cas d’article indisponible ou de réclamation acceptée, le remboursement est fait via le moyen de paiement d’origine lorsque possible."
+          ]
+        },
+        {
+          "titre": "La teinte de mon fond de teint ne me convient pas",
+          "paragraphes": [
+            "La garantie « Bonne teinte » prévoit un échange sans frais ou un avoir. Le produit doit être non ouvert ; un testeur peut être accepté s’il a été préparé comme tel. Les détails figurent dans les Conditions de vente."
+          ]
+        },
+        {
+          "titre": "Comment contacter Sen Marché ?",
+          "paragraphes": [
+            "Utilisez le bouton WhatsApp affiché sur le site. Pensez à inclure votre numéro de commande pour accélérer le traitement."
+          ]
+        }
+      ]
+    }
   }
 }

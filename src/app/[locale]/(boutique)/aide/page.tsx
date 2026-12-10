@@ -1,5 +1,5 @@
-import { PageAVenir } from '@/components/dev/PageAVenir';
+import { PageLegale } from '@/components/legal/PageLegale';
 
 export default function Page() {
-  return <PageAVenir cle="aide" tache="1.9" />;
+  return <PageLegale page="aide" />;
 }
