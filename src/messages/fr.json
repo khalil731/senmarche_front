@@ -84,6 +84,24 @@
     "reboursMinutes": "min",
     "reboursSecondes": "s"
   },
+  "recherche": {
+    "titreVide": "Chercher sur Sen Marché",
+    "titreResultats": "Résultats pour « {requete} »",
+    "suggestionsTitre": "Suggestions de recherche",
+    "suggestionProduit": "Produit",
+    "suggestionPlat": "Plat",
+    "voirTous": "Voir tous les résultats",
+    "chargement": "Recherche en cours…",
+    "aucuneSuggestion": "Aucune suggestion pour l’instant.",
+    "synonyme": "On a aussi cherché « {synonyme} ».",
+    "aide": "Saisis au moins deux caractères pour chercher un produit ou un plat.",
+    "produitsTitre": "Produits",
+    "platsTitre": "Plats",
+    "aucunResultat": "Aucun produit ni plat ne correspond à cette recherche.",
+    "conseil": "Essaie un autre mot, un nom plus court ou une orthographe différente.",
+    "indisponible": "La recherche n’a pas pu aboutir. Vérifie ta connexion et réessaie.",
+    "retourCatalogue": "Parcourir le marché"
+  },
   "catalogue": {
     "marcheTitre": "Le marché",
     "marcheDescription": "Fruits, légumes, poisson, riz, épices : ce qu'on trouve sur les étals, livré chez toi.",
