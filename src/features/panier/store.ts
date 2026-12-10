@@ -1,11 +1,9 @@
 /**
  * Panier côté navigateur (socle de la tâche 1.4).
  *
- * Le store ne contient aucune règle : il délègue tout à `lignes.ts` et ne fait
- * que tenir l'état et le persister. La tâche 2.5 remplacera `persist` par une
- * synchronisation serveur et une fusion à la connexion ; d'ici là, le panier
- * survit à un rechargement, ce qui est le minimum attendu sur un réseau qui
- * coupe.
+ * Le store délègue les règles à `lignes.ts` et persiste l'état localement. La
+ * page panier synchronise ce même état avec le compte lorsqu'il existe ; la
+ * persistance locale garde aussi le panier invité disponible hors connexion.
  */
 import { useSyncExternalStore } from 'react';
 

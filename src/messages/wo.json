@@ -581,5 +581,130 @@
       "lat": "Pin bi war naa teg ci Senegaal, te ñaari jëmm yi war nañu feesu.",
       "lng": "Longitude bi war naa nekk diggante -17,8 ak -11,2."
     }
+  },
+  "panier": {
+    "titre": "Sama panyee",
+    "nombre": "{nombre} mbir",
+    "vide": "Amul dara ci sa panyee léegi.",
+    "continuer": "Jàllal ci jaay bi",
+    "chargement": "Nu ngi seet sa panyee…",
+    "resume": "Li ñu war a fey",
+    "sousTotal": "Li ñu jënde",
+    "adresse": "Barab bi ñuy yóbbu",
+    "aucuneAdresse": "Yokk benn barab ngir xam yóbbu bi.",
+    "gererAdresses": "Saytu barab yi",
+    "connexionAdresse": "Dugg ngir gis say barab te xam yóbbu bi.",
+    "seConnecter": "Dugg",
+    "livraison": "Yóbbu",
+    "aDeterminer": "Dañu koy xam",
+    "zone": "Barab : {zone}",
+    "minimumAtteint": "Dañu agsi li gën a néew ci jaay bi.",
+    "resteMinimum": "Yokk {montant} ngir agsi {minimum}.",
+    "creneau": "Ban waxtu nga bëgg ñu yóbbu ?",
+    "creneaux": {
+      "matin": "Subë (8–12)",
+      "midi": "Digg bëccëg (12–16)",
+      "soir": "Ngoon (16–20)"
+    },
+    "totalIndicatif": "Limu xaalis",
+    "paiementBientot": "Fey ak Wave",
+    "prixConfirme": "Dañu dëggal njëg yi ak stock bi laata nga fey.",
+    "retirer": "Jël ko ci panyee bi",
+    "vider": "Far panyee bi",
+    "diminuer": "Wàññi {nom}",
+    "augmenter": "Yokk {nom}",
+    "syncErreur": "Panyee bi manula dëppoo. Seetal konekaasioŋ bi te yebbiwaat xët wi.",
+    "paiementEnCours": "Nu ngi jokkoo ak fey gi…",
+    "erreurs": {
+      "non-connecte": "Duggal ngir dëggal sa jënd.",
+      "adresse": "Tannal barab bu ñuy yóbbu léegi.",
+      "panier": "Panyee bi féete na walla limu mbir yi baaxul.",
+      "stock": "Am na mbir mu amul ci lim bi nga bëgg. Yebbiwaat panyee bi.",
+      "minimum": "Li gën a néew ci jaay bi agsiwul ci barab bii.",
+      "configuration": "Nu paregulu ban fey ngay jëfandikoo.",
+      "indisponible": "Fey gi amul léegi. Jéemaat ci kanam tuuti.",
+      "session-en-cours": "Am na benn fey bu ubbeeku. Jeexal ko walla xaar mu jeex bala ngay tànn yeneen pexe fey."
+    },
+    "moyenPaiement": "Ban fey ngay jëfandikoo",
+    "moyens": {
+      "WAVE": "Wave",
+      "ORANGE_MONEY": "Orange Money"
+    },
+    "payerAvec": "Fey ak {moyen}"
+  },
+  "commande": {
+    "numero": "Jënd {number}",
+    "accueil": "Delluwaat ci kër gi",
+    "retourPanier": "Delluwaat ci panyee bi",
+    "suivre": "Toppal sama jënd",
+    "payee": {
+      "titre": "Fey gi dëgg na",
+      "texte": "Dëggal nañu fey gi. Jënd gi dëgg na te mën nañu tàmbali waajal ko."
+    },
+    "attente": {
+      "titre": "Nu ngi seet fey gi",
+      "texte": "Kompani bu fey bi masul dëggal fey gi ci sunu serwër. Xët wi dina la wone bu ñu ko dëggalee.",
+      "conseil": "Bul feyaat. Yebbiwaat xët wi ci kanam tuuti ngir xool fey gi."
+    },
+    "annulee": {
+      "titre": "Jënd gi neen na",
+      "texte": "Sessioŋu fey bi amul walla jeex na. Mbir yi ñu téye dellu nañu ci stock bi."
+    }
+  },
+  "profil": {
+    "titre": "Sam xibaar",
+    "prenom": "Sa tur",
+    "genre": "Melokaan",
+    "genres": { "F": "Jigéen", "M": "Góor", "X": "Bu diggu" },
+    "langue": "Làkk bi nga tànn",
+    "langues": { "fr": "Farãse", "wo": "Wolof" },
+    "region": "Sa wàll",
+    "disponibilite": {
+      "AVAILABLE": "Yóbbu bi am na",
+      "SOON": "Dina am bu yàggul",
+      "LATER": "Amagul yóbbu bi ba leegi"
+    },
+    "telephone": "Telefon",
+    "email": "Imel",
+    "sauver": "Denc sam xibaar",
+    "enregistrement": "Dañuy denc…",
+    "enregistre": "Denc nañu sa xibaar.",
+    "erreur": "Mëneesul denc sa xibaar. Seetalal te jéemaat.",
+    "historique": "Sam jënd yi",
+    "articles": "{nombre} mbir",
+    "aucuneCommande": "Jëndagulo dara ba leegi.",
+    "suivre": "Xibaar ak toppandoo",
+    "recommander": "Jëndaat lii",
+    "ajoute": "Mbir yi amaat dugg nañu ci panyee bi.",
+    "voirPanier": "Xool panyee bi",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "Fey bi mooy ñëw",
+      "PAYEE": "Fey gi dëgg na",
+      "EN_PREPARATION": "Nu ngi waajal jënd gi",
+      "EN_LIVRAISON": "Nu ngi yóbbu jënd gi",
+      "LIVREE": "Yóbbu nañu jënd gi",
+      "ANNULEE": "Neenal nañu jënd gi",
+      "REMBOURSEE": "Delloo nañu xaalis bi"
+    }
+  },
+  "suiviCommande": {
+    "titre": "Toppandoo jënd gi",
+    "numero": "Jënd {number}",
+    "etapes": "Jéego yi ci jënd gi",
+    "timeline": "Jéego yi",
+    "resume": "Li nga jënd",
+    "total": "Limu fey",
+    "livraison": "Barab bi ñuy yóbbu",
+    "codeTitre": "Joxal yónni bi kood buñu lay laaj",
+    "codeAccessible": "Koodu yóbbu bu ñeenti lim",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "Fey gi mooy ñëw",
+      "PAYEE": "Dëggal nañu fey gi",
+      "EN_PREPARATION": "Nu ngi waajal jënd gi",
+      "EN_LIVRAISON": "Nu ngi yóbbu jënd gi",
+      "LIVREE": "Yóbbu nañu jënd gi",
+      "ANNULEE": "Neenal nañu jënd gi",
+      "REMBOURSEE": "Delloo nañu xaalis bi"
+    }
   }
 }
