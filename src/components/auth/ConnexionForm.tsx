@@ -54,7 +54,7 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
         setErreur(t('codeInvalide'));
         return;
       }
-      router.push('/compte');
+      router.push(resultat.data?.user.firstName ? '/compte' : '/bienvenue');
       router.refresh();
     } catch {
       setErreur(t('codeInvalide'));

@@ -10,7 +10,7 @@ export default async function PageConnexion() {
   return (
     <ConnexionForm
       googleCallbackUrl={
-        googleConfigure ? getPathname({ locale, href: '/compte' }) : ''
+        googleConfigure ? getPathname({ locale, href: '/bienvenue' }) : ''
       }
     />
   );

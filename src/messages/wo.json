@@ -480,5 +480,35 @@
     "confidentialite": "Nimero telefon bi dafay aar sa kont te topp sa jënd yi. Dañu koy wonewul ndaw yi bokk ak Sen Marché.",
     "ou": "walla",
     "google": "Kontine ak Google"
+  },
+  "bienvenue": {
+    "progression": "Jéego {etape} ci {total}",
+    "prenomTitre": "Naka lañu lay woo ?",
+    "prenomIntro": "Dañuy jëfandikoo sa tur ngir defaral la sa dalal.",
+    "prenomLabel": "Sa tur",
+    "genreTitre": "Ban melokaan moo la gën a neex ?",
+    "genreIntro": "Tànnal benn. Mën nga tànn melokaan bu diggu. Melokaanu Rafet dina soppi ci sa tànn.",
+    "genre": {
+      "F": "Jigéen",
+      "M": "Góor",
+      "X": "Bëgguma leeral"
+    },
+    "apercuTitre": "Xool melokaanu Rafet",
+    "apercuCarte": "Baalal, {prenom} !",
+    "apercuPrenom": "yaw",
+    "apercuBouton": "Xoolal Rafet",
+    "regionTitre": "Fan nga dëkk ?",
+    "regionIntro": "Tànnal sa wàll. Dinañu la wax ndax yóbbu bi am na fa.",
+    "regionLabel": "Sa wàll",
+    "livraison": {
+      "AVAILABLE": "Yóbbu bi am na",
+      "SOON": "Dina am bu yàggul",
+      "LATER": "Amagul yóbbu bi ba leegi"
+    },
+    "continuer": "Kontine",
+    "retour": "Delluwaat",
+    "terminer": "Jeexal",
+    "enregistrement": "Dañuy denc…",
+    "erreur": "Mëneesul denc leegi. Seetal sa tontu yi te jéemaat."
   }
 }
