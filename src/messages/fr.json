@@ -259,7 +259,7 @@
         {
           "titre": "Informations utilisées",
           "paragraphes": [
-            "Pour préparer et livrer une commande, nous utilisons les informations que vous fournissez, comme votre nom, votre numéro de téléphone, votre adresse, les articles commandés et les informations nécessaires au paiement. Les prestataires de paiement traitent les données de paiement selon leurs propres conditions ; Sen Marché ne demande pas votre code secret Wave ou Orange Money."
+            "Pour préparer et livrer une commande, nous utilisons les informations que vous fournissez, comme votre nom, votre numéro de téléphone, votre adresse, les articles commandés et les informations nécessaires au paiement. Les prestataires de paiement traitent les données de paiement selon leurs propres conditions ; Sen Marché ne demande pas votre code secret Wave ou Orange Money. Si tu te connectes avec Google, Google nous transmet aussi les informations de profil nécessaires à cette connexion, comme ton nom et ton adresse e-mail."
           ]
         },
         {
@@ -459,5 +459,26 @@
         "reponse": "Non. Un agent terrain peut gérer la fiche et les produits avec toi. L’inscription en ligne est également prévue pour les partenaires qui souhaitent la faire eux-mêmes."
       }
     ]
+  },
+  "connexion": {
+    "titre": "Connexion à Sen Marché",
+    "intro": "Saisis ton numéro de téléphone pour recevoir un code de connexion par SMS.",
+    "telephoneLabel": "Numéro de téléphone",
+    "telephonePlaceholder": "+221 77 123 45 67",
+    "envoyerCode": "Recevoir un code par SMS",
+    "envoi": "Envoi du code…",
+    "codeEnvoye": "Un code a été envoyé au {telephone}.",
+    "codeLabel": "Code à 6 chiffres",
+    "codePlaceholder": "••••••",
+    "verifierCode": "Vérifier et continuer",
+    "verification": "Vérification…",
+    "renvoyerCode": "Renvoyer le code",
+    "modifierTelephone": "Modifier le numéro",
+    "telephoneInvalide": "Entre un numéro sénégalais valide, avec +221 ou les 9 chiffres du numéro.",
+    "codeInvalide": "Le code est incorrect ou a expiré. Vérifie-le ou demande-en un nouveau.",
+    "erreur": "La connexion n’a pas abouti. Réessaie dans un instant.",
+    "confidentialite": "Ton numéro sert à sécuriser ton compte et à suivre tes commandes. Il n’est jamais affiché aux vendeuses partenaires.",
+    "ou": "ou",
+    "google": "Continuer avec Google"
   }
 }

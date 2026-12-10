@@ -1,0 +1,75 @@
+import { betterAuth } from 'better-auth';
+import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { nextCookies } from 'better-auth/next-js';
+import { phoneNumber } from 'better-auth/plugins';
+
+import { otp, site } from '@/config/site';
+import { telephoneSenegalSchema } from '@/features/auth/phone';
+import { prisma } from '@/lib/prisma';
+import { envoyerCodeSmsSenMarche } from '@/lib/sms-orange';
+
+const identifiantsGoogle = process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET;
+const origine = new URL(site.url).origin;
+
+/** Better Auth : OTP téléphone principal, connexion Google facultative. */
+export const auth = betterAuth({
+  appName: site.nom,
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  trustedOrigins: [origine],
+  database: prismaAdapter(prisma, { provider: 'postgresql' }),
+  emailAndPassword: { enabled: false },
+  socialProviders: identifiantsGoogle
+    ? {
+        google: {
+          clientId: process.env.GOOGLE_CLIENT_ID!,
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        },
+      }
+    : {},
+  user: {
+    fields: { name: 'name' },
+  },
+  rateLimit: {
+    enabled: true,
+    storage: 'database',
+    window: 60,
+    max: 20,
+    customRules: { '/phone-number/send-otp': { window: 600, max: 3 } },
+  },
+  plugins: [
+    phoneNumber({
+      otpLength: otp.longueurCode,
+      expiresIn: otp.validiteMinutes * 60,
+      allowedAttempts: otp.maxSmsParFenetre,
+      requireVerification: true,
+      phoneNumberValidator: (numero) => telephoneSenegalSchema.safeParse(numero).success,
+      signUpOnVerification: {
+        getTempEmail: (numero) => `${numero.replace(/\D/g, '')}@phone.senmarche.invalid`,
+        getTempName: () => 'Client Sen Marché',
+      },
+      schema: {
+        user: { fields: { phoneNumber: 'phone', phoneNumberVerified: 'phoneVerified' } },
+      },
+      sendOTP: async ({ phoneNumber: numero, code }) => {
+        const maintenant = new Date();
+        const fenetreMs = otp.fenetreMinutes * 60_000;
+        const windowStart = new Date(Math.floor(maintenant.getTime() / fenetreMs) * fenetreMs);
+        const limite = await prisma.phoneOtpRateLimit.upsert({
+          where: { phone_windowStart: { phone: numero, windowStart } },
+          create: { phone: numero, windowStart, count: 1 },
+          update: { count: { increment: 1 } },
+          select: { count: true },
+        });
+        if (limite.count > otp.maxSmsParFenetre) {
+          throw new Error('Limite de demandes de code atteinte. Réessaie plus tard.');
+        }
+        await prisma.phoneOtpRateLimit.deleteMany({
+          where: { phone: numero, windowStart: { lt: new Date(windowStart.getTime() - fenetreMs) } },
+        });
+        await envoyerCodeSmsSenMarche(numero, code);
+      },
+    }),
+    nextCookies(),
+  ],
+});

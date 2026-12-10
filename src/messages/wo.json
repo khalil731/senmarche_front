@@ -259,7 +259,7 @@
         {
           "titre": "Xibaar yi ñuy jëfandikoo",
           "paragraphes": [
-            "Ngir waajal te yóbbu sa jënd, dañuy jëfandikoo xibaar yi nga joxe, ni sa tur, nimero telefon, adres, mbir yi nga jënd ak xibaar yi soxla ngir fey. Yooni fey yi dañuy saytu xibaaru fey gi ci sart yu ñoom; Sen Marché laajul sa kumpa Wave walla Orange Money."
+            "Ngir waajal te yóbbu sa jënd, dañuy jëfandikoo xibaar yi nga joxe, ni sa tur, nimero telefon, adres, mbir yi nga jënd ak xibaar yi soxla ngir fey. Yooni fey yi dañuy saytu xibaaru fey gi ci sart yu ñoom; Sen Marché laajul sa kumpa Wave walla Orange Money. Su fekkee ci Google ngay dugg, Google itam dina jox Sen Marché xibaaru sa kont yi soxla ngir dugal, ni sa tur ak imèl."
           ]
         },
         {
@@ -459,5 +459,26 @@
         "reponse": "Déedéet. Ndaw bu ci biir réew mi mën na saytu xët wi ak mbir yi ak yaw. Itam mën nga bind sa bopp ci internet su la neexee."
       }
     ]
+  },
+  "connexion": {
+    "titre": "Dugg ci Sen Marché",
+    "intro": "Bindal sa nimero telefon ngir jot benn kodu dugg ci SMS.",
+    "telephoneLabel": "Nimero telefon",
+    "telephonePlaceholder": "+221 77 123 45 67",
+    "envoyerCode": "Jox ma kod ci SMS",
+    "envoi": "Yónnee nañu kod bi…",
+    "codeEnvoye": "Yónnee nañu kod bi ci {telephone}.",
+    "codeLabel": "Kodu juróom-benn lim",
+    "codePlaceholder": "••••••",
+    "verifierCode": "Seet kod bi te kontine",
+    "verification": "Seet nañu kod bi…",
+    "renvoyerCode": "Yónnee kod bi baat",
+    "modifierTelephone": "Soppi nimero bi",
+    "telephoneInvalide": "Bindal nimero telefon bu dëgg ci Senegaal, ak +221 walla juróom-ñeenti lim yi.",
+    "codeInvalide": "Kodu bi jubul walla waxtam jeex na. Seetal ko walla laaj beneen.",
+    "erreur": "Dugg bi amul. Jéemaat ci tuuti.",
+    "confidentialite": "Nimero telefon bi dafay aar sa kont te topp sa jënd yi. Dañu koy wonewul ndaw yi bokk ak Sen Marché.",
+    "ou": "walla",
+    "google": "Kontine ak Google"
   }
 }
