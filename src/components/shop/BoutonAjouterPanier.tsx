@@ -30,7 +30,9 @@ export function BoutonAjouterPanier({
   nom,
   unite,
   prixUnitaire,
+  quantite = 1,
   cleVol,
+  texteAction,
   className,
 }: {
   produitId: string;
@@ -38,6 +40,8 @@ export function BoutonAjouterPanier({
   nom: string;
   unite: string;
   prixUnitaire: number;
+  /** Nombre d'unités à ajouter depuis une fiche produit. */
+  quantite?: number;
   /**
    * Clé de l'élément à faire voler — celle portée par l'illustration de la
    * carte (voir `ATTRIBUT_ORIGINE_VOL`). Ce n'est pas l'identifiant du produit :
@@ -45,6 +49,8 @@ export function BoutonAjouterPanier({
    * photo qui doit s'envoler, pas celle de l'autre carte.
    */
   cleVol?: string;
+  /** Texte visible pour le bouton principal de la fiche produit. */
+  texteAction?: string;
   className?: string;
 }) {
   const t = useTranslations('produit');
@@ -54,14 +60,18 @@ export function BoutonAjouterPanier({
   return (
     <button
       type="button"
-      aria-label={t('ajouterAuPanier', { nom })}
+      aria-label={
+        texteAction
+          ? t('ajouterQuantiteAuPanier', { nom, quantite })
+          : t('ajouterAuPanier', { nom })
+      }
       onClick={(evenement) => {
         /* La carte est un lien étiré : sans ça, ajouter au panier naviguerait
            aussi vers la fiche produit. */
         evenement.preventDefault();
         evenement.stopPropagation();
 
-        ajouter({ produitId, slug, nom, unite, prixUnitaire });
+        ajouter({ produitId, slug, nom, unite, prixUnitaire }, quantite);
 
         setConfirme(true);
         window.setTimeout(() => setConfirme(false), DUREE_CONFIRMATION);
@@ -69,7 +79,7 @@ export function BoutonAjouterPanier({
         void volerVersPanier(cleVol ? origineDuVol(cleVol) : null);
       }}
       className={cn(
-        'touch-48 shadow-theme relative z-10 flex shrink-0 items-center justify-center rounded-pill bg-primary text-primary-foreground transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:active:scale-95',
+        'touch-48 shadow-theme relative z-10 flex shrink-0 items-center justify-center gap-2 rounded-pill bg-primary text-primary-foreground transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:active:scale-95',
         className,
       )}
     >
@@ -78,9 +88,14 @@ export function BoutonAjouterPanier({
       ) : (
         <Plus aria-hidden className="size-6" strokeWidth={3} />
       )}
+      {texteAction ? <span>{texteAction}</span> : null}
       {/* Annoncé au lecteur d'écran à la place de l'icône, qui change. */}
       <span aria-live="polite" className="sr-only">
-        {confirme ? t('ajouteAuPanier', { nom }) : ''}
+        {confirme
+          ? texteAction
+            ? t('ajouteQuantiteAuPanier', { nom, quantite })
+            : t('ajouteAuPanier', { nom })
+          : ''}
       </span>
     </button>
   );
