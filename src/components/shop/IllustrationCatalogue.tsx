@@ -1,4 +1,5 @@
 import { MotifWax } from '@/components/motion/MotifWax';
+import { ATTRIBUT_ORIGINE_VOL } from '@/features/panier/vol';
 import { cn } from '@/lib/utils';
 
 /**
@@ -16,11 +17,18 @@ import { cn } from '@/lib/utils';
 export function IllustrationCatalogue({
   nom,
   cle,
+  origineDuVol,
   className,
 }: {
   nom: string;
   /** Identifiant unique dans la page, pour l'`id` du motif SVG. */
   cle: string;
+  /**
+   * Marque cette illustration comme l'élément à faire voler vers le panier
+   * (tâche 1.4). Absent partout où il n'y a rien à mettre au panier — la
+   * vignette d'un plat, par exemple.
+   */
+  origineDuVol?: boolean;
   className?: string;
 }) {
   // Première lettre « visible » : on saute un éventuel espace ou guillemet.
@@ -29,6 +37,7 @@ export function IllustrationCatalogue({
   return (
     <div
       aria-hidden="true"
+      {...(origineDuVol ? { [ATTRIBUT_ORIGINE_VOL]: cle } : null)}
       className={cn(
         'relative isolate flex aspect-square items-center justify-center overflow-hidden rounded-card bg-soft',
         className,

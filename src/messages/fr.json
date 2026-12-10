@@ -3,6 +3,7 @@
     "chargement": "Chargement…",
     "erreur": "Une erreur est survenue.",
     "ecouter": "Écouter le nom",
+    "ecouterNom": "Écouter « {nom} »",
     "reessayer": "Réessayer"
   },
   "navigation": {
@@ -16,6 +17,7 @@
     "beaute": "Beauté",
     "compte": "Compte",
     "panier": "Panier",
+    "panierArticles": "Panier : {nombre} article(s)",
     "rechercherLabel": "Rechercher un produit ou un plat",
     "rechercherPlaceholder": "Tomate, ceebu jën…",
     "aide": "Aide",
@@ -114,8 +116,11 @@
   "produit": {
     "local": "Local",
     "deSaison": "De saison",
+    "promo": "Promo",
     "remise": "−{pourcent} %",
-    "unite": "par {unite}"
+    "unite": "par {unite}",
+    "ajouterAuPanier": "Ajouter {nom} au panier",
+    "ajouteAuPanier": "{nom} ajouté au panier"
   },
   "plat": {
     "minutes": "{minutes} min",

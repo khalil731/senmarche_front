@@ -71,6 +71,33 @@
   }
 }
 
+/* Ajout au panier : l'icône panier rebondit à l'arrivée du vol, et la pastille
+   du compteur « saute » (design system § 5). Deux animations distinctes parce
+   que les deux éléments sont imbriqués : une seule transformation sur le parent
+   entraînerait la pastille et le saut ne se verrait pas. */
+@keyframes sen-rebond {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.88);
+  }
+  70% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sen-saut {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(0, -6px, 0) scale(1.25);
+  }
+}
+
 /* Changement d'univers : un cercle de couleur s'étend depuis le bouton cliqué
    (design system § 5). Une *animation* et non une transition : elle démarre
    d'elle-même à l'insertion de l'élément, sans dépendre d'une deuxième frame. */
@@ -102,6 +129,14 @@
 
   :root:not([data-motion='reduced']) .anim-pulsation {
     animation: sen-pulsation 2.4s var(--ease-out) infinite;
+  }
+
+  :root:not([data-motion='reduced']) .anim-rebond {
+    animation: sen-rebond var(--dur-trans) var(--ease-out) both;
+  }
+
+  :root:not([data-motion='reduced']) .anim-saut {
+    animation: sen-saut var(--dur-trans) var(--ease-out) both;
   }
 }
 

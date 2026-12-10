@@ -4,9 +4,11 @@ import { ShoppingCart, User } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { ChampRecherche } from '@/components/layout/ChampRecherche';
+import { CompteurPanier } from '@/components/layout/CompteurPanier';
 import { LiensUnivers } from '@/components/layout/LiensUnivers';
 import { LogoSenMarche } from '@/components/layout/LogoSenMarche';
 import { liensEntete } from '@/features/navigation/liens';
+import { ATTRIBUT_CIBLE_PANIER } from '@/features/panier/vol';
 
 /**
  * En-tête global : logo, recherche, panier, compte.
@@ -39,12 +41,14 @@ export async function EnteteSite() {
         <ChampRecherche className="min-w-0 flex-1" />
 
         <div className="flex shrink-0 items-center gap-1">
-          <ActionEntete
-            href={liensEntete.panier}
-            libelle={t('panier')}
-            /* Le compteur d'articles arrive avec le panier (tâche 2.5). */
-          >
-            <ShoppingCart aria-hidden className="size-6" strokeWidth={2.2} />
+          <ActionEntete href={liensEntete.panier} libelle={t('panier')}>
+            {/* `relative` : la pastille du compteur se place sur l'icône, et
+                c'est cette boîte que l'animation de rebond fait bouger — pas
+                le lien entier, dont le libellé sauterait avec. */}
+            <span className="relative flex items-center" {...{ [ATTRIBUT_CIBLE_PANIER]: '' }}>
+              <ShoppingCart aria-hidden className="size-6" strokeWidth={2.2} />
+              <CompteurPanier />
+            </span>
           </ActionEntete>
 
           <ActionEntete href={liensEntete.compte} libelle={t('compte')} masquerSurMobile>
