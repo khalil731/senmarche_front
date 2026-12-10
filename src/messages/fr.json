@@ -138,7 +138,8 @@
     "chargerPlus": "Voir plus de produits",
     "aucunResultat": "Aucun produit ne correspond à ces filtres. Élargis le prix ou enlève un filtre.",
     "catalogueAVenir": "Ce rayon n'a pas encore de produits. Il se remplit à mesure que le catalogue est saisi.",
-    "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion."
+    "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion.",
+    "gieLabel": "Produits de GIE"
   },
   "produit": {
     "marche": "Marché",
@@ -372,5 +373,17 @@
         }
       ]
     }
+  },
+  "partenaires": {
+    "badge": "{type} · {nom}",
+    "types": {
+      "VENDEUSE_MARCHE": "Vendeuse",
+      "GIE": "GIE",
+      "PRODUCTEUR": "Producteur",
+      "BOUTIQUE": "Boutique"
+    },
+    "photoAlt": "Photo de {nom}",
+    "produitsTitre": "Les produits de {nom}",
+    "aucunProduit": "Ce partenaire n’a pas encore de produit disponible."
   }
 }

@@ -85,6 +85,12 @@ export async function BarreFiltres({
         coche={filtres.promo}
         icone={<Tag aria-hidden className="size-4 text-piment" />}
       />
+      <Case
+        nom={CHAMPS_FILTRE.gie}
+        libelle={t('gieLabel')}
+        coche={filtres.gie}
+        icone={<span aria-hidden className="text-base">🤝</span>}
+      />
 
       {/* Reste utile même quand le JS applique tri et cases tout seul : c'est
           lui qui valide les bornes de prix, et le seul chemin sans JS. */}
