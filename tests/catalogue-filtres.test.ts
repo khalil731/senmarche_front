@@ -22,6 +22,7 @@ describe('lireFiltres', () => {
       prixMax: undefined,
       local: false,
       promo: false,
+      gie: false,
       page: 1,
     });
   });
@@ -54,6 +55,9 @@ describe('lireFiltres', () => {
     expect(lireFiltres({ local: '0' }).local).toBe(false);
     expect(lireFiltres({ local: 'false' }).local).toBe(false);
     expect(lireFiltres({ local: 'oui' }).local).toBe(false);
+    // `promo` et `gie` partagent le même schéma : la règle vaut pour eux aussi.
+    expect(lireFiltres({ promo: '1', gie: '1' })).toMatchObject({ promo: true, gie: true });
+    expect(lireFiltres({ promo: 'true', gie: 'oui' })).toMatchObject({ promo: false, gie: false });
   });
 
   it('retombe sur le tri par défaut si le tri est inconnu', () => {
@@ -97,8 +101,19 @@ describe('versUrl', () => {
     expect(versUrl('/marche', lireFiltres({ page: '2' }))).toBe('/marche?page=2');
   });
 
+  it('sérialise le filtre GIE', () => {
+    // L'ordre des paramètres est celui de `versParametres`, pas celui de la saisie.
+    expect(versUrl('/marche', lireFiltres({ gie: '1', local: '1' }))).toBe('/marche?local=1&gie=1');
+  });
+
   it('fait un aller-retour fidèle', () => {
-    const filtres = lireFiltres({ tri: 'prix-croissant', prixMin: '500', promo: '1', page: '3' });
+    const filtres = lireFiltres({
+      tri: 'prix-croissant',
+      prixMin: '500',
+      promo: '1',
+      gie: '1',
+      page: '3',
+    });
     const url = versUrl('/marche/fruits', filtres);
     expect(lireFiltres(new URLSearchParams(url.split('?')[1]))).toEqual(filtres);
   });
@@ -113,6 +128,7 @@ describe('aMoinsUnFiltre', () => {
   it('repère ce qui restreint la grille', () => {
     expect(aMoinsUnFiltre(lireFiltres({ local: '1' }))).toBe(true);
     expect(aMoinsUnFiltre(lireFiltres({ promo: '1' }))).toBe(true);
+    expect(aMoinsUnFiltre(lireFiltres({ gie: '1' }))).toBe(true);
     expect(aMoinsUnFiltre(lireFiltres({ prixMin: '100' }))).toBe(true);
     expect(aMoinsUnFiltre(lireFiltres({ prixMax: '100' }))).toBe(true);
   });

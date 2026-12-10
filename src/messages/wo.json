@@ -505,6 +505,26 @@
       "SOON": "Dina am bu yàggul",
       "LATER": "Amagul yóbbu bi ba leegi"
     },
+    "carte": {
+      "carteSenegal": "Kart bu 14 wàll yi ci Senegaal",
+      "carteRegion": "Kart bu departemaa yu {region}",
+      "region": "{nom} : {statut}. Tàppal ngir gis departemaa yi.",
+      "departement": "Departemaa {nom}",
+      "statut": {
+        "AVAILABLE": "Yóbbu bi am na",
+        "SOON": "Dina am bu yàggul",
+        "LATER": "Amagul yóbbu bi ba leegi"
+      },
+      "autresRegions": "Wàll yeneen yi",
+      "legende": "Mbindum xaalisu yóbbu",
+      "regionSelectionnee": "Sa wàll",
+      "choisirRegion": "Tànnal sa wàll",
+      "aideCarte": "Tàppal ci benn wàll ngir tànn ko te gis departemaa yi.",
+      "voirDepartements": "Xool departemaa yi",
+      "retourCarte": "Delluwaat ci kart bu Senegaal",
+      "zoomDans": "Departemaa yu {region}",
+      "choisirDepartement": "Tànnal benn departemaa"
+    },
     "continuer": "Kontine",
     "retour": "Delluwaat",
     "terminer": "Jeexal",
