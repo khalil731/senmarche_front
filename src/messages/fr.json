@@ -6,8 +6,17 @@
     "ecouterNom": "Écouter « {nom} »",
     "reessayer": "Réessayer"
   },
+  "metadata": {
+    "promesse": "Le marché dans ta poche",
+    "modeleTitre": "%s · Sen Marché",
+    "description": "Les produits des marchés sénégalais et des plats locaux, livrés chez toi."
+  },
   "navigation": {
     "nomApp": "Sen Marché",
+    "nomFrancais": "Français",
+    "nomWolof": "Wolof",
+    "changerLangue": "Passer en {langue}",
+    "promesse": "Le marché dans ta poche",
     "titreBarreBasse": "Navigation principale",
     "titreSections": "Les rayons",
     "allerAuContenu": "Aller au contenu",

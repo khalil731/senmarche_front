@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { getTranslations } from 'next-intl/server';
 
@@ -6,7 +6,10 @@ import { VignettePlat } from '@/components/shop/VignettePlat';
 import { VignetteProduit } from '@/components/shop/VignetteProduit';
 import { libelleSynonyme, rechercher } from '@/features/search/recherche';
 
-export default async function PageRecherche({ searchParams }: PageProps<'/recherche'>) {
+/** Les paramètres et résultats de recherche sont propres à chaque requête. */
+export const instant = false;
+
+export default async function PageRecherche({ searchParams }: PageProps<'/[locale]/recherche'>) {
   const [{ q }, t] = await Promise.all([searchParams, getTranslations('recherche')]);
   const requete = typeof q === 'string' ? q.trim().slice(0, 80) : '';
   const resultats = await rechercher(requete, 12);

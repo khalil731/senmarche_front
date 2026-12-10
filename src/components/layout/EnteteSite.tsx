@@ -1,12 +1,14 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { ShoppingCart, User } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { ChampRecherche } from '@/components/layout/ChampRecherche';
 import { CompteurPanier } from '@/components/layout/CompteurPanier';
 import { LiensUnivers } from '@/components/layout/LiensUnivers';
 import { LogoSenMarche } from '@/components/layout/LogoSenMarche';
+import { SelecteurLangue } from '@/components/layout/SelecteurLangue';
+import type { Locale } from '@/config/site';
 import { liensEntete } from '@/features/navigation/liens';
 import { ATTRIBUT_CIBLE_PANIER } from '@/features/panier/vol';
 
@@ -19,7 +21,7 @@ import { ATTRIBUT_CIBLE_PANIER } from '@/features/panier/vol';
  * la recherche et les deux actions de droite.
  */
 export async function EnteteSite() {
-  const t = await getTranslations('navigation');
+  const [t, locale] = await Promise.all([getTranslations('navigation'), getLocale()]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
@@ -41,6 +43,7 @@ export async function EnteteSite() {
         <ChampRecherche className="min-w-0 flex-1" />
 
         <div className="flex shrink-0 items-center gap-1">
+          <SelecteurLangue locale={locale as Locale} />
           <ActionEntete href={liensEntete.panier} libelle={t('panier')}>
             {/* `relative` : la pastille du compteur se place sur l'icône, et
                 c'est cette boîte que l'animation de rebond fait bouger — pas

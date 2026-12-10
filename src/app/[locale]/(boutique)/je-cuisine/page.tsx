@@ -1,10 +1,13 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { Clock } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { IllustrationCatalogue } from '@/components/shop/IllustrationCatalogue';
 import { platsDisponibles } from '@/features/cuisine/donnees';
+
+/** La liste dépend du catalogue et attend la base au moment de la requête. */
+export const instant = false;
 
 export default async function PageJeCuisine() {
   const [t, plats] = await Promise.all([getTranslations('plat'), platsDisponibles()]);

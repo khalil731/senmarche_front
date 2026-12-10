@@ -26,7 +26,7 @@ export const instant = false;
 export default async function PageMarche({
   params,
   searchParams,
-}: PageProps<'/marche/[[...slug]]'>) {
+}: PageProps<'/[locale]/marche/[[...slug]]'>) {
   const [{ slug = [] }, requete] = await Promise.all([params, searchParams]);
 
   if (slug.length > 1) notFound();

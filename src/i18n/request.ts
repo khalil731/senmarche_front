@@ -1,21 +1,24 @@
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { locale as rootLocale } from 'next/root-params';
 import { getRequestConfig } from 'next-intl/server';
 
-import { localeParDefaut, locales, type Locale } from '@/config/site';
+import { localeParDefaut, locales } from '@/config/site';
+import { routing } from '@/i18n/routing';
 
 /**
  * Configuration next-intl côté serveur.
  *
- * Socle minimal du sprint 0 : la langue est figée sur le français, le temps que
- * la tâche 1.8 ajoute le segment `[locale]`, le sélecteur de langue et la
- * détection depuis le profil utilisateur. Les composants, eux, lisent déjà
- * leurs textes dans `src/messages/*.json` — rien à réécrire ensuite.
+ * Le segment de route est la source de vérité. Toute valeur inconnue retombe
+ * sur la langue de référence, le français.
  */
-export default getRequestConfig(async () => {
-  const locale: Locale = localeParDefaut;
+export default getRequestConfig(async ({ locale: localeExplicite }) => {
+  const demande = localeExplicite ?? (await rootLocale());
+  if (!hasLocale(routing.locales, demande)) notFound();
 
   return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
+    locale: demande,
+    messages: (await import(`../messages/${demande}.json`)).default,
   };
 });
 

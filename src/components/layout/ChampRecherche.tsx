@@ -1,12 +1,13 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useId, useEffect, useState } from 'react';
 
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import type { ResultatsRecherche, SuggestionRecherche } from '@/features/search/recherche';
+import { Link } from '@/i18n/navigation';
 import { liensEntete } from '@/features/navigation/liens';
 
 function versSuggestion(suggestion: SuggestionRecherche) {
@@ -167,7 +168,7 @@ export function ChampRecherche({ className }: { className?: string }) {
                   suggestion.type === 'produit' ? suggestion.produit.name : suggestion.plat.name;
                 return (
                   <li key={`${suggestion.type}-${nom}`}>
-                    <a
+                    <Link
                       id={`${idListe}-option-${index}`}
                       role="option"
                       aria-selected={index === indexActif}
@@ -179,7 +180,7 @@ export function ChampRecherche({ className }: { className?: string }) {
                       <span className="shrink-0 text-xs text-muted-foreground">
                         {libelleSuggestion(suggestion, texteSuggestion)}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

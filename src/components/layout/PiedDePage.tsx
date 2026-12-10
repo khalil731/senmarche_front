@@ -1,10 +1,9 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 import { Handshake } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { LogoSenMarche } from '@/components/layout/LogoSenMarche';
-import { site } from '@/config/site';
 import { liensPiedDePage } from '@/features/navigation/liens';
 
 /**
@@ -56,7 +55,7 @@ export async function PiedDePage() {
         <div className="mt-8 flex items-center gap-3 border-t border-border pt-6">
           <LogoSenMarche className="size-8 shrink-0" />
           <p className="text-xs text-muted-foreground">
-            {tn('nomApp')} · {site.promesse} — {t('paiement')}
+            {tn('nomApp')} · {tn('promesse')} — {t('paiement')}
           </p>
         </div>
       </div>

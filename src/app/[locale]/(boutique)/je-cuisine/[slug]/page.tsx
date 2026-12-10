@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
 
 import { ArrowLeft, Clock } from 'lucide-react';
@@ -10,7 +10,7 @@ import { chargerPlat } from '@/features/cuisine/donnees';
 
 export const instant = false;
 
-export default async function PagePlat({ params }: PageProps<'/je-cuisine/[slug]'>) {
+export default async function PagePlat({ params }: PageProps<'/[locale]/je-cuisine/[slug]'>) {
   const [{ slug }, t] = await Promise.all([params, getTranslations('plat')]);
   const donnees = await chargerPlat(slug);
   if (donnees.etat === 'introuvable') notFound();
