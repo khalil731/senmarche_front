@@ -36,8 +36,6 @@
   "aVenir": {
     "etiquette": "Bientôt",
     "texte": "Cette page arrive avec la tâche {tache} du backlog.",
-    "marche": "Le marché",
-    "beaute": "Beauté",
     "jeCuisine": "Je cuisine…",
     "compte": "Mon compte",
     "panier": "Mon panier",
@@ -83,6 +81,35 @@
     "reboursHeures": "h",
     "reboursMinutes": "min",
     "reboursSecondes": "s"
+  },
+  "catalogue": {
+    "marcheTitre": "Le marché",
+    "marcheDescription": "Fruits, légumes, poisson, riz, épices : ce qu'on trouve sur les étals, livré chez toi.",
+    "beauteTitre": "Beauté",
+    "beauteDescription": "Karité, savons, encens, parfums et fonds de teint.",
+    "categoriesLabel": "Catégories",
+    "toutes": "Tout",
+    "toutDans": "Tout {categorie}",
+    "filtresLabel": "Filtrer et trier",
+    "triLabel": "Trier",
+    "tri": {
+      "recommande": "Recommandés",
+      "prix-croissant": "Prix croissant",
+      "prix-decroissant": "Prix décroissant",
+      "nouveautes": "Nouveautés"
+    },
+    "prixLabel": "Prix (FCFA)",
+    "prixMin": "Prix minimum",
+    "prixMax": "Prix maximum",
+    "localLabel": "Local",
+    "promoLabel": "En promo",
+    "appliquer": "Appliquer",
+    "effacer": "Tout effacer",
+    "compteur": "Produits affichés : {affiches} sur {total}",
+    "chargerPlus": "Voir plus de produits",
+    "aucunResultat": "Aucun produit ne correspond à ces filtres. Élargis le prix ou enlève un filtre.",
+    "catalogueAVenir": "Ce rayon n'a pas encore de produits. Il se remplit à mesure que le catalogue est saisi.",
+    "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion."
   },
   "produit": {
     "local": "Local",

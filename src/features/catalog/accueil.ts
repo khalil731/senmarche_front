@@ -10,30 +10,8 @@ import { io } from 'next/cache';
 import type { Prisma } from '@/generated/prisma/client';
 import { publicProductWhere } from '@/features/catalog/visibility';
 import { moisCourant } from '@/features/catalog/saison';
+import { CHAMPS_VIGNETTE_PRODUIT, type ProduitVignette } from '@/features/catalog/vignette';
 import { prisma } from '@/lib/prisma';
-
-/**
- * Champs d'un produit envoyés au navigateur pour une vignette.
- *
- * `select` explicite et non `omit` : au prochain champ ajouté au modèle, le
- * défaut doit être de **ne pas** le publier. `costPrice`, `partnerId` et les
- * champs de modération n'ont rien à faire sur une carte produit.
- */
-export const CHAMPS_VIGNETTE_PRODUIT = {
-  id: true,
-  slug: true,
-  name: true,
-  nameWo: true,
-  price: true,
-  compareAt: true,
-  saleUnit: true,
-  isLocal: true,
-  seasonMonths: true,
-} as const satisfies Prisma.ProductSelect;
-
-export type ProduitVignette = Prisma.ProductGetPayload<{
-  select: typeof CHAMPS_VIGNETTE_PRODUIT;
-}>;
 
 const CHAMPS_VIGNETTE_PLAT = {
   id: true,
@@ -131,9 +109,7 @@ export function platsPopulaires(limite = 8): Promise<PlatVignette[]> {
  * (fiche dépubliée, partenaire suspendu) sont filtrés par la même règle que le
  * reste du catalogue.
  */
-export async function venteFlashEnCours(
-  limiteArticles = 8,
-): Promise<VenteFlashEnCours | null> {
+export async function venteFlashEnCours(limiteArticles = 8): Promise<VenteFlashEnCours | null> {
   // Une promotion qui court est par nature une donnée de l'instant : elle se
   // lit à la requête, jamais au build.
   await io();
