@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 
 import { PackageOpen, RotateCw, SearchX } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { BarreFiltres } from '@/components/catalogue/BarreFiltres';
 import { ChargerPlus } from '@/components/catalogue/ChargerPlus';
@@ -109,7 +109,7 @@ async function SectionGrille({
   filtres: FiltresCatalogue;
   chemin: string;
 }) {
-  const t = await getTranslations('catalogue');
+  const [t, locale] = await Promise.all([getTranslations('catalogue'), getLocale()]);
   // « Réessayer » et « Chargement… » sont déjà dans l'espace commun : les
   // redire ici, c'est se retrouver avec deux formulations à traduire.
   const tCommun = await getTranslations('commun');
@@ -122,7 +122,7 @@ async function SectionGrille({
         {/* Lien natif et non `next/link` : il faut une vraie requête au
             serveur, pas une navigation servie depuis le cache du routeur. */}
         <a
-          href={chemin}
+          href={`/${locale}${chemin}`}
           className="touch-48 mt-4 inline-flex items-center gap-2 rounded-pill bg-primary px-5 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <RotateCw aria-hidden className="size-5" />
@@ -148,7 +148,7 @@ async function SectionGrille({
         <p>{filtre ? t('aucunResultat') : t('catalogueAVenir')}</p>
         {filtre ? (
           <a
-            href={versUrl(chemin, { tri: filtres.tri })}
+            href={`/${locale}${versUrl(chemin, { tri: filtres.tri })}`}
             className="touch-48 mt-4 inline-flex items-center gap-2 rounded-pill bg-primary px-5 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {t('effacer')}

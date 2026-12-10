@@ -9,7 +9,7 @@ import { io } from 'next/cache';
 
 import type { Prisma } from '@/generated/prisma/client';
 import { CHAMPS_VIGNETTE_PRODUIT, type ProduitVignette } from '@/features/catalog/vignette';
-import { publicProductWhere } from '@/features/catalog/visibility';
+import { PARTENAIRE_CHAMPS_PUBLICS, publicProductWhere } from '@/features/catalog/visibility';
 import { prisma } from '@/lib/prisma';
 
 const CHAMPS_FICHE_PRODUIT = {
@@ -23,6 +23,11 @@ const CHAMPS_FICHE_PRODUIT = {
   ratingAvg: true,
   ratingCount: true,
   category: { select: { name: true, slug: true } },
+  partner: {
+    select: {
+      ...PARTENAIRE_CHAMPS_PUBLICS,
+    },
+  },
   reviews: {
     where: { approved: true },
     select: { id: true, rating: true, comment: true, createdAt: true },

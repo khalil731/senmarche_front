@@ -29,6 +29,14 @@ export const CHAMPS_VIGNETTE_PRODUIT = {
   // URL de fichier public : rien de sensible, contrairement aux champs de
   // modération ou au prix de cession.
   audioWo: true,
+  partner: {
+    select: {
+      slug: true,
+      type: true,
+      name: true,
+      market: true,
+    },
+  },
 } as const satisfies Prisma.ProductSelect;
 
 export type ProduitVignette = Prisma.ProductGetPayload<{

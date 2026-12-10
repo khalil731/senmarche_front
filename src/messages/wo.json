@@ -6,8 +6,17 @@
     "ecouterNom": "Dégluleel « {nom} »",
     "reessayer": "Jéemaat"
   },
+  "metadata": {
+    "promesse": "Marse bi ci sa poos",
+    "modeleTitre": "%s · Sen Marché",
+    "description": "Mbirum marse Sénégal ak ñam yi ñu togg, ñu yóbbu ko ci sa kër."
+  },
   "navigation": {
     "nomApp": "Sen Marché",
+    "nomFrancais": "Français",
+    "nomWolof": "Wolof",
+    "changerLangue": "Jëm ci làkk {langue}",
+    "promesse": "Marse bi ci sa poos",
     "titreBarreBasse": "Yoon wi gëna mag",
     "titreSections": "Barab yi",
     "allerAuContenu": "Dem ci mbind mi",
@@ -48,7 +57,8 @@
     "livraison": "Yóbbu",
     "aide": "Ndimbal",
     "produit": "Mbir mi",
-    "plat": "Ñam wi"
+    "plat": "Ñam wi",
+    "inscriptionPartenaire": "Bind sa bopp ngir bokk"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
@@ -84,6 +94,24 @@
     "reboursMinutes": "sim",
     "reboursSecondes": "s"
   },
+  "recherche": {
+    "titreVide": "Seet ci Sen Marché",
+    "titreResultats": "Li nu gis ci « {requete} »",
+    "suggestionsTitre": "Mbir yi ñu digle ci seet bi",
+    "suggestionProduit": "Mbir",
+    "suggestionPlat": "Ñam",
+    "voirTous": "Xoolal li nu gis yépp",
+    "chargement": "Seet bi am na…",
+    "aucuneSuggestion": "Amul mbir mu ñu digle leegi.",
+    "synonyme": "Seet nañu itam « {synonyme} ».",
+    "aide": "Bindal ñaari araf walla lu ëpp ngir seet mbir walla ñam.",
+    "produitsTitre": "Mbir yi",
+    "platsTitre": "Ñam yi",
+    "aucunResultat": "Amul mbir walla ñam mu ànd ak seet bii.",
+    "conseil": "Jéemaat ak baat bu gatt, walla soppi ni ñu bind tur wi.",
+    "indisponible": "Seet bi mënul am. Xoolal sa konekaasioŋ te jéemaat.",
+    "retourCatalogue": "Xoolal marse bi"
+  },
   "catalogue": {
     "marcheTitre": "Marse bi",
     "marcheDescription": "Fruit, legim, jën, ceeb, cakkiray : li nekk ci etal yi, ñu yóbbu ko ci sa kër.",
@@ -111,7 +139,8 @@
     "chargerPlus": "Xoolal yeneen mbir",
     "aucunResultat": "Amul mbir mu ànd ak tànn yi. Yaatalal njëg gi walla far benn tànn.",
     "catalogueAVenir": "Rayoŋ bii amagul mbir. Dina feesal bu ñu duggee katalog bi.",
-    "indisponible": "Katalog bi mënul woo. Xoolal sa konekaasioŋ."
+    "indisponible": "Katalog bi mënul woo. Xoolal sa konekaasioŋ.",
+    "gieLabel": "Mbir yu GIE"
   },
   "produit": {
     "marche": "Marse",
@@ -177,5 +206,309 @@
     "minutes": "{minutes} sim",
     "budgetEconomique": "Njëg bu yomb",
     "budgetMoyen": "Njëg bu diggu"
+  },
+  "legal": {
+    "cgv": {
+      "titre": "Sart yi ci jaay bi",
+      "intro": "Sart yi gën a am solo ci jënd bi nga def ci Sen Marché.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Kan moo jaay te kan moo la dimbali ?",
+          "paragraphes": [
+            "Yaa ngi jënd ci Sen Marché. Sen Marché moo nangu fey gi, waajal yóbbu bi, te mooy sa benn waxtaanukaay ci toppandoo, jottali ak delloo xaalis. Ndaw yi bokk ak Sen Marché ñooy jox mbir yi Sen Marché."
+          ]
+        },
+        {
+          "titre": "Mbir yi ak njëg yi",
+          "paragraphes": [
+            "Xët u mbir mi dafay wone li ñu xam ci mbir mi, njëg ci FCFA ak ni ñuy jaayee ko. Xoolal li nekk ci sa panyee ak mépp njëg laata nga dëggal jënd gi. Njëg yi ak li nekk ci marse bi mën nañu soppi laata nga tëj jënd gi."
+          ]
+        },
+        {
+          "titre": "Jënd ak fey",
+          "paragraphes": [
+            "Jënd gi dëgg na bu fey gi jaar ci Wave walla Orange Money. Fey ci yóbbu bi amul. Ñu tàmbali waajal bi gannaaw dëggal fey gi. Dañu lay wone njëg ak waxtu yóbbu bi laata nga dëggal jënd gi."
+          ]
+        },
+        {
+          "titre": "Neenal, dellu ci sa xalaat ak jottali",
+          "paragraphes": [
+            "Ngir neenal jënd walla nettali jafe-jafe, waxtaanal ak ñun bu gaaw ak limu sa jënd. Sa sañ-sañ yi ci yoonu réew mi, rawatina ci jaay bu sore, dañu leen di sàmm. Mën nga yónnee laaj dellu ci sa xalaat ci yoon wi mën a firndeel; dinañu la wax ni ñuy saytu ko."
+          ]
+        },
+        {
+          "titre": "Mbir mu amul walla jafe-jafe",
+          "paragraphes": [
+            "Su mbir mi amul gannaaw fey, walla am na jafe-jafe ci jënd gi, Sen Marché dina saytu ko te la digal delloo xaalisu mbir mi walla beneen ndigal bu ngeen nangu. Bu mëntee, dañu delloo xaalis ci yoonu fey bi nga jëfandikoo."
+          ]
+        },
+        {
+          "titre": "Garanti « Bonne teinte »",
+          "paragraphes": [
+            "Su fondeteñ bi nga jënd ak ndigal te melokaan bi nga jot neexul, waxtaanal ak ñun gannaaw yóbbu bi. Dinañu la digal soppi ko te nga feyul, walla ñu delloo la xaalis ci avoir. Mbir mi war na bañ a ubbi; testeur mën nañu nangu bu ñu ko defare woon ni testeur. Garanti bii yokk na sañ-sañ yi yoonu réew mi jox."
+          ]
+        }
+      ]
+    },
+    "confidentialite": {
+      "titre": "Kumpa sa xibaar",
+      "intro": "Ni Sen Marché di jëfandikoo xibaar yi mu soxla ngir liggéey bi.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Xibaar yi ñuy jëfandikoo",
+          "paragraphes": [
+            "Ngir waajal te yóbbu sa jënd, dañuy jëfandikoo xibaar yi nga joxe, ni sa tur, nimero telefon, adres, mbir yi nga jënd ak xibaar yi soxla ngir fey. Yooni fey yi dañuy saytu xibaaru fey gi ci sart yu ñoom; Sen Marché laajul sa kumpa Wave walla Orange Money. Su fekkee ci Google ngay dugg, Google itam dina jox Sen Marché xibaaru sa kont yi soxla ngir dugal, ni sa tur ak imèl."
+          ]
+        },
+        {
+          "titre": "Lu tax ñuy jëfandikoo xibaar yi",
+          "paragraphes": [
+            "Xibaar yi dañuy dimbali saytu sa kont ak jënd, yóbbu, xamal la fu jënd gi tollu, tontu sa laaj ak moytu njuumte walla nax. Dañu jaayul sa xibaaru bopp."
+          ]
+        },
+        {
+          "titre": "Joxe ak denc",
+          "paragraphes": [
+            "Dañuy séddoo xibaar yi rekk ak nit ak liggéeykat yi soxla leen ngir matal sa jënd (misaal: yóbbu ak fey). Dañu leen di denc ba waxtu bi liggéey bi ak sart yoonu réew mi soxla, te gannaaw loolu far leen walla dindi li mën a xam sa tur."
+          ]
+        },
+        {
+          "titre": "Sa tànn ak sa sañ-sañ",
+          "paragraphes": [
+            "Mën nga laaj xool, jubal walla far xibaar yi aju ci sa kont, te laaj ni ñuy jëfandikoo leen ci ndimbal Sen Marché. Yenn xibaar mën nañu sax ndax yoonu réew mi dafa ko laaj. Yoonu Senegaal n° 2008-12 moo saytu dencum xibaaru nit."
+          ]
+        },
+        {
+          "titre": "Ndimbal ci rafet",
+          "paragraphes": [
+            "Jumtukaay bu di saytu melokaanu kanam bi amul ci liggéey bi leegi. Bu ñu ko joxe, dinañu la leeral xibaar yi ñuy jël ak li ñuy def ak ñoom laata nga tàmbali, te dañu lay laaj nangu."
+          ]
+        }
+      ]
+    },
+    "livraison": {
+      "titre": "Yóbbu, delloo xaalis ak garanti",
+      "intro": "Xibaar yi laajul ci laata nga jot sa jënd ak gannaaw bi.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Barab ak xaalisu yóbbu",
+          "paragraphes": [
+            "Barab yi ñuy yóbbu, xaalis bi ak waxtu yi ñu am dañu leen di wone ci jënd gi, aju ci adres bi nga bind. Dañu lay wone mépp xaalis, ak yóbbu bi, laata fey."
+          ]
+        },
+        {
+          "titre": "Waajal ak toppandoo",
+          "paragraphes": [
+            "Dañuy waajal jënd gi bu fey gi dëggalee. Waxtu walla fan bi ñu yaakaar a yóbbu dañu koy leeral ci jënd gi. Toppandoo bi dina feeñ bu jënd gi duggee ci yoonu yóbbu. Su yóbbu bi yéex lool, waxtaanal ak ndimbal te joxe limu sa jënd."
+          ]
+        },
+        {
+          "titre": "Bu ñu la joxee",
+          "paragraphes": [
+            "Xoolal mbir yi bu ñu leen joxee. Su mbir amul, yàqu, walla wuute ak li nga jënd, nettalil Sen Marché bu gaaw te yokk nataal su mëntee ak limu sa jënd."
+          ]
+        },
+        {
+          "titre": "Delloo xaalis",
+          "paragraphes": [
+            "Su mbir mi nga fey amul walla ñu nangu sa jottali, Sen Marché dina la xamal li ñu tànn: delloo xaalisu mbir mi walla beneen ndigal bu ngeen nangu. Bu mëntee dañuy delloo ci yoonu fey bi. Waxtu bi xaalis bi di dugg aju na itam ci yoonu fey bi. Sa sañ-sañ ci yoonu réew mi ci dellu ci sa xalaat ak jottali dañu koy sàmm."
+          ]
+        },
+        {
+          "titre": "Garanti mbir yu yees ak « Bonne teinte »",
+          "paragraphes": [
+            "Su mbirum lekk bi yàqu ci yóbbu bi, yónneeel nataal ak sa jottali ci ndimbal: Sen Marché dina saytu ko te digal la beneen mbir walla avoir. Ci garanti « Bonne teinte », xoolal sart yi ci xët Sart yi ci jaay bi."
+          ]
+        }
+      ]
+    },
+    "aide": {
+      "titre": "Ndimbal ak laaj yi ñu gën a laaj",
+      "intro": "Tontu yi ci laaj yi nit ñu gën a laaj ci jënd ci Sen Marché.",
+      "miseAJour": "Xibaar yi ngir dimbali. Sañ-sañ yi yoonu réew mi jox dañu leen di sàmm.",
+      "sections": [
+        {
+          "titre": "Naka lañuy fey ?",
+          "paragraphes": [
+            "Fey gi dañu koy def laata yóbbu bi ak Wave walla Orange Money. Fey bu ñu defee ci yóbbu bi amul."
+          ]
+        },
+        {
+          "titre": "Kan moo jaay mbir yi ?",
+          "paragraphes": [
+            "Yaa ngi jënd ci Sen Marché. Ndaw yi ñoo indi mbir yi ci marse bi; Sen Marché moo nangu fey, waajal yóbbu ak saytu laaj yi gannaaw jënd."
+          ]
+        },
+        {
+          "titre": "Kaay lañuy waajal sama jënd ?",
+          "paragraphes": [
+            "Gannaaw bu fey gi dëggalee. Xibaaru yóbbu ak waxtu bi ñu yaakaar dañu leen di wone ci yoonu jënd."
+          ]
+        },
+        {
+          "titre": "Mbir amul walla yàqu, lan laay def ?",
+          "paragraphes": [
+            "Waxtaanal ak ndimbal bu gaaw ak limu sa jënd te yokk nataal su mëntee ngir leeral jafe-jafe bi. Sen Marché dina saytu laaj bi te digal la benn ndigal."
+          ]
+        },
+        {
+          "titre": "Naka laay laaj xaalis bi ?",
+          "paragraphes": [
+            "Bindal ndimbal ak limu sa jënd ak lu tax nga laaj. Su mbir amul walla ñu nangu sa laaj, dañuy delloo xaalis ci yoonu fey bi bu mëntee."
+          ]
+        },
+        {
+          "titre": "Melokaanu sama fondeteñ neexul",
+          "paragraphes": [
+            "Garanti « Bonne teinte » dafay jox la soppi bu amul fey walla avoir. Mbir mi war na bañ a ubbi; testeur mën nañu ko nangu su ñu ko defare woon ni testeur. Sart yi nekk nañu ci xët Sart yi ci jaay bi."
+          ]
+        },
+        {
+          "titre": "Naka laay jot Sen Marché ?",
+          "paragraphes": [
+            "Jëfandikool butoŋ WhatsApp bi feeñ ci xët wi. Bindal limu sa jënd ngir gaawal tontu bi."
+          ]
+        }
+      ]
+    }
+  },
+  "partenaires": {
+    "badge": "{type} · {nom}",
+    "types": {
+      "VENDEUSE_MARCHE": "Ndaw jaaykat",
+      "GIE": "GIE",
+      "PRODUCTEUR": "Jëfandikukat",
+      "BOUTIQUE": "Buutik"
+    },
+    "photoAlt": "Nataalu {nom}",
+    "produitsTitre": "Mbir yi {nom} di jaay",
+    "aucunProduit": "Ndaw bii amagul mbir mu ñu mën a jënd leegi."
+  },
+  "devenirPartenaire": {
+    "surtitre": "Ndaw yu jaay, GIE, jëfandikukat ak butik",
+    "titre": "Woneel sa mbir yi ci Sen Marché",
+    "intro": "Yaw ngay wéyal sa liggéey ak sa xam-xam. Sen Marché dafay wone sa mbir yi, nangu jënd yi ak waajal yóbbu bi.",
+    "action": "Damaa bëgg jaay sama mbir yi",
+    "modeleTitre": "Bokk liggéey ci leer",
+    "modeleTexte": "Kiliyaan bi ci Sen Marché lay jënd. Yaa ngi di digle sa mbir yi ak njëg bi Sen Marché di la fey; Sen Marché moo tëral njëg bi kiliyaan di gis, ak margiŋ bi. Sen Marché moo nangu fey gi te dina la delloo xaalis bi ngeen déggoo gannaaw yóbbu jënd gi.",
+    "avantagesTitre": "Li Sen Marché di saytu",
+    "avantages": [
+      {
+        "titre": "Sa néegu jaay ci internet",
+        "texte": "Mbir yi, sa tur ak sa nettali mën nañu leen wone kiliyaan yi, ak xët bu la jagleel."
+      },
+      {
+        "titre": "Jënd yi ci benn barab",
+        "texte": "Kiliyaan yi dañuy jënd te fey Sen Marché. Warul nga saytu fey walla xibaaru kiliyaan yi."
+      },
+      {
+        "titre": "Yóbbu bi ñu waajal",
+        "texte": "Sen Marché moo saytu dajale mbir yi ak yóbbu jënd yi ci kiliyaan yi."
+      },
+      {
+        "titre": "Ndimbal mu ànd ak sa liggéey",
+        "texte": "Mën nga bind sa bopp walla ndaw bu ci biir réew mi dimbali la ci wone sa liggéey ak sa mbir yi."
+      }
+    ],
+    "etapesTitre": "Naka lañuy liggéeye ?",
+    "etapes": [
+      {
+        "titre": "Woneel sa liggéey",
+        "texte": "Bindal sa tur walla turu GIE bi, marse walla barab bi, ak mbir yi nga bëgg jaay."
+      },
+      {
+        "titre": "Waxtaan ci mbir yi",
+        "texte": "Sen Marché dina saytu xibaar yi ak mbir yi laata leen di wone. Dinañu leeral njëg bi kiliyaan di gis ak margiŋ bi laata jaay."
+      },
+      {
+        "titre": "Waajal jënd yi",
+        "texte": "Bu kiliyaan jëndee, waajal mbir yi ngeen déggoo. Gannaaw yóbbu, Sen Marché dina la fey ni ngeen déggoo, ci Wave itam."
+      }
+    ],
+    "contratTitre": "Li gën a am solo ci bokk liggéey bi",
+    "contratPoints": [
+      "Kiliyaan bi ci Sen Marché lay jënd; Sen Marché moo nangu fey gi te dimbali kiliyaan bi.",
+      "Yaa ngay digle njëg bi nga nangu; Sen Marché moo tëral njëg bi kiliyaan di gis te dëggal sart yi laata wone mbir mi.",
+      "Dañuy waajal mbir yi ak limu bi ngeen déggoo, ñu dajale leen ngir yóbbu.",
+      "Xaalis bi ñu lay delloo aju na ci mbir yi ñu yóbbu, sart yi ngeen déggoo ak yoonu fey bi."
+    ],
+    "contratNote": "Sart yépp, njëg bi, margiŋ bi, dajale mbir yi ak delloo xaalis dañu leen di leeral te nangu ci bind bi. Nettali bii dafay leeral ni liggéey bi di doxee; du wuutu kontrà bi.",
+    "faqTitre": "Laaj yi ñu gën a laaj",
+    "faq": [
+      {
+        "question": "Kan moo tëral njëg bi kiliyaan di fey ?",
+        "reponse": "Sen Marché moo tëral njëg bi kiliyaan di gis, aju ci njëg bi nga digle ak margiŋ bi ngeen déggoo. Yaa xam sart yi laata ñu wone mbir mi."
+      },
+      {
+        "question": "Kiliyaan bi maa lay fey ?",
+        "reponse": "Déedéet. Kiliyaan bi ci Sen Marché lay jënd te dafay fey ci Wave walla Orange Money. Gannaaw loolu Sen Marché dina la delloo xaalis bi ngeen déggoo."
+      },
+      {
+        "question": "Naka lañuy wone sama mbir yi ?",
+        "reponse": "Sen Marché dafay saytu xët wi ak mbir yi laata leen di wone. Mën nga joxe xibaar yi ak ndimbal u ndaw bu ci biir réew mi."
+      },
+      {
+        "question": "War naa nekk GIE ngir bokk ?",
+        "reponse": "Déedéet. Ndaw yi jaay ci marse, GIE, jëfandikukat ak butik mën nañu wone seen liggéey."
+      },
+      {
+        "question": "War naa am kont jaaykat ?",
+        "reponse": "Déedéet. Ndaw bu ci biir réew mi mën na saytu xët wi ak mbir yi ak yaw. Itam mën nga bind sa bopp ci internet su la neexee."
+      }
+    ]
+  },
+  "connexion": {
+    "titre": "Dugg ci Sen Marché",
+    "intro": "Bindal sa nimero telefon ngir jot benn kodu dugg ci SMS.",
+    "telephoneLabel": "Nimero telefon",
+    "telephonePlaceholder": "+221 77 123 45 67",
+    "envoyerCode": "Jox ma kod ci SMS",
+    "envoi": "Yónnee nañu kod bi…",
+    "codeEnvoye": "Yónnee nañu kod bi ci {telephone}.",
+    "codeLabel": "Kodu juróom-benn lim",
+    "codePlaceholder": "••••••",
+    "verifierCode": "Seet kod bi te kontine",
+    "verification": "Seet nañu kod bi…",
+    "renvoyerCode": "Yónnee kod bi baat",
+    "modifierTelephone": "Soppi nimero bi",
+    "telephoneInvalide": "Bindal nimero telefon bu dëgg ci Senegaal, ak +221 walla juróom-ñeenti lim yi.",
+    "codeInvalide": "Kodu bi jubul walla waxtam jeex na. Seetal ko walla laaj beneen.",
+    "erreur": "Dugg bi amul. Jéemaat ci tuuti.",
+    "confidentialite": "Nimero telefon bi dafay aar sa kont te topp sa jënd yi. Dañu koy wonewul ndaw yi bokk ak Sen Marché.",
+    "ou": "walla",
+    "google": "Kontine ak Google"
+  },
+  "bienvenue": {
+    "progression": "Jéego {etape} ci {total}",
+    "prenomTitre": "Naka lañu lay woo ?",
+    "prenomIntro": "Dañuy jëfandikoo sa tur ngir defaral la sa dalal.",
+    "prenomLabel": "Sa tur",
+    "genreTitre": "Ban melokaan moo la gën a neex ?",
+    "genreIntro": "Tànnal benn. Mën nga tànn melokaan bu diggu. Melokaanu Rafet dina soppi ci sa tànn.",
+    "genre": {
+      "F": "Jigéen",
+      "M": "Góor",
+      "X": "Bëgguma leeral"
+    },
+    "apercuTitre": "Xool melokaanu Rafet",
+    "apercuCarte": "Baalal, {prenom} !",
+    "apercuPrenom": "yaw",
+    "apercuBouton": "Xoolal Rafet",
+    "regionTitre": "Fan nga dëkk ?",
+    "regionIntro": "Tànnal sa wàll. Dinañu la wax ndax yóbbu bi am na fa.",
+    "regionLabel": "Sa wàll",
+    "livraison": {
+      "AVAILABLE": "Yóbbu bi am na",
+      "SOON": "Dina am bu yàggul",
+      "LATER": "Amagul yóbbu bi ba leegi"
+    },
+    "continuer": "Kontine",
+    "retour": "Delluwaat",
+    "terminer": "Jeexal",
+    "enregistrement": "Dañuy denc…",
+    "erreur": "Mëneesul denc leegi. Seetal sa tontu yi te jéemaat."
   }
 }

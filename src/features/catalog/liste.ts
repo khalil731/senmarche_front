@@ -176,6 +176,8 @@ function clausesFiltres(filtres: FiltresCatalogue, maintenant: Date): Prisma.Pro
 
   if (filtres.local) clauses.push({ isLocal: true });
 
+  if (filtres.gie) clauses.push({ partner: { type: 'GIE', status: 'VALIDE' } });
+
   // « En promo » = prix barré sur la fiche **ou** vente flash en cours. Les
   // deux comptent : pour le client, c'est la même chose.
   if (filtres.promo) {

@@ -6,8 +6,17 @@
     "ecouterNom": "Écouter « {nom} »",
     "reessayer": "Réessayer"
   },
+  "metadata": {
+    "promesse": "Le marché dans ta poche",
+    "modeleTitre": "%s · Sen Marché",
+    "description": "Les produits des marchés sénégalais et des plats locaux, livrés chez toi."
+  },
   "navigation": {
     "nomApp": "Sen Marché",
+    "nomFrancais": "Français",
+    "nomWolof": "Wolof",
+    "changerLangue": "Passer en {langue}",
+    "promesse": "Le marché dans ta poche",
     "titreBarreBasse": "Navigation principale",
     "titreSections": "Les rayons",
     "allerAuContenu": "Aller au contenu",
@@ -48,7 +57,8 @@
     "livraison": "Livraison",
     "aide": "Aide",
     "produit": "Le produit",
-    "plat": "Le plat"
+    "plat": "Le plat",
+    "inscriptionPartenaire": "Demande de partenariat"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
@@ -84,6 +94,24 @@
     "reboursMinutes": "min",
     "reboursSecondes": "s"
   },
+  "recherche": {
+    "titreVide": "Chercher sur Sen Marché",
+    "titreResultats": "Résultats pour « {requete} »",
+    "suggestionsTitre": "Suggestions de recherche",
+    "suggestionProduit": "Produit",
+    "suggestionPlat": "Plat",
+    "voirTous": "Voir tous les résultats",
+    "chargement": "Recherche en cours…",
+    "aucuneSuggestion": "Aucune suggestion pour l’instant.",
+    "synonyme": "On a aussi cherché « {synonyme} ».",
+    "aide": "Saisis au moins deux caractères pour chercher un produit ou un plat.",
+    "produitsTitre": "Produits",
+    "platsTitre": "Plats",
+    "aucunResultat": "Aucun produit ni plat ne correspond à cette recherche.",
+    "conseil": "Essaie un autre mot, un nom plus court ou une orthographe différente.",
+    "indisponible": "La recherche n’a pas pu aboutir. Vérifie ta connexion et réessaie.",
+    "retourCatalogue": "Parcourir le marché"
+  },
   "catalogue": {
     "marcheTitre": "Le marché",
     "marcheDescription": "Fruits, légumes, poisson, riz, épices : ce qu'on trouve sur les étals, livré chez toi.",
@@ -111,7 +139,8 @@
     "chargerPlus": "Voir plus de produits",
     "aucunResultat": "Aucun produit ne correspond à ces filtres. Élargis le prix ou enlève un filtre.",
     "catalogueAVenir": "Ce rayon n'a pas encore de produits. Il se remplit à mesure que le catalogue est saisi.",
-    "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion."
+    "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion.",
+    "gieLabel": "Produits de GIE"
   },
   "produit": {
     "marche": "Marché",
@@ -177,5 +206,309 @@
     "minutes": "{minutes} min",
     "budgetEconomique": "Petit budget",
     "budgetMoyen": "Budget moyen"
+  },
+  "legal": {
+    "cgv": {
+      "titre": "Conditions de vente",
+      "intro": "Les règles essentielles applicables à une commande passée sur Sen Marché.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Qui vend et qui vous accompagne ?",
+          "paragraphes": [
+            "Vous achetez auprès de Sen Marché. Sen Marché encaisse le paiement, organise la livraison et reste votre interlocuteur pour le suivi, les réclamations et les remboursements. Les vendeuses partenaires fournissent les produits à Sen Marché."
+          ]
+        },
+        {
+          "titre": "Produits et prix",
+          "paragraphes": [
+            "Les fiches précisent les caractéristiques disponibles, le prix en FCFA et l’unité de vente. Vérifiez le contenu de votre panier et le total affiché avant de confirmer. Le prix et la disponibilité peuvent évoluer avant la validation de la commande."
+          ]
+        },
+        {
+          "titre": "Commande et paiement",
+          "paragraphes": [
+            "La commande est confirmée après validation du paiement par Wave ou Orange Money. Le paiement à la livraison n’est pas proposé. La préparation commence après confirmation du paiement. Les modalités et le montant de livraison sont affichés avant la confirmation finale."
+          ]
+        },
+        {
+          "titre": "Annulation, rétractation et réclamation",
+          "paragraphes": [
+            "Pour annuler une commande ou signaler un problème, contactez notre assistance dès que possible avec votre numéro de commande. Les droits prévus par la réglementation sénégalaise applicable, notamment en matière de vente à distance, restent applicables. Une demande de rétractation peut être adressée à Sen Marché par un moyen permettant d’en garder la trace ; nous vous indiquerons les modalités de traitement."
+          ]
+        },
+        {
+          "titre": "Produits manquants ou litige",
+          "paragraphes": [
+            "Si un article est indisponible après paiement, ou si un problème est constaté sur la commande, Sen Marché examine la situation et vous propose le remboursement de l’article concerné ou une solution convenue avec vous. Un remboursement est effectué via le moyen de paiement d’origine lorsque cela est possible."
+          ]
+        },
+        {
+          "titre": "Garantie « Bonne teinte »",
+          "paragraphes": [
+            "Pour un fond de teint acheté avec une recommandation de teinte Sen Marché, si la teinte reçue ne convient pas, contactez-nous après la livraison. Nous proposons un échange sans frais ou un avoir. Le produit doit être non ouvert ; un testeur peut être accepté si le produit a été préparé comme testeur. Cette garantie commerciale s’ajoute aux droits légaux applicables."
+          ]
+        }
+      ]
+    },
+    "confidentialite": {
+      "titre": "Confidentialité",
+      "intro": "Comment Sen Marché utilise les informations nécessaires au service.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Informations utilisées",
+          "paragraphes": [
+            "Pour préparer et livrer une commande, nous utilisons les informations que vous fournissez, comme votre nom, votre numéro de téléphone, votre adresse, les articles commandés et les informations nécessaires au paiement. Les prestataires de paiement traitent les données de paiement selon leurs propres conditions ; Sen Marché ne demande pas votre code secret Wave ou Orange Money. Si tu te connectes avec Google, Google nous transmet aussi les informations de profil nécessaires à cette connexion, comme ton nom et ton adresse e-mail."
+          ]
+        },
+        {
+          "titre": "Pourquoi nous les utilisons",
+          "paragraphes": [
+            "Ces informations servent à gérer votre compte et vos commandes, organiser la livraison, vous informer du suivi, répondre à vos demandes et prévenir les erreurs ou les fraudes. Nous ne vendons pas vos données personnelles."
+          ]
+        },
+        {
+          "titre": "Partage et conservation",
+          "paragraphes": [
+            "Les informations utiles sont communiquées uniquement aux personnes et prestataires qui en ont besoin pour traiter votre commande (par exemple, livraison et paiement). Elles sont conservées le temps nécessaire au service et aux obligations légales applicables, puis supprimées ou rendues non identifiantes lorsque cela est possible."
+          ]
+        },
+        {
+          "titre": "Vos choix et vos droits",
+          "paragraphes": [
+            "Vous pouvez demander l’accès, la correction ou la suppression des informations liées à votre compte et poser une question sur leur utilisation en contactant l’assistance Sen Marché. Certains éléments peuvent être conservés lorsque la loi l’exige. Les traitements sont encadrés par la loi sénégalaise n° 2008-12 relative à la protection des données à caractère personnel."
+          ]
+        },
+        {
+          "titre": "Conseil beauté",
+          "paragraphes": [
+            "La fonctionnalité d’analyse du teint n’est pas encore disponible dans le service actuel. Si elle est proposée, les informations collectées et leur usage seront expliqués avant activation et soumis à votre consentement."
+          ]
+        }
+      ]
+    },
+    "livraison": {
+      "titre": "Livraison, remboursements et garanties",
+      "intro": "Les informations utiles avant et après la réception de votre commande.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Zone et frais",
+          "paragraphes": [
+            "Les zones desservies, les frais et les créneaux disponibles sont indiqués pendant la commande selon l’adresse renseignée. Le montant total, livraison comprise, est présenté avant le paiement."
+          ]
+        },
+        {
+          "titre": "Préparation et suivi",
+          "paragraphes": [
+            "Nous préparons la commande après confirmation du paiement. Le délai ou le créneau estimé est communiqué au moment de la commande. Le suivi est disponible dès que la commande entre dans le circuit de livraison. Si un retard important survient, contactez l’assistance avec votre numéro de commande."
+          ]
+        },
+        {
+          "titre": "À la réception",
+          "paragraphes": [
+            "Vérifiez les articles dès la livraison. Si un produit est manquant, endommagé ou ne correspond pas à la commande, signalez-le à Sen Marché dès que possible en joignant, si vous le pouvez, une photo et votre numéro de commande."
+          ]
+        },
+        {
+          "titre": "Remboursement",
+          "paragraphes": [
+            "Lorsqu’un article payé ne peut pas être fourni, ou qu’une réclamation est acceptée, Sen Marché vous informe de la solution retenue : remboursement de l’article concerné ou autre solution convenue. Le remboursement est renvoyé sur le moyen de paiement d’origine lorsque cela est possible. Le délai de crédit dépend ensuite du prestataire de paiement. Les droits légaux de rétractation et de recours restent applicables."
+          ]
+        },
+        {
+          "titre": "Garantie de fraîcheur et « Bonne teinte »",
+          "paragraphes": [
+            "Pour un article frais ou endommagé à la livraison, envoyez un signalement avec une photo à l’assistance : Sen Marché examine la demande et propose un remplacement ou un avoir. Pour la garantie « Bonne teinte », consultez les conditions détaillées sur la page Conditions de vente."
+          ]
+        }
+      ]
+    },
+    "aide": {
+      "titre": "Aide et questions fréquentes",
+      "intro": "Les réponses aux questions les plus courantes sur les commandes Sen Marché.",
+      "miseAJour": "Informations pratiques. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Comment payer ?",
+          "paragraphes": [
+            "Le paiement se fait avant la livraison par Wave ou Orange Money. Le paiement à la livraison n’est pas disponible."
+          ]
+        },
+        {
+          "titre": "Qui vend les produits ?",
+          "paragraphes": [
+            "Vous achetez auprès de Sen Marché. Les partenaires approvisionnent le marché ; Sen Marché encaisse, organise la livraison et traite les demandes après-vente."
+          ]
+        },
+        {
+          "titre": "Quand ma commande est-elle préparée ?",
+          "paragraphes": [
+            "Après confirmation du paiement. Les informations de livraison et le créneau estimé apparaissent pendant le parcours de commande."
+          ]
+        },
+        {
+          "titre": "Un article est manquant ou abîmé, que faire ?",
+          "paragraphes": [
+            "Contactez l’assistance dès que possible avec votre numéro de commande et une photo si elle aide à décrire le problème. Sen Marché étudie la demande et vous propose une solution."
+          ]
+        },
+        {
+          "titre": "Comment demander un remboursement ?",
+          "paragraphes": [
+            "Écrivez à l’assistance en indiquant votre numéro de commande et le motif. En cas d’article indisponible ou de réclamation acceptée, le remboursement est fait via le moyen de paiement d’origine lorsque possible."
+          ]
+        },
+        {
+          "titre": "La teinte de mon fond de teint ne me convient pas",
+          "paragraphes": [
+            "La garantie « Bonne teinte » prévoit un échange sans frais ou un avoir. Le produit doit être non ouvert ; un testeur peut être accepté s’il a été préparé comme tel. Les détails figurent dans les Conditions de vente."
+          ]
+        },
+        {
+          "titre": "Comment contacter Sen Marché ?",
+          "paragraphes": [
+            "Utilisez le bouton WhatsApp affiché sur le site. Pensez à inclure votre numéro de commande pour accélérer le traitement."
+          ]
+        }
+      ]
+    }
+  },
+  "partenaires": {
+    "badge": "{type} · {nom}",
+    "types": {
+      "VENDEUSE_MARCHE": "Vendeuse",
+      "GIE": "GIE",
+      "PRODUCTEUR": "Producteur",
+      "BOUTIQUE": "Boutique"
+    },
+    "photoAlt": "Photo de {nom}",
+    "produitsTitre": "Les produits de {nom}",
+    "aucunProduit": "Ce partenaire n’a pas encore de produit disponible."
+  },
+  "devenirPartenaire": {
+    "surtitre": "Vendeuses, GIE, producteurs et boutiques",
+    "titre": "Fais découvrir tes produits sur Sen Marché",
+    "intro": "Tu gardes ton activité et ton savoir-faire. Sen Marché présente tes produits, encaisse les commandes des clients et organise la livraison.",
+    "action": "Je veux vendre mes produits",
+    "modeleTitre": "Un partenariat simple et transparent",
+    "modeleTexte": "Le client achète à Sen Marché. Tu proposes tes produits et leur prix de cession ; Sen Marché fixe le prix de vente affiché en tenant compte de sa marge. Sen Marché encaisse le client et te reverse le montant convenu après la livraison de la commande.",
+    "avantagesTitre": "Ce que Sen Marché prend en charge",
+    "avantages": [
+      {
+        "titre": "Une vitrine en ligne",
+        "texte": "Tes produits, ton nom et ton histoire peuvent être présentés aux clients, avec une page dédiée à ton activité."
+      },
+      {
+        "titre": "Des commandes centralisées",
+        "texte": "Les clients commandent et paient Sen Marché. Tu n’as pas à gérer leur paiement ni leurs coordonnées."
+      },
+      {
+        "titre": "La livraison organisée",
+        "texte": "Sen Marché coordonne la collecte et la livraison des commandes aux clients."
+      },
+      {
+        "titre": "Un accompagnement adapté",
+        "texte": "Tu peux t’inscrire toi-même ou être accompagnée par un agent terrain pour présenter ton activité et tes produits."
+      }
+    ],
+    "etapesTitre": "Comment ça marche ?",
+    "etapes": [
+      {
+        "titre": "Présente ton activité",
+        "texte": "Indique ton nom ou celui de ton GIE, ton marché ou ton siège, et les produits que tu proposes."
+      },
+      {
+        "titre": "Échangeons sur les produits",
+        "texte": "Sen Marché vérifie les informations et les produits avant leur mise en ligne. Le prix public et la marge sont expliqués avant publication."
+      },
+      {
+        "titre": "Prépare les commandes",
+        "texte": "Quand un client commande, tu prépares les produits convenus. Après livraison, Sen Marché effectue le reversement par le moyen convenu, notamment Wave."
+      }
+    ],
+    "contratTitre": "Les points essentiels du partenariat",
+    "contratPoints": [
+      "Le client achète à Sen Marché, qui encaisse le paiement et assure le service client.",
+      "Tu proposes un prix de cession ; Sen Marché fixe le prix public et confirme les conditions avant publication.",
+      "Les commandes sont préparées selon les produits et quantités convenus, puis collectées pour livraison.",
+      "Le reversement est calculé sur les produits livrés, selon les conditions convenues et le moyen de paiement enregistré."
+    ],
+    "contratNote": "Les conditions complètes, les prix de cession, la marge, la collecte et les reversements seront présentés et acceptés lors de l’inscription. Cette présentation résume le fonctionnement ; elle ne remplace pas le contrat.",
+    "faqTitre": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Qui fixe le prix payé par le client ?",
+        "reponse": "Sen Marché fixe le prix public à partir du prix de cession que tu proposes et de la marge convenue. Tu connais les conditions avant que le produit soit publié."
+      },
+      {
+        "question": "Le client me paie directement ?",
+        "reponse": "Non. Le client achète à Sen Marché et la paie par Wave ou Orange Money. Sen Marché te reverse ensuite le montant prévu dans votre accord."
+      },
+      {
+        "question": "Comment mes produits sont-ils mis en ligne ?",
+        "reponse": "Sen Marché vérifie la fiche et les produits avant publication. Tu peux transmettre les informations avec l’aide d’un agent terrain."
+      },
+      {
+        "question": "Faut-il être un GIE pour devenir partenaire ?",
+        "reponse": "Non. Les vendeuses de marché, les GIE, les producteurs et les boutiques peuvent proposer leur activité."
+      },
+      {
+        "question": "Dois-je avoir un compte vendeur ?",
+        "reponse": "Non. Un agent terrain peut gérer la fiche et les produits avec toi. L’inscription en ligne est également prévue pour les partenaires qui souhaitent la faire eux-mêmes."
+      }
+    ]
+  },
+  "connexion": {
+    "titre": "Connexion à Sen Marché",
+    "intro": "Saisis ton numéro de téléphone pour recevoir un code de connexion par SMS.",
+    "telephoneLabel": "Numéro de téléphone",
+    "telephonePlaceholder": "+221 77 123 45 67",
+    "envoyerCode": "Recevoir un code par SMS",
+    "envoi": "Envoi du code…",
+    "codeEnvoye": "Un code a été envoyé au {telephone}.",
+    "codeLabel": "Code à 6 chiffres",
+    "codePlaceholder": "••••••",
+    "verifierCode": "Vérifier et continuer",
+    "verification": "Vérification…",
+    "renvoyerCode": "Renvoyer le code",
+    "modifierTelephone": "Modifier le numéro",
+    "telephoneInvalide": "Entre un numéro sénégalais valide, avec +221 ou les 9 chiffres du numéro.",
+    "codeInvalide": "Le code est incorrect ou a expiré. Vérifie-le ou demande-en un nouveau.",
+    "erreur": "La connexion n’a pas abouti. Réessaie dans un instant.",
+    "confidentialite": "Ton numéro sert à sécuriser ton compte et à suivre tes commandes. Il n’est jamais affiché aux vendeuses partenaires.",
+    "ou": "ou",
+    "google": "Continuer avec Google"
+  },
+  "bienvenue": {
+    "progression": "Étape {etape} sur {total}",
+    "prenomTitre": "Comment tu t’appelles ?",
+    "prenomIntro": "On utilise ton prénom pour personnaliser ton accueil.",
+    "prenomLabel": "Ton prénom",
+    "genreTitre": "Quel thème te ressemble ?",
+    "genreIntro": "Choisis une option. Tu peux préférer le thème neutre. Le thème Beauté s’adapte tout de suite à ton choix.",
+    "genre": {
+      "F": "Femme",
+      "M": "Homme",
+      "X": "Je préfère ne pas préciser"
+    },
+    "apercuTitre": "Aperçu du thème Beauté",
+    "apercuCarte": "Ravie de te voir, {prenom} !",
+    "apercuPrenom": "toi",
+    "apercuBouton": "Découvrir Beauté",
+    "regionTitre": "Où habites-tu ?",
+    "regionIntro": "Choisis ta région. On te dira si la livraison y est déjà disponible.",
+    "regionLabel": "Ta région",
+    "livraison": {
+      "AVAILABLE": "Livraison disponible",
+      "SOON": "Bientôt disponible",
+      "LATER": "Pas encore disponible"
+    },
+    "continuer": "Continuer",
+    "retour": "Retour",
+    "terminer": "Terminer",
+    "enregistrement": "Enregistrement…",
+    "erreur": "Impossible d’enregistrer pour le moment. Vérifie tes réponses et réessaie."
   }
 }
