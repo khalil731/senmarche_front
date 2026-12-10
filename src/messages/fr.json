@@ -57,7 +57,8 @@
     "livraison": "Livraison",
     "aide": "Aide",
     "produit": "Le produit",
-    "plat": "Le plat"
+    "plat": "Le plat",
+    "inscriptionPartenaire": "Demande de partenariat"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
@@ -385,5 +386,78 @@
     "photoAlt": "Photo de {nom}",
     "produitsTitre": "Les produits de {nom}",
     "aucunProduit": "Ce partenaire n’a pas encore de produit disponible."
+  },
+  "devenirPartenaire": {
+    "surtitre": "Vendeuses, GIE, producteurs et boutiques",
+    "titre": "Fais découvrir tes produits sur Sen Marché",
+    "intro": "Tu gardes ton activité et ton savoir-faire. Sen Marché présente tes produits, encaisse les commandes des clients et organise la livraison.",
+    "action": "Je veux vendre mes produits",
+    "modeleTitre": "Un partenariat simple et transparent",
+    "modeleTexte": "Le client achète à Sen Marché. Tu proposes tes produits et leur prix de cession ; Sen Marché fixe le prix de vente affiché en tenant compte de sa marge. Sen Marché encaisse le client et te reverse le montant convenu après la livraison de la commande.",
+    "avantagesTitre": "Ce que Sen Marché prend en charge",
+    "avantages": [
+      {
+        "titre": "Une vitrine en ligne",
+        "texte": "Tes produits, ton nom et ton histoire peuvent être présentés aux clients, avec une page dédiée à ton activité."
+      },
+      {
+        "titre": "Des commandes centralisées",
+        "texte": "Les clients commandent et paient Sen Marché. Tu n’as pas à gérer leur paiement ni leurs coordonnées."
+      },
+      {
+        "titre": "La livraison organisée",
+        "texte": "Sen Marché coordonne la collecte et la livraison des commandes aux clients."
+      },
+      {
+        "titre": "Un accompagnement adapté",
+        "texte": "Tu peux t’inscrire toi-même ou être accompagnée par un agent terrain pour présenter ton activité et tes produits."
+      }
+    ],
+    "etapesTitre": "Comment ça marche ?",
+    "etapes": [
+      {
+        "titre": "Présente ton activité",
+        "texte": "Indique ton nom ou celui de ton GIE, ton marché ou ton siège, et les produits que tu proposes."
+      },
+      {
+        "titre": "Échangeons sur les produits",
+        "texte": "Sen Marché vérifie les informations et les produits avant leur mise en ligne. Le prix public et la marge sont expliqués avant publication."
+      },
+      {
+        "titre": "Prépare les commandes",
+        "texte": "Quand un client commande, tu prépares les produits convenus. Après livraison, Sen Marché effectue le reversement par le moyen convenu, notamment Wave."
+      }
+    ],
+    "contratTitre": "Les points essentiels du partenariat",
+    "contratPoints": [
+      "Le client achète à Sen Marché, qui encaisse le paiement et assure le service client.",
+      "Tu proposes un prix de cession ; Sen Marché fixe le prix public et confirme les conditions avant publication.",
+      "Les commandes sont préparées selon les produits et quantités convenus, puis collectées pour livraison.",
+      "Le reversement est calculé sur les produits livrés, selon les conditions convenues et le moyen de paiement enregistré."
+    ],
+    "contratNote": "Les conditions complètes, les prix de cession, la marge, la collecte et les reversements seront présentés et acceptés lors de l’inscription. Cette présentation résume le fonctionnement ; elle ne remplace pas le contrat.",
+    "faqTitre": "Questions fréquentes",
+    "faq": [
+      {
+        "question": "Qui fixe le prix payé par le client ?",
+        "reponse": "Sen Marché fixe le prix public à partir du prix de cession que tu proposes et de la marge convenue. Tu connais les conditions avant que le produit soit publié."
+      },
+      {
+        "question": "Le client me paie directement ?",
+        "reponse": "Non. Le client achète à Sen Marché et la paie par Wave ou Orange Money. Sen Marché te reverse ensuite le montant prévu dans votre accord."
+      },
+      {
+        "question": "Comment mes produits sont-ils mis en ligne ?",
+        "reponse": "Sen Marché vérifie la fiche et les produits avant publication. Tu peux transmettre les informations avec l’aide d’un agent terrain."
+      },
+      {
+        "question": "Faut-il être un GIE pour devenir partenaire ?",
+        "reponse": "Non. Les vendeuses de marché, les GIE, les producteurs et les boutiques peuvent proposer leur activité."
+      },
+      {
+        "question": "Dois-je avoir un compte vendeur ?",
+        "reponse": "Non. Un agent terrain peut gérer la fiche et les produits avec toi. L’inscription en ligne est également prévue pour les partenaires qui souhaitent la faire eux-mêmes."
+      }
+    ]
   }
 }
