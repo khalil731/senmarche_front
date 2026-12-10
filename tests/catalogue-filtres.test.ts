@@ -16,10 +16,12 @@ import {
  */
 describe('lireFiltres', () => {
   it('donne des valeurs par défaut sans paramètre', () => {
+    // Sans borne de prix, le schéma n'émet pas du tout les clés `prixMin` /
+    // `prixMax` — les lister ici avec `undefined` n'assertait rien, `toEqual`
+    // ignorant les propriétés indéfinies de l'attendu. L'absence de borne est
+    // couverte plus bas, via un accès `.prixMin` insensible à ce détail.
     expect(lireFiltres({})).toEqual({
       tri: TRI_PAR_DEFAUT,
-      prixMin: undefined,
-      prixMax: undefined,
       local: false,
       promo: false,
       gie: false,
