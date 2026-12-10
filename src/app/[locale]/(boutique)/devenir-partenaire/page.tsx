@@ -1,5 +1,5 @@
-import { PageAVenir } from '@/components/dev/PageAVenir';
+import { PageDevenirPartenaire } from '@/components/partners/PageDevenirPartenaire';
 
 export default function Page() {
-  return <PageAVenir cle="devenirPartenaire" tache="1.11" />;
+  return <PageDevenirPartenaire />;
 }

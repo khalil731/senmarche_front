@@ -57,7 +57,8 @@
     "livraison": "Yóbbu",
     "aide": "Ndimbal",
     "produit": "Mbir mi",
-    "plat": "Ñam wi"
+    "plat": "Ñam wi",
+    "inscriptionPartenaire": "Bind sa bopp ngir bokk"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
@@ -385,5 +386,78 @@
     "photoAlt": "Nataalu {nom}",
     "produitsTitre": "Mbir yi {nom} di jaay",
     "aucunProduit": "Ndaw bii amagul mbir mu ñu mën a jënd leegi."
+  },
+  "devenirPartenaire": {
+    "surtitre": "Ndaw yu jaay, GIE, jëfandikukat ak butik",
+    "titre": "Woneel sa mbir yi ci Sen Marché",
+    "intro": "Yaw ngay wéyal sa liggéey ak sa xam-xam. Sen Marché dafay wone sa mbir yi, nangu jënd yi ak waajal yóbbu bi.",
+    "action": "Damaa bëgg jaay sama mbir yi",
+    "modeleTitre": "Bokk liggéey ci leer",
+    "modeleTexte": "Kiliyaan bi ci Sen Marché lay jënd. Yaa ngi di digle sa mbir yi ak njëg bi Sen Marché di la fey; Sen Marché moo tëral njëg bi kiliyaan di gis, ak margiŋ bi. Sen Marché moo nangu fey gi te dina la delloo xaalis bi ngeen déggoo gannaaw yóbbu jënd gi.",
+    "avantagesTitre": "Li Sen Marché di saytu",
+    "avantages": [
+      {
+        "titre": "Sa néegu jaay ci internet",
+        "texte": "Mbir yi, sa tur ak sa nettali mën nañu leen wone kiliyaan yi, ak xët bu la jagleel."
+      },
+      {
+        "titre": "Jënd yi ci benn barab",
+        "texte": "Kiliyaan yi dañuy jënd te fey Sen Marché. Warul nga saytu fey walla xibaaru kiliyaan yi."
+      },
+      {
+        "titre": "Yóbbu bi ñu waajal",
+        "texte": "Sen Marché moo saytu dajale mbir yi ak yóbbu jënd yi ci kiliyaan yi."
+      },
+      {
+        "titre": "Ndimbal mu ànd ak sa liggéey",
+        "texte": "Mën nga bind sa bopp walla ndaw bu ci biir réew mi dimbali la ci wone sa liggéey ak sa mbir yi."
+      }
+    ],
+    "etapesTitre": "Naka lañuy liggéeye ?",
+    "etapes": [
+      {
+        "titre": "Woneel sa liggéey",
+        "texte": "Bindal sa tur walla turu GIE bi, marse walla barab bi, ak mbir yi nga bëgg jaay."
+      },
+      {
+        "titre": "Waxtaan ci mbir yi",
+        "texte": "Sen Marché dina saytu xibaar yi ak mbir yi laata leen di wone. Dinañu leeral njëg bi kiliyaan di gis ak margiŋ bi laata jaay."
+      },
+      {
+        "titre": "Waajal jënd yi",
+        "texte": "Bu kiliyaan jëndee, waajal mbir yi ngeen déggoo. Gannaaw yóbbu, Sen Marché dina la fey ni ngeen déggoo, ci Wave itam."
+      }
+    ],
+    "contratTitre": "Li gën a am solo ci bokk liggéey bi",
+    "contratPoints": [
+      "Kiliyaan bi ci Sen Marché lay jënd; Sen Marché moo nangu fey gi te dimbali kiliyaan bi.",
+      "Yaa ngay digle njëg bi nga nangu; Sen Marché moo tëral njëg bi kiliyaan di gis te dëggal sart yi laata wone mbir mi.",
+      "Dañuy waajal mbir yi ak limu bi ngeen déggoo, ñu dajale leen ngir yóbbu.",
+      "Xaalis bi ñu lay delloo aju na ci mbir yi ñu yóbbu, sart yi ngeen déggoo ak yoonu fey bi."
+    ],
+    "contratNote": "Sart yépp, njëg bi, margiŋ bi, dajale mbir yi ak delloo xaalis dañu leen di leeral te nangu ci bind bi. Nettali bii dafay leeral ni liggéey bi di doxee; du wuutu kontrà bi.",
+    "faqTitre": "Laaj yi ñu gën a laaj",
+    "faq": [
+      {
+        "question": "Kan moo tëral njëg bi kiliyaan di fey ?",
+        "reponse": "Sen Marché moo tëral njëg bi kiliyaan di gis, aju ci njëg bi nga digle ak margiŋ bi ngeen déggoo. Yaa xam sart yi laata ñu wone mbir mi."
+      },
+      {
+        "question": "Kiliyaan bi maa lay fey ?",
+        "reponse": "Déedéet. Kiliyaan bi ci Sen Marché lay jënd te dafay fey ci Wave walla Orange Money. Gannaaw loolu Sen Marché dina la delloo xaalis bi ngeen déggoo."
+      },
+      {
+        "question": "Naka lañuy wone sama mbir yi ?",
+        "reponse": "Sen Marché dafay saytu xët wi ak mbir yi laata leen di wone. Mën nga joxe xibaar yi ak ndimbal u ndaw bu ci biir réew mi."
+      },
+      {
+        "question": "War naa nekk GIE ngir bokk ?",
+        "reponse": "Déedéet. Ndaw yi jaay ci marse, GIE, jëfandikukat ak butik mën nañu wone seen liggéey."
+      },
+      {
+        "question": "War naa am kont jaaykat ?",
+        "reponse": "Déedéet. Ndaw bu ci biir réew mi mën na saytu xët wi ak mbir yi ak yaw. Itam mën nga bind sa bopp ci internet su la neexee."
+      }
+    ]
   }
 }
