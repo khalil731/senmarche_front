@@ -68,7 +68,7 @@ export default async function PageSuiviCommande({
         <div className="rounded-card border border-border bg-background p-5">
           <h2 className="font-display text-xl font-bold">{t('timeline')}</h2>
           <TimelineCommande
-            locale={locale}
+            locale={locale === 'en' ? 'en' : 'fr'}
             evenements={commande.statusHistory.map((event) => ({
               status: event.status,
               createdAt: event.createdAt.toISOString(),

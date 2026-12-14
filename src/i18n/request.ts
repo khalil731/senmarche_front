@@ -22,5 +22,5 @@ export default getRequestConfig(async ({ locale: localeExplicite }) => {
   };
 });
 
-/** Les langues servies par l'application (`fr` en référence, `wo` en second). */
+/** Langues écrites servies par l'application (`fr` et `en`). */
 export { locales, localeParDefaut };

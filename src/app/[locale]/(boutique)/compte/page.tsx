@@ -6,6 +6,7 @@ import { Link, redirect } from '@/i18n/navigation';
 import { GestionAdresses } from '@/components/account/GestionAdresses';
 import { ProfilClient } from '@/components/account/ProfilClient';
 import { RecommanderCommande } from '@/components/account/RecommanderCommande';
+import { BoutonDeconnexion } from '@/components/auth/BoutonDeconnexion';
 import { estProduitPublic } from '@/features/catalog/visibility';
 import { auth } from '@/lib/auth';
 import { formatFcfa } from '@/lib/money';
@@ -86,28 +87,41 @@ export default async function PageCompte({ params }: PageProps<'/[locale]/compte
     }),
   ]);
   if (!utilisateur) notFound();
+  if (!utilisateur.firstName) return redirect({ href: '/bienvenue', locale });
   const t = await getTranslations('profil');
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-14">
-      <header className="mb-8">
-        <p className="text-sm font-semibold text-primary">Sen Marché</p>
-        <h1 className="mt-1 font-display text-3xl font-extrabold">
-          {utilisateur.firstName || session.user.name}
-        </h1>
+      <header className="mb-8 rounded-card bg-soft p-5 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-primary">{t('espacePersonnel')}</p>
+            <h1 className="mt-1 font-display text-3xl font-extrabold">{t('bonjour', { prenom: utilisateur.firstName })}</h1>
+            <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{t('introEspace')}</p>
+          </div>
+          <BoutonDeconnexion />
+        </div>
+        <nav aria-label={t('raccourcis')} className="mt-5 flex flex-wrap gap-2">
+          <Link href="/marche" className="touch-48 inline-flex items-center rounded-pill bg-primary px-4 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{t('explorerMarche')}</Link>
+          <a href="#commandes" className="touch-48 inline-flex items-center rounded-pill border border-border bg-background px-4 font-semibold focus-visible:outline-2 focus-visible:outline-primary">{t('historique')}</a>
+          <a href="#adresses" className="touch-48 inline-flex items-center rounded-pill border border-border bg-background px-4 font-semibold focus-visible:outline-2 focus-visible:outline-primary">{t('adressesRaccourci')}</a>
+          <a href="#informations" className="touch-48 inline-flex items-center rounded-pill border border-border bg-background px-4 font-semibold focus-visible:outline-2 focus-visible:outline-primary">{t('profilRaccourci')}</a>
+        </nav>
       </header>
       <div className="grid gap-6">
+        <section id="informations" aria-label={t('profilRaccourci')}>
         <ProfilClient
           prenom={utilisateur.firstName ?? ''}
           genre={utilisateur.gender}
-          locale={locale}
+          locale={locale === 'en' ? 'en' : 'fr'}
           langueInitiale={utilisateur.locale}
           regionId={utilisateur.preferredRegionId ?? regions[0]?.id ?? ''}
           regions={regions}
           telephone={utilisateur.phone}
           email={utilisateur.email}
         />
-        <section className="rounded-card border border-border bg-background p-5 sm:p-7">
+        </section>
+        <section id="commandes" className="rounded-card border border-border bg-background p-5 sm:p-7">
           <h2 className="font-display text-xl font-bold">{t('historique')}</h2>
           {commandes.length ? (
             <ul className="mt-4 divide-y divide-border">
@@ -132,7 +146,7 @@ export default async function PageCompte({ params }: PageProps<'/[locale]/compte
                       <div>
                         <p className="font-semibold">{commande.number}</p>
                         <p className="mt-1 text-sm text-muted-foreground">
-                          {new Intl.DateTimeFormat(locale === 'fr' ? 'fr-SN' : 'wo-SN', {
+                          {new Intl.DateTimeFormat(locale === 'fr' ? 'fr-SN' : 'en-SN', {
                             dateStyle: 'medium',
                             timeZone: 'Africa/Dakar',
                           }).format(commande.createdAt)}
@@ -165,6 +179,7 @@ export default async function PageCompte({ params }: PageProps<'/[locale]/compte
           )}
         </section>
       </div>
+      <section id="adresses" className="mt-6">
       <GestionAdresses
         regions={regions}
         regionInitiale={utilisateur.preferredRegionId ?? regions[0]?.id ?? ''}
@@ -183,6 +198,7 @@ export default async function PageCompte({ params }: PageProps<'/[locale]/compte
           hasOrders: adresse._count.orders > 0,
         }))}
       />
+      </section>
     </main>
   );
 }

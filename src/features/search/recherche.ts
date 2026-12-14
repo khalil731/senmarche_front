@@ -106,7 +106,6 @@ export async function rechercher(
               id: true,
               slug: true,
               name: true,
-              nameWo: true,
               prepMinutes: true,
               budgetLevel: true,
             },

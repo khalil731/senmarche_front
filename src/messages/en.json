@@ -1,0 +1,702 @@
+{
+  "commun": {
+    "chargement": "Loading…",
+    "erreur": "Something went wrong.",
+    "ecouter": "Listen",
+    "ecouterNom": "Listen to “{nom}”",
+    "reessayer": "Try again",
+    "erreurGenerique": "Something went wrong.",
+    "fermer": "Close",
+    "confirmer": "Confirm"
+  },
+  "metadata": {
+    "promesse": "Your market, wherever you are.",
+    "modeleTitre": "%s · Sen Marché",
+    "description": "Fresh market products, cosmetics and accessories delivered to you in Senegal."
+  },
+  "navigation": {
+    "nomApp": "Sen Marché",
+    "nomFrancais": "French",
+    "changerLangue": "Switch to {langue}",
+    "promesse": "Your market, wherever you are.",
+    "titreBarreBasse": "Main navigation",
+    "titreSections": "Shop departments",
+    "allerAuContenu": "Skip to content",
+    "accueil": "Home",
+    "marche": "Market",
+    "jeCuisine": "I’m cooking",
+    "beaute": "Cosmetics & accessories",
+    "compte": "Account",
+    "panier": "Cart",
+    "panierArticles": "Cart: {nombre} item(s)",
+    "rechercherLabel": "Search for a product or dish",
+    "rechercherPlaceholder": "Tomato, ceebu jën…",
+    "aide": "Help",
+    "whatsappMessage": "Hello, I need help with Sen Marché.",
+    "nomAnglais": "English"
+  },
+  "piedDePage": {
+    "titreLiens": "Useful links",
+    "partenaireTitre": "Market seller or GIE?",
+    "partenaireTexte": "Show your products to Sen Marché customers. We coordinate orders and delivery with you.",
+    "partenaireAction": "Become a partner",
+    "devenirPartenaire": "Become a partner",
+    "cgv": "Terms of sale",
+    "confidentialite": "Privacy",
+    "livraison": "Delivery",
+    "aide": "Help",
+    "paiement": "Pay with Wave or Orange Money before delivery."
+  },
+  "aVenir": {
+    "etiquette": "Coming soon",
+    "texte": "This page is being prepared as part of task {tache}.",
+    "jeCuisine": "I’m cooking…",
+    "compte": "My account",
+    "panier": "My cart",
+    "recherche": "Search",
+    "devenirPartenaire": "Become a partner",
+    "cgv": "Terms of sale",
+    "confidentialite": "Privacy",
+    "livraison": "Delivery",
+    "aide": "Help",
+    "produit": "Product",
+    "plat": "Dish",
+    "inscriptionPartenaire": "Partner application"
+  },
+  "accueil": {
+    "salutation": "Welcome",
+    "titre": "Sen Marché",
+    "promesse": "Your market, wherever you are.",
+    "accroche": "Products from local markets, delivered to your door. Pay with Wave or Orange Money.",
+    "actionCuisine": "I’m cooking…",
+    "actionMarche": "Explore the market",
+    "universTitre": "Where would you like to start?",
+    "universDescription": "Choose a section to explore.",
+    "univers": {
+      "marche": {
+        "titre": "The market",
+        "texte": "Rice, fish, vegetables, spices and local products."
+      },
+      "beaute": {
+        "titre": "Cosmetics & accessories",
+        "texte": "Skincare, soaps, incense, fragrances and accessories."
+      }
+    },
+    "produitsDuMoment": "Featured products",
+    "produitsDuMomentDescription": "What is fresh and available at the market now.",
+    "platsPopulaires": "Popular dishes",
+    "platsPopulairesDescription": "Choose a dish and build your shopping list.",
+    "toutVoir": "See all",
+    "precedent": "See previous items",
+    "suivant": "See more items",
+    "venteFlash": "Flash sale",
+    "venteFlashFin": "Flash sale ends {echeance}.",
+    "venteFlashTerminee": "Sale ended.",
+    "reboursJours": "days",
+    "reboursHeures": "h",
+    "reboursMinutes": "min",
+    "reboursSecondes": "sec",
+    "mascotteAlt": "Lëk, a hare from Senegalese folktales carrying a market basket."
+  },
+  "recherche": {
+    "titreVide": "Search Sen Marché",
+    "titreResultats": "Results for “{requete}”",
+    "suggestionsTitre": "Search suggestions",
+    "suggestionProduit": "Product",
+    "suggestionPlat": "Dish",
+    "voirTous": "See all results",
+    "chargement": "Searching…",
+    "aucuneSuggestion": "No suggestions yet.",
+    "synonyme": "We also searched for “{synonyme}”.",
+    "aide": "Enter at least two characters to search for a product or dish.",
+    "produitsTitre": "Products",
+    "platsTitre": "Dishes",
+    "aucunResultat": "No products or dishes match this search.",
+    "conseil": "Try a shorter search or check the spelling.",
+    "indisponible": "Search is unavailable. Check your connection and try again.",
+    "retourCatalogue": "Browse the market"
+  },
+  "catalogue": {
+    "marcheTitre": "The market",
+    "marcheDescription": "Fruit, vegetables, fish, rice and spices from local market stalls.",
+    "beauteTitre": "Cosmetics & accessories",
+    "beauteDescription": "Skincare, soaps, incense, fragrances and accessories.",
+    "categoriesLabel": "Categories",
+    "toutes": "All",
+    "toutDans": "All {categorie}",
+    "filtresLabel": "Filter and sort",
+    "triLabel": "Sort by",
+    "tri": {
+      "recommande": "Recommended",
+      "prix-croissant": "Price: low to high",
+      "prix-decroissant": "Price: high to low",
+      "nouveautes": "Newest"
+    },
+    "prixLabel": "Price (FCFA)",
+    "prixMin": "Minimum price",
+    "prixMax": "Maximum price",
+    "localLabel": "Made locally",
+    "promoLabel": "On sale",
+    "appliquer": "Apply",
+    "effacer": "Clear all",
+    "compteur": "Showing {affiches} of {total} products",
+    "chargerPlus": "Show more products",
+    "aucunResultat": "No products match these filters. Increase the price range or remove a filter.",
+    "catalogueAVenir": "Products are being added to this section. Please check back soon.",
+    "indisponible": "The catalogue could not be loaded. Check your connection.",
+    "gieLabel": "GIE products"
+  },
+  "produit": {
+    "marche": "Market",
+    "beaute": "Cosmetics & accessories",
+    "filAriane": "Breadcrumb",
+    "galerie": "Product gallery",
+    "imageCompteur": "Image {courante} of {total}",
+    "imageNumero": "View image {nombre}",
+    "uniteVente": "Sale unit",
+    "quantite": "Quantity",
+    "diminuerQuantite": "Decrease quantity",
+    "augmenterQuantite": "Increase quantity",
+    "totalIndicatif": "Estimated total",
+    "ajouterAction": "Add to cart",
+    "resumeAvis": "Rated {note} out of 5, {nombre} reviews",
+    "aucuneNote": "Not rated yet",
+    "avis": "Customer reviews",
+    "noteAccessible": "Average rating: {note} out of 5, {nombre} reviews",
+    "nombreAvis": "{nombre} reviews",
+    "noteSurCinq": "Rating: {note} out of 5",
+    "aucunAvis": "No reviews yet.",
+    "similaires": "Similar products",
+    "indisponible": "This product page could not be loaded.",
+    "reessayer": "Try again",
+    "local": "Local",
+    "deSaison": "In season",
+    "promo": "Sale",
+    "remise": "−{pourcent}%",
+    "unite": "per {unite}",
+    "ajouterAuPanier": "Add {nom} to cart",
+    "ajouterQuantiteAuPanier": "Add {quantite} × {nom} to cart",
+    "ajouteAuPanier": "{nom} added to cart",
+    "ajouteQuantiteAuPanier": "Added to cart: {quantite} × {nom}"
+  },
+  "plat": {
+    "surtitre": "I’m cooking…",
+    "titreListe": "What shall we cook?",
+    "introListe": "Choose a dish, then set how many units of each product to add to your cart.",
+    "listeVide": "Recipes will be available soon.",
+    "retourListe": "All dishes",
+    "ingredientsTitre": "Ingredients",
+    "ingredientsIntro": "Choose products and quantities for your cart. Uncheck what you already have or choose a substitute.",
+    "unitesAchat": "{nombre} × {unite}",
+    "facultatif": "optional",
+    "ingredientIntrouvable": "Ingredient temporarily unavailable",
+    "indisponible": "unavailable",
+    "substitut": "Replace with",
+    "ingredientOriginal": "Keep this ingredient",
+    "budgetTitre": "Your budget",
+    "budgetAide": "Estimated total for selected products, excluding delivery.",
+    "budgetLabel": "Maximum budget",
+    "budgetPlaceholder": "e.g. 5,000",
+    "totalIndicatif": "Estimated total",
+    "budgetDepasse": "This selection is over your budget. Uncheck an item or choose a substitute.",
+    "totalAvertissement": "The final total depends on prices and sale units at checkout.",
+    "toutAjouter": "Add selected items to cart",
+    "ajoutePanier": "Added to cart",
+    "indisponiblePage": "This recipe could not be loaded. Check your connection and try again.",
+    "minutes": "{minutes} min",
+    "budgetEconomique": "Low budget",
+    "budgetMoyen": "Mid-range budget",
+    "uniteVente": "Sold by {unite}",
+    "diminuerQuantite": "Remove one unit of {nom}",
+    "augmenterQuantite": "Add one unit of {nom}",
+    "personnes": "people",
+    "moinsPersonne": "Plan for one fewer person",
+    "plusPersonne": "Plan for one more person",
+    "quantiteNecessaire": "{quantite} {unite} needed"
+  },
+  "legal": {
+    "cgv": {
+      "titre": "Terms of sale",
+      "intro": "Key information for orders placed with Sen Marché.",
+      "miseAJour": "Practical information. Rights under applicable law take precedence.",
+      "sections": [
+        {
+          "titre": "Who sells the products?",
+          "paragraphes": [
+            "You buy from Sen Marché. Sen Marché collects payment, arranges delivery and handles order follow-up and claims."
+          ]
+        },
+        {
+          "titre": "Products and prices",
+          "paragraphes": [
+            "Product details, prices and sale units are shown on each product page. Check your cart total before confirming."
+          ]
+        },
+        {
+          "titre": "Orders and payment",
+          "paragraphes": [
+            "Your order is confirmed after payment through Wave or Orange Money. Payment on delivery is not available."
+          ]
+        },
+        {
+          "titre": "Cancellations and claims",
+          "paragraphes": [
+            "Contact support as soon as possible to cancel an order or report a problem. Applicable legal rights remain in force."
+          ]
+        },
+        {
+          "titre": "Missing items or issues",
+          "paragraphes": [
+            "If an item cannot be supplied or there is a problem, Sen Marché will review the situation and contact you with a proposed solution."
+          ]
+        }
+      ]
+    },
+    "confidentialite": {
+      "titre": "Privacy",
+      "intro": "How Sen Marché uses the information needed to provide the service.",
+      "miseAJour": "Practical information. Rights under applicable law take precedence.",
+      "sections": [
+        {
+          "titre": "Information we use",
+          "paragraphes": [
+            "We use the name, phone number, address, ordered items and payment details needed to manage your account and fulfil your order. Sen Marché never asks for your Wave or Orange Money PIN."
+          ]
+        },
+        {
+          "titre": "How we use it",
+          "paragraphes": [
+            "We use this information to manage your account and orders, arrange delivery, provide updates and prevent errors or fraud. We do not sell personal data."
+          ]
+        },
+        {
+          "titre": "Sharing and storage",
+          "paragraphes": [
+            "Information is shared only with service providers and people who need it to fulfil your order. We keep it as long as needed for the service and legal requirements."
+          ]
+        },
+        {
+          "titre": "Your choices and rights",
+          "paragraphes": [
+            "You can ask to access, correct or delete account information by contacting Sen Marché support. Some information may need to be kept when required by law."
+          ]
+        }
+      ]
+    },
+    "livraison": {
+      "titre": "Delivery",
+      "intro": "What you need to know before and after receiving your order.",
+      "miseAJour": "Practical information. Rights under applicable law take precedence.",
+      "sections": [
+        {
+          "titre": "Delivery area and fees",
+          "paragraphes": [
+            "Available delivery areas, fees and time slots are shown during checkout based on your address. The total, including delivery, appears before payment."
+          ]
+        },
+        {
+          "titre": "Preparation and tracking",
+          "paragraphes": [
+            "We prepare your order after payment is confirmed. The estimated delivery time is shown during checkout. You can follow your order once it enters the delivery process."
+          ]
+        },
+        {
+          "titre": "When your order arrives",
+          "paragraphes": [
+            "Check your items when they arrive. If something is missing, damaged or different from what you ordered, contact Sen Marché as soon as possible."
+          ]
+        }
+      ]
+    },
+    "aide": {
+      "titre": "Help and common questions",
+      "intro": "Answers to common questions about Sen Marché orders.",
+      "miseAJour": "Practical information. Rights under applicable law take precedence.",
+      "sections": [
+        {
+          "titre": "How can I pay?",
+          "paragraphes": [
+            "Pay before delivery with Wave or Orange Money. Cash on delivery is not available."
+          ]
+        },
+        {
+          "titre": "Who sells the products?",
+          "paragraphes": [
+            "You buy from Sen Marché. Local partners supply products; Sen Marché collects payment, arranges delivery and handles support."
+          ]
+        },
+        {
+          "titre": "When will my order be prepared?",
+          "paragraphes": [
+            "After payment is confirmed. Delivery details and the estimated time slot are shown during checkout."
+          ]
+        },
+        {
+          "titre": "An item is missing or damaged. What should I do?",
+          "paragraphes": [
+            "Contact support as soon as possible with your order number and a photo if it helps explain the issue."
+          ]
+        },
+        {
+          "titre": "How do I request a refund?",
+          "paragraphes": [
+            "Contact support with your order number and the reason for your request. For unavailable items or accepted claims, refunds use the original payment method whenever possible."
+          ]
+        },
+        {
+          "titre": "How do I contact Sen Marché?",
+          "paragraphes": [
+            "Use the WhatsApp button displayed on the site. Include your order number so we can help faster."
+          ]
+        }
+      ]
+    }
+  },
+  "partenaires": {
+    "badge": "{type} · {nom}",
+    "types": {
+      "VENDEUSE_MARCHE": "Market seller",
+      "GIE": "GIE",
+      "PRODUCTEUR": "Producer",
+      "BOUTIQUE": "Shop"
+    },
+    "photoAlt": "Photo of {nom}",
+    "produitsTitre": "Products supplied by {nom}",
+    "aucunProduit": "No products are available here yet.",
+    "annuaireTitre": "Our partners",
+    "annuaireIntro": "Meet the local sellers, producers and groups working with Sen Marché.",
+    "annuaireExplication": "Sen Marché works with local sellers, producers and groups. Customers can learn about our partners here; product pages do not identify the partner supplying an item."
+  },
+  "devenirPartenaire": {
+    "surtitre": "Market sellers, GIEs, producers and shops",
+    "titre": "Share your products with Sen Marché",
+    "intro": "Keep your business and know-how. We work with you to present your activity and coordinate sales and delivery.",
+    "action": "I want to become a partner",
+    "avantagesTitre": "A partnership that works with you",
+    "avantages": [
+      {
+        "titre": "An online showcase",
+        "texte": "Tell customers about your activity and experience through a public partner profile."
+      },
+      {
+        "titre": "Orders coordinated in one place",
+        "texte": "Sen Marché coordinates orders and delivery with you."
+      },
+      {
+        "titre": "Delivery coordination",
+        "texte": "We work together to prepare and hand over products for delivery."
+      },
+      {
+        "titre": "A partnership built together",
+        "texte": "We build a working relationship with you to introduce your business and organise sales and delivery."
+      }
+    ],
+    "etapesTitre": "How it works",
+    "etapes": [
+      {
+        "titre": "Tell us about your activity",
+        "texte": "Share your name or GIE name, market or location, and the products you offer."
+      },
+      {
+        "titre": "Review the information together",
+        "texte": "Sen Marché checks the information and products before they are listed."
+      },
+      {
+        "titre": "Prepare orders",
+        "texte": "We coordinate preparation and handover with you. Customers order in the app without seeing which partner supplies each item. They can discover Sen Marché partners in a dedicated directory. Settlements follow the terms agreed with you."
+      }
+    ],
+    "faqTitre": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "Who sets the customer price?",
+        "reponse": "Sen Marché reviews and confirms product listing and customer prices with you before publication."
+      },
+      {
+        "question": "Does the customer pay me directly?",
+        "reponse": "No. Customers place orders in the Sen Marché app. We coordinate the order and settlement with you."
+      },
+      {
+        "question": "How are products listed?",
+        "reponse": "Sen Marché checks product information before listing it. You can share the details with a field agent."
+      },
+      {
+        "question": "Do I need to be part of a GIE?",
+        "reponse": "No. Market sellers, GIEs, producers and shops can all introduce their activity."
+      },
+      {
+        "question": "Do I need a seller account?",
+        "reponse": "No. An agent can work with you on the information. Partners can also submit their details online."
+      }
+    ]
+  },
+  "connexion": {
+    "titre": "Create an account or sign in",
+    "intro": "Use your phone number. If you already have an account, you will return to it. Otherwise, we will create one after you verify your code.",
+    "telephoneLabel": "Phone number",
+    "telephonePlaceholder": "+221 77 123 45 67",
+    "envoyerCode": "Send me a code by SMS",
+    "envoi": "Sending code…",
+    "codeEnvoye": "A code was sent to {telephone}.",
+    "codeLabel": "6-digit code",
+    "codePlaceholder": "••••••",
+    "verifierCode": "Verify and continue",
+    "verification": "Checking code…",
+    "renvoyerCode": "Send a new code",
+    "modifierTelephone": "Change phone number",
+    "telephoneInvalide": "Enter a valid Senegalese number with +221 or the 9-digit local number.",
+    "codeInvalide": "The code is incorrect or expired. Check it or request a new one.",
+    "erreur": "Sign-in failed. Please try again in a moment.",
+    "confidentialite": "Your number protects your account and helps us follow your orders. It is not shown to partner sellers.",
+    "ou": "or",
+    "google": "Continue with Google",
+    "etapeTelephone": "Enter your Senegalese phone number.",
+    "etapeCode": "Enter the SMS code to confirm that the number is yours.",
+    "etapeCompte": "New to Sen Marché? Add your first name and a few preferences. Already registered? You will go straight to your account.",
+    "codeExplication": "This code confirms your identity. It is not a password."
+  },
+  "bienvenue": {
+    "progression": "Step {etape} of {total}",
+    "bienvenue": "Your account is ready to set up",
+    "prenomTitre": "What should we call you?",
+    "prenomIntro": "This is the last step to set up your account. Choose a first name, a theme and a preferred region. You can change these later in My account.",
+    "prenomLabel": "First name",
+    "genreTitre": "Choose a theme",
+    "genreIntro": "Choose a theme or keep the neutral one. The cosmetics theme updates to match your choice. You can change it later in your profile.",
+    "genre": {
+      "F": "Feminine",
+      "M": "Masculine",
+      "X": "I prefer not to say"
+    },
+    "apercuTitre": "Cosmetics theme preview",
+    "apercuCarte": "Welcome, {prenom}!",
+    "apercuPrenom": "there",
+    "apercuBouton": "Explore cosmetics",
+    "regionTitre": "Where do you live?",
+    "regionIntro": "Choose your preferred region. You can add a delivery address later in My account.",
+    "regionLabel": "Your region",
+    "livraison": {
+      "AVAILABLE": "Delivery available",
+      "SOON": "Coming soon",
+      "LATER": "Not available yet"
+    },
+    "carte": {
+      "carteSenegal": "Interactive map of Senegal’s 14 regions",
+      "carteRegion": "Map of the departments in {region}",
+      "region": "{nom}: {statut}. Select to view departments.",
+      "departement": "Department of {nom}",
+      "statut": {
+        "AVAILABLE": "Delivery available",
+        "SOON": "Coming soon",
+        "LATER": "Not available yet"
+      },
+      "autresRegions": "Other regions",
+      "legende": "Delivery status key",
+      "regionSelectionnee": "Your region",
+      "choisirRegion": "Choose a region",
+      "aideCarte": "Select a region to choose it and view its departments.",
+      "voirDepartements": "View departments",
+      "retourCarte": "Back to the map of Senegal",
+      "zoomDans": "Departments in {region}",
+      "choisirDepartement": "Choose a department"
+    },
+    "continuer": "Continue",
+    "retour": "Back",
+    "terminer": "Finish and open my account",
+    "enregistrement": "Saving…",
+    "erreur": "We could not save this yet. Check your answers and try again."
+  },
+  "adresses": {
+    "titre": "My addresses",
+    "intro": "Save the places where we can deliver your orders.",
+    "ajouter": "Add an address",
+    "nouvelle": "New address",
+    "modifier": "Edit",
+    "annuler": "Cancel",
+    "libelle": "Address name",
+    "libelleExemple": "Home, work…",
+    "region": "Region",
+    "quartier": "Neighbourhood or district",
+    "quartierExemple": "e.g. Liberté 6, Dakar",
+    "zone": "Delivery area",
+    "zoneAucune": "I don’t know my delivery area",
+    "repere": "Directions for the courier (optional)",
+    "repereExemple": "Behind the mosque, blue gate…",
+    "position": "Map pin",
+    "aideCarte": "Tap the map or move the pin to mark the entrance.",
+    "gps": "Use my GPS location",
+    "gpsChargement": "Finding your location…",
+    "gpsErreur": "Location unavailable. Allow location access or place the pin manually.",
+    "epingle": "Your address pin. Drag it to move the location.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "attribution": "Map",
+    "adresseParDefaut": "Use as my default address",
+    "parDefaut": "Default",
+    "definirParDefaut": "Set as default",
+    "supprimer": "Delete",
+    "enregistrer": "Save address",
+    "enregistrement": "Saving…",
+    "aucune": "You have not saved an address yet.",
+    "erreur": "We could not save this address. Check the details and try again.",
+    "adresseLieeCommande": "This address is linked to an order and can no longer be edited or deleted.",
+    "positionChoisie": "Pin placed at: {latitude}, {longitude}",
+    "positionAucune": "No pin placed yet. Tap the map or enter both coordinates below.",
+    "livraison": {
+      "AVAILABLE": "Delivery is available in this region.",
+      "SOON": "Delivery will be available in this region soon.",
+      "LATER": "Delivery is not available in this region yet."
+    },
+    "erreurs": {
+      "label": "Enter a name between 2 and 40 characters, such as “Home”.",
+      "regionId": "Choose a region.",
+      "zoneId": "Choose a delivery area in this region.",
+      "district": "Enter a neighbourhood or district (at least 2 characters).",
+      "landmark": "Directions must be 200 characters or fewer.",
+      "lat": "Place the pin in Senegal and fill in both coordinates.",
+      "lng": "Longitude must be between -17.8 and -11.2."
+    }
+  },
+  "panier": {
+    "titre": "My cart",
+    "nombre": "{nombre} item(s)",
+    "vide": "Your cart is empty.",
+    "continuer": "Continue shopping",
+    "chargement": "Loading your cart…",
+    "resume": "Order summary",
+    "sousTotal": "Subtotal",
+    "adresse": "Delivery address",
+    "aucuneAdresse": "Add an address to see delivery options.",
+    "gererAdresses": "Manage addresses",
+    "connexionAdresse": "Sign in to see your saved addresses and delivery options.",
+    "seConnecter": "Sign in",
+    "livraison": "Delivery",
+    "aDeterminer": "To be calculated",
+    "zone": "Area: {zone}",
+    "minimumAtteint": "Your order meets the minimum for this area.",
+    "resteMinimum": "Add {montant} to reach the {minimum} minimum.",
+    "creneau": "When would you like your order delivered?",
+    "creneaux": {
+      "matin": "Morning (8 am–12 pm)",
+      "midi": "Afternoon (12–4 pm)",
+      "soir": "Evening (4–8 pm)"
+    },
+    "totalIndicatif": "Estimated total",
+    "paiementBientot": "Pay with Wave",
+    "prixConfirme": "We will confirm prices and stock before you pay.",
+    "retirer": "Remove from cart",
+    "vider": "Empty cart",
+    "diminuer": "Decrease {nom}",
+    "augmenter": "Increase {nom}",
+    "syncErreur": "Your cart could not be synced. Check your connection and reload the page.",
+    "paiementEnCours": "Connecting to payment…",
+    "erreurs": {
+      "non-connecte": "Sign in to confirm your order.",
+      "adresse": "Choose a delivery address.",
+      "panier": "Your cart is empty or contains an invalid quantity.",
+      "stock": "Some items are no longer available in that quantity. Reload your cart.",
+      "minimum": "Your order does not meet the minimum for this area.",
+      "configuration": "No payment method is configured yet.",
+      "indisponible": "Payment is unavailable. Please try again shortly.",
+      "session-en-cours": "A payment session is already open. Finish it or wait for it to expire before choosing another method."
+    },
+    "moyenPaiement": "Choose a payment method",
+    "moyens": {
+      "WAVE": "Wave",
+      "ORANGE_MONEY": "Orange Money"
+    },
+    "payerAvec": "Pay with {moyen}"
+  },
+  "commande": {
+    "numero": "Order {number}",
+    "accueil": "Back to home",
+    "retourPanier": "Back to cart",
+    "suivre": "Track my order",
+    "payee": {
+      "titre": "Payment confirmed",
+      "texte": "Your payment is confirmed. Your order is now being prepared."
+    },
+    "attente": {
+      "titre": "Checking your payment",
+      "texte": "Your payment provider has not confirmed the payment yet. This page will update when it does.",
+      "conseil": "Do not pay again. Reload this page shortly to check the payment status."
+    },
+    "annulee": {
+      "titre": "Order cancelled",
+      "texte": "The payment session failed or expired. Reserved items have been returned to stock."
+    }
+  },
+  "profil": {
+    "titre": "My information",
+    "prenom": "First name",
+    "genre": "Personal theme",
+    "genres": {
+      "F": "Feminine",
+      "M": "Masculine",
+      "X": "Neutral"
+    },
+    "langue": "Preferred language",
+    "langues": {
+      "fr": "French",
+      "en": "English"
+    },
+    "region": "Preferred region",
+    "disponibilite": {
+      "AVAILABLE": "Delivery available",
+      "SOON": "Coming soon",
+      "LATER": "Not available yet"
+    },
+    "telephone": "Phone",
+    "email": "Email address",
+    "sauver": "Save my information",
+    "enregistrement": "Saving…",
+    "enregistre": "Your information has been saved.",
+    "erreur": "We could not save your information. Check the fields and try again.",
+    "historique": "My orders",
+    "articles": "{nombre} item(s)",
+    "aucuneCommande": "You have not placed an order yet.",
+    "suivre": "Details and tracking",
+    "recommander": "Order again",
+    "ajoute": "Available items have been added to your cart.",
+    "voirPanier": "View cart",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "Awaiting payment",
+      "PAYEE": "Paid",
+      "EN_PREPARATION": "Preparing",
+      "EN_LIVRAISON": "Out for delivery",
+      "LIVREE": "Delivered",
+      "ANNULEE": "Cancelled",
+      "REMBOURSEE": "Refunded"
+    },
+    "espacePersonnel": "My Sen Marché account",
+    "bonjour": "Hello, {prenom}!",
+    "introEspace": "Your orders, addresses and personal information are here. To shop, start by exploring the market or cosmetics.",
+    "raccourcis": "Account shortcuts",
+    "explorerMarche": "Explore the market",
+    "adressesRaccourci": "My addresses",
+    "profilRaccourci": "My information",
+    "deconnexion": "Sign out",
+    "deconnexionEnCours": "Signing out…",
+    "deconnexionErreur": "Could not sign you out. Please try again."
+  },
+  "suiviCommande": {
+    "titre": "Order tracking",
+    "numero": "Order {number}",
+    "etapes": "Order progress",
+    "timeline": "Progress updates",
+    "resume": "Items in your order",
+    "total": "Order total",
+    "livraison": "Delivery address",
+    "codeTitre": "Give the courier the code when asked",
+    "codeAccessible": "Four-digit delivery code",
+    "statuts": {
+      "EN_ATTENTE_PAIEMENT": "Awaiting payment",
+      "PAYEE": "Payment confirmed",
+      "EN_PREPARATION": "Preparing",
+      "EN_LIVRAISON": "Out for delivery",
+      "LIVREE": "Delivered",
+      "ANNULEE": "Cancelled",
+      "REMBOURSEE": "Refunded"
+    }
+  }
+}

@@ -37,6 +37,7 @@ export async function PageCatalogue({
   filtres: FiltresCatalogue;
 }) {
   const t = await getTranslations('catalogue');
+  const filtresAppliques = univers === 'beaute' ? { ...filtres, local: false, gie: false } : filtres;
   const racine = `/${univers}`;
   const chemin = slugCategorie ? `${racine}/${slugCategorie}` : racine;
 
@@ -57,13 +58,7 @@ export async function PageCatalogue({
     <div className="mx-auto w-full max-w-[1360px] px-4 py-6 sm:px-6 sm:py-10">
       <header>
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{titre}</h1>
-        {categorie?.nameWo ? (
-          <p lang="wo" className="mt-1 text-lg text-muted-foreground">
-            {categorie.nameWo}
-          </p>
-        ) : (
-          <p className="mt-2 max-w-prose text-muted-foreground">{t(`${univers}Description`)}</p>
-        )}
+        <p className="mt-2 max-w-prose text-muted-foreground">{t(`${univers}Description`)}</p>
       </header>
 
       <ChipsCategories
@@ -73,7 +68,7 @@ export async function PageCatalogue({
         filtres={filtres}
       />
 
-      <BarreFiltres filtres={filtres} chemin={chemin} />
+      <BarreFiltres filtres={filtresAppliques} chemin={chemin} univers={univers} />
 
       {/* La clé force un nouveau squelette à chaque changement de filtre ou de
           catégorie : sans elle, React garderait la grille précédente et on
@@ -81,7 +76,7 @@ export async function PageCatalogue({
           Elle ignore volontairement `page` : charger la suite doit allonger la
           grille sous les yeux du client, pas la remplacer par un squelette. */}
       <Suspense
-        key={versUrl(chemin, { ...filtres, page: 1 })}
+        key={versUrl(chemin, { ...filtresAppliques, page: 1 })}
         fallback={<SqueletteGrille cle="grille" />}
       >
         <SectionGrille
@@ -89,7 +84,7 @@ export async function PageCatalogue({
           idsCategories={
             categorie ? [categorie.id, ...categorie.enfants.map((enfant) => enfant.id)] : undefined
           }
-          filtres={filtres}
+          filtres={filtresAppliques}
           chemin={chemin}
         />
       </Suspense>

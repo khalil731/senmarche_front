@@ -85,11 +85,6 @@ export default async function PageProduit({ params }: PageProps<'/[locale]/produ
               <h1 className="font-display text-3xl leading-tight font-extrabold sm:text-4xl">
                 {produit.name}
               </h1>
-              {produit.nameWo ? (
-                <p lang="wo" className="mt-1 text-lg text-muted-foreground">
-                  {produit.nameWo}
-                </p>
-              ) : null}
             </div>
             <SpeakButton texte={produit.name} audioUrl={produit.audioWo} className="size-12" />
           </div>

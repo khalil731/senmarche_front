@@ -40,11 +40,6 @@ export default async function PagePlat({ params }: PageProps<'/[locale]/je-cuisi
         <div>
           <p className="text-sm font-bold tracking-wide text-primary">{t('surtitre')}</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">{plat.name}</h1>
-          {plat.nameWo ? (
-            <p lang="wo" className="mt-2 text-lg text-muted-foreground">
-              {plat.nameWo}
-            </p>
-          ) : null}
           {plat.description ? (
             <p className="mt-4 max-w-2xl text-muted-foreground">{plat.description}</p>
           ) : null}

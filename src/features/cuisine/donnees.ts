@@ -7,14 +7,12 @@ import { prisma } from '@/lib/prisma';
 
 const CHAMPS_PRODUIT_CUISINE = {
   ...CHAMPS_VIGNETTE_PRODUIT,
-  unitWeightG: true,
 } as const satisfies Prisma.ProductSelect;
 
 const CHAMPS_PLAT = {
   id: true,
   slug: true,
   name: true,
-  nameWo: true,
   description: true,
   prepMinutes: true,
   budgetLevel: true,
@@ -23,8 +21,6 @@ const CHAMPS_PLAT = {
   ingredients: {
     select: {
       id: true,
-      qtyPerPerson: true,
-      unit: true,
       optional: true,
       substituteSlugs: true,
       product: { select: { slug: true } },
@@ -54,7 +50,6 @@ export async function platsDisponibles() {
         id: true,
         slug: true,
         name: true,
-        nameWo: true,
         description: true,
         prepMinutes: true,
         budgetLevel: true,

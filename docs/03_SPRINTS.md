@@ -24,16 +24,16 @@ responsive 360 px → 1920 px · aucun texte en dur hors fichiers i18n · TypeSc
 
 | # | Tâche | Prio | Pts |
 |---|---|---|---|
-| 1.1 | Layout global : header (logo, recherche, panier, compte), barre de navigation mobile en bas (Accueil, Marché, Je cuisine, Beauté, Compte), bouton WhatsApp flottant | M | 2 |
-| 1.2 | **Accueil animé** : hero avec motifs wax animés en continu, sélecteur d'univers (Marché / Beauté) avec transition de couleur plein écran, carrousel « Produits du moment », « Plats populaires », ventes flash avec compte à rebours | M | 3 |
+| 1.1 | Layout global : header (logo, recherche, panier, compte), barre de navigation mobile en bas (Accueil, Marché, Je cuisine, Cosmétiques et accessoires, Compte), bouton WhatsApp flottant | M | 2 |
+| 1.2 | **Accueil animé** : hero avec motifs wax animés en continu, sélecteur d’univers (Marché / Cosmétiques et accessoires) avec transition de couleur plein écran, carrousel « Produits du moment », « Plats populaires », ventes flash avec compte à rebours | M | 3 |
 | 1.3 | Pages univers et catégories : grille produits, filtres (prix, origine locale, promo), tri, défilement infini | M | 2 |
-| 1.4 | Carte produit : photo, nom FR + wolof, bouton 🔊, prix FCFA, unité (tas, kg, sachet), badge « Local », « De saison », « Promo », ajout panier avec animation « vol vers le panier » | M | 2 |
+| 1.4 | Carte produit : photo, nom affiché en français ou anglais, bouton audio 🔊 en wolof, prix FCFA, unité (tas, kg, sachet), badge « Local », « De saison », « Promo », ajout panier avec animation « vol vers le panier » | M | 2 |
 | 1.5 | Page produit : galerie, sélecteur de quantité/unité, produits similaires, avis | M | 2 |
-| 1.6 | **Je cuisine…** : liste des plats (cartes illustrées), page plat avec sélecteur de personnes, budget, liste d'ingrédients cochables, substituts, « Tout ajouter au panier » | M | 3 |
+| 1.6 | **Je cuisine…** : liste des plats (cartes illustrées), page plat avec quantité par produit, budget, liste d'ingrédients cochables, substituts, « Tout ajouter au panier » | M | 3 |
 | 1.7 | Recherche instantanée tolérante aux fautes (pg_trgm) + synonymes wolof (« ceeb » → riz) | M | 2 |
-| 1.8 | Internationalisation FR / Wolof (structure + textes de base) | S | 1 |
+| 1.8 | Internationalisation écrite FR / EN ; audio wolof conservé | S | 1 |
 | 1.9 | Pages légales (CGV, confidentialité, livraison, remboursement, garantie « Bonne teinte »), FAQ | S | 1 |
-| 1.10 | **Partenaires** : badge sur les cartes produits (« Vendeuse du marché Castors », « GIE de femmes »), page partenaire (photo, histoire, produits), filtre « Produits de GIE » | M | 2 |
+| 1.10 | **Partenaires** : annuaire public des partenaires et profils sans association visible aux produits ; filtre GIE réservé au Marché | M | 2 |
 | 1.11 | **Page publique « Devenir partenaire »** : explication du modèle partenariat (le client achète à Sen Marché, prix de cession + marge, reversement Wave), avantages, contrat résumé, FAQ vendeuses/GIE, bouton « Je veux vendre mes produits » (vers le formulaire du sprint 3) + lien en pied de page | M | 2 |
 
 **Démo fin S1 :** naviguer dans tout le catalogue et générer la liste de courses d'un Ceebu jën pour 6 personnes.

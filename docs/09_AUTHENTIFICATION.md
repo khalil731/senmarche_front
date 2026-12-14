@@ -1,6 +1,6 @@
 # Authentification et SMS
 
-La connexion est disponible sur `/fr/connexion` et `/wo/connexion`. Le numéro
+La connexion est disponible sur `/fr/connexion` et `/en/connexion`. Le numéro
 est vérifié par un code à usage unique via Better Auth. La connexion Google est
 facultative et n’apparaît que lorsque ses deux identifiants sont configurés.
 

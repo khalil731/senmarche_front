@@ -1,8 +1,7 @@
 'use client';
 
-import { Link } from '@/i18n/navigation';
-import { useRouter } from '@/i18n/navigation';
-import { useState } from 'react';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { useEffect, useRef, useState } from 'react';
 
 import { useTranslations } from 'next-intl';
 
@@ -36,11 +35,30 @@ const UNIVERS: readonly LienNavigation[] = navigationPrincipale.filter(
 export function SelecteurUnivers() {
   const t = useTranslations('accueil');
   const router = useRouter();
+  const chemin = usePathname();
+  const [cheminPrecedent, setCheminPrecedent] = useState(chemin);
+  const minuterie = useRef<number | null>(null);
   const [transition, setTransition] = useState<{
     univers: string;
     x: number;
     y: number;
   } | null>(null);
+
+  // Le routeur peut restaurer la page d'accueil depuis son cache avec son état
+  // React précédent. Retirer le cercle dès que l'URL change évite qu'il couvre
+  // ensuite le logo et le contenu lors du retour à l'accueil.
+  if (cheminPrecedent !== chemin) {
+    setCheminPrecedent(chemin);
+    setTransition(null);
+  }
+
+  useEffect(() => {
+    if (minuterie.current !== null) window.clearTimeout(minuterie.current);
+    minuterie.current = null;
+    return () => {
+      if (minuterie.current !== null) window.clearTimeout(minuterie.current);
+    };
+  }, [chemin]);
 
   function choisir(evenement: React.MouseEvent<HTMLAnchorElement>, lien: LienNavigation) {
     // Ouverture dans un nouvel onglet, clic du milieu : c'est l'affaire du
@@ -50,6 +68,7 @@ export function SelecteurUnivers() {
     }
 
     evenement.preventDefault();
+    if (minuterie.current !== null) window.clearTimeout(minuterie.current);
 
     // L'en-tête, la barre basse et le fond prennent la couleur du nouvel
     // univers pendant que le cercle s'étend ; <UniversSelonRoute /> confirmera
@@ -68,7 +87,11 @@ export function SelecteurUnivers() {
       y: cadre.top + cadre.height / 2,
     });
 
-    window.setTimeout(() => router.push(lien.href), dureeToken('--dur-trans', 500));
+    minuterie.current = window.setTimeout(() => {
+      setTransition(null);
+      router.push(lien.href);
+      minuterie.current = null;
+    }, dureeToken('--dur-trans', 500));
   }
 
   return (

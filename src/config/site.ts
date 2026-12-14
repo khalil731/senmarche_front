@@ -5,7 +5,7 @@
 
 export const site = {
   nom: 'Sen Marché',
-  promesse: 'Le marché dans ta poche',
+  promesse: 'Le marché est avec vous, où que vous soyez.',
   accroche: 'Ton plat, tes ingrédients, livrés.',
   url: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '',
@@ -47,7 +47,7 @@ export const otp = {
   validiteMinutes: 5,
 } as const;
 
-export const locales = ['fr', 'wo'] as const;
+export const locales = ['fr', 'en'] as const;
 export const localeParDefaut = 'fr' satisfies (typeof locales)[number];
 export type Locale = (typeof locales)[number];
 

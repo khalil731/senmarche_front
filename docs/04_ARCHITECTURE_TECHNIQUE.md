@@ -15,7 +15,7 @@
 | Images | **Cloudinary** (ou UploadThing) + `next/image` | Compression auto AVIF/WebP |
 | Carte | **SVG maison** (14 régions, données OCHA simplifiées avec mapshaper) + **MapLibre GL** (épingle d'adresse, tuiles OSM stylisées) | Carte « à nous », légère et animable |
 | PWA | **Serwist** (service worker), Web App Manifest, Web Push | Installation sur téléphone, hors-ligne partiel |
-| i18n | **next-intl** | FR + Wolof |
+| i18n | **next-intl** | FR + EN ; audio vocal en wolof |
 | Graphiques admin | **Recharts** + **TanStack Table** | Dashboard |
 | IA | API LLM (Claude) via route serveur | Conseiller « Je cuisine » |
 | Conseiller teint | **MediaPipe Face Landmarker** (navigateur) + colorimétrie CIELAB / CIEDE2000 (`culori`) | Analyse du teint sur le téléphone, sans envoyer la photo |
@@ -70,7 +70,7 @@ sen-marche/
 │   │   ├── cart/  orders/  payments/  loyalty/  dishes/  catalog/  delivery/  partners/  shade/
 │   ├── lib/                     # prisma, auth, rbac, money (FCFA), wave.ts, orange.ts
 │   ├── config/site.ts           # nom de l'app, couleurs, contacts, paramètres fidélité
-│   ├── messages/fr.json, wo.json
+│   ├── messages/fr.json, en.json
 │   └── styles/tokens.css
 └── tests/
 ```
@@ -123,7 +123,7 @@ Orange Money : OAuth (token) → initialisation Web Payment → URL de paiement 
 
 Chaque plat a des ingrédients avec une **quantité par personne** et une **unité de cuisine**, liés à un `Product` (ou à une liste de produits candidats).
 Algorithme :
-1. `quantité = qtéParPersonne × nbPersonnes`, arrondie à l'unité de vente du produit (tas, kg, sachet, pièce).
+1. Le client choisit directement le nombre d'unités à acheter pour chaque produit (tas, kg, sachet, pièce) ; aucune quantité calculée selon le nombre de personnes n'est imposée.
 2. Choix du produit : en stock, puis moins cher, puis local.
 3. Si rupture → substitut défini dans le plat.
 4. Mode budget : si total > budget, on propose d'abord les variantes économiques (ex. yaboy au lieu de thiof), puis on réduit les ingrédients optionnels, puis on suggère un autre plat moins cher.

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import fr from '@/messages/fr.json';
-import wo from '@/messages/wo.json';
+import en from '@/messages/en.json';
 
 /**
  * Règle n° 5 de CLAUDE.md : tous les textes vivent dans les fichiers de
- * messages. `wo.json` doit donc avoir exactement les mêmes clés que `fr.json`,
- * sinon une clé manquante ne se voit qu'à l'écran, en wolof, chez un
+ * messages. `en.json` doit donc avoir exactement les mêmes clés que `fr.json`,
+ * sinon une clé manquante ne se voit qu'à l'écran, en anglais, chez un
  * utilisateur — c'est-à-dire trop tard.
  */
 function clesAPlat(objet: unknown, prefixe = ''): string[] {
@@ -17,18 +17,18 @@ function clesAPlat(objet: unknown, prefixe = ''): string[] {
   );
 }
 
-describe('messages fr / wo', () => {
+describe('messages fr / en', () => {
   const clesFr = clesAPlat(fr).sort();
-  const clesWo = clesAPlat(wo).sort();
+  const clesEn = clesAPlat(en).sort();
 
   it('ont exactement les mêmes clés', () => {
-    expect(clesWo).toEqual(clesFr);
+    expect(clesEn).toEqual(clesFr);
   });
 
   it("n'ont aucune valeur vide", () => {
     for (const [langue, messages] of [
       ['fr', fr],
-      ['wo', wo],
+      ['en', en],
     ] as const) {
       const vides = clesAPlat(messages).filter((cle) => {
         const valeur = cle
@@ -52,9 +52,9 @@ describe('messages fr / wo', () => {
 
     for (const cle of clesFr) {
       const texteFr = lire(fr, cle);
-      const texteWo = lire(wo, cle);
-      if (typeof texteFr !== 'string' || typeof texteWo !== 'string') continue;
-      expect(variables(texteWo), `variables de « ${cle} »`).toEqual(variables(texteFr));
+      const texteEn = lire(en, cle);
+      if (typeof texteFr !== 'string' || typeof texteEn !== 'string') continue;
+      expect(variables(texteEn), `variables de « ${cle} »`).toEqual(variables(texteFr));
     }
   });
 });

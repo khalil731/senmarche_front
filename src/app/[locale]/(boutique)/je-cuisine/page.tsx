@@ -30,11 +30,6 @@ export default async function PageJeCuisine() {
               >
                 <IllustrationCatalogue nom={plat.name} cle={`plats-${index}`} className="w-full" />
                 <h2 className="mt-4 font-display text-xl leading-tight font-bold">{plat.name}</h2>
-                {plat.nameWo ? (
-                  <p lang="wo" className="mt-1 text-sm text-muted-foreground">
-                    {plat.nameWo}
-                  </p>
-                ) : null}
                 {plat.description ? (
                   <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">
                     {plat.description}
