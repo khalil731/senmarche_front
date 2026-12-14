@@ -82,8 +82,14 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
   return (
     <section className="mx-auto w-full max-w-md px-4 py-12 sm:py-16">
       <div className="rounded-card border border-border bg-background p-5 sm:p-7">
-        <h1 className="font-display text-3xl font-extrabold">{t('titre')}</h1>
+        <p className="text-sm font-bold text-primary">Sen Marché</p>
+        <h1 className="mt-1 font-display text-3xl font-extrabold">{t('titre')}</h1>
         <p className="mt-2 leading-relaxed text-muted-foreground">{t('intro')}</p>
+        <ol className="mt-5 grid gap-2 rounded-card bg-soft p-4 text-sm leading-relaxed">
+          <li><strong>1.</strong> {t('etapeTelephone')}</li>
+          <li><strong>2.</strong> {t('etapeCode')}</li>
+          <li><strong>3.</strong> {t('etapeCompte')}</li>
+        </ol>
 
         {etape === 'telephone' ? (
           <form onSubmit={envoyerCode} className="mt-6 space-y-4">
@@ -113,11 +119,12 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
           </form>
         ) : (
           <form onSubmit={verifierCode} className="mt-6 space-y-4">
-            <p className="text-sm text-muted-foreground">{t('codeEnvoye', { telephone })}</p>
+            <p className="rounded-card bg-soft p-4 text-sm leading-relaxed text-foreground">{t('codeEnvoye', { telephone })}<br />{t('codeExplication')}</p>
             <label className="block">
               <span className="mb-1 block text-sm font-semibold">{t('codeLabel')}</span>
               <input
                 type="text"
+                autoFocus
                 autoComplete="one-time-code"
                 inputMode="numeric"
                 pattern="[0-9]*"

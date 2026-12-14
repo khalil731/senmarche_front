@@ -84,6 +84,7 @@ export function OnboardingForm({
       </div>
 
       <div className="rounded-card border border-border bg-background p-5 sm:p-8">
+        <p className="mb-2 text-sm font-bold text-primary">{t('bienvenue')}</p>
         {etape === 0 ? (
           <div>
             <h1 className="font-display text-3xl font-extrabold">{t('prenomTitre')}</h1>

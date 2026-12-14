@@ -16,7 +16,7 @@ const profilSchema = z.object({
     .max(40)
     .regex(/^[\p{L}\p{M}][\p{L}\p{M}\s'-]*$/u),
   gender: z.enum(['F', 'M', 'X']),
-  locale: z.enum(['fr', 'wo']),
+  locale: z.enum(['fr', 'en']),
   preferredRegionId: z.string().regex(/^SN-[A-Z]{2}$/),
 });
 

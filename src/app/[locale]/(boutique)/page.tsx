@@ -11,6 +11,7 @@ import {
   SqueletteProduitsDuMoment,
 } from '@/components/accueil/BlocProduitsDuMoment';
 import { HeroAccueil } from '@/components/accueil/HeroAccueil';
+import { BlocPartenaires } from '@/components/accueil/BlocPartenaires';
 import { SectionAccueil } from '@/components/accueil/SectionAccueil';
 import { SelecteurUnivers } from '@/components/accueil/SelecteurUnivers';
 import { VenteFlash } from '@/components/accueil/VenteFlash';
@@ -55,6 +56,8 @@ export default async function PageAccueil() {
       <Suspense fallback={<SquelettePlatsPopulaires />}>
         <BlocPlatsPopulaires />
       </Suspense>
+
+      <Suspense fallback={null}><BlocPartenaires /></Suspense>
     </div>
   );
 }

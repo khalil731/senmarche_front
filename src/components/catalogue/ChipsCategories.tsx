@@ -56,7 +56,6 @@ export async function ChipsCategories({
             key={categorie.id}
             href={lien(categorie.slug)}
             libelle={categorie.name}
-            libelleWo={categorie.nameWo}
             actif={categorie.slug === slugActif}
           />
         ))}
@@ -75,7 +74,6 @@ export async function ChipsCategories({
               key={enfant.id}
               href={lien(enfant.slug)}
               libelle={enfant.name}
-              libelleWo={enfant.nameWo}
               actif={enfant.slug === slugActif}
               secondaire
             />
@@ -101,13 +99,11 @@ function Rangee({ children }: { children: React.ReactNode }) {
 function Puce({
   href,
   libelle,
-  libelleWo,
   actif,
   secondaire,
 }: {
   href: string;
   libelle: string;
-  libelleWo?: string | null;
   actif: boolean;
   /** Rangée des sous-catégories : un cran plus discret que les grandes familles. */
   secondaire?: boolean;
@@ -128,11 +124,6 @@ function Puce({
         }`}
       >
         {libelle}
-        {libelleWo ? (
-          <span lang="wo" className="font-normal opacity-70">
-            {libelleWo}
-          </span>
-        ) : null}
       </Link>
     </li>
   );

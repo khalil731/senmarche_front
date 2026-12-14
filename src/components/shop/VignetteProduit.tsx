@@ -10,7 +10,7 @@ import type { ProduitVignette } from '@/features/catalog/vignette';
 import { formatFcfa } from '@/lib/money';
 
 /**
- * Carte produit (tâche 1.4) — photo, nom FR + wolof, bouton 🔊, prix FCFA,
+ * Carte produit (tâche 1.4) — photo, nom écrit, audio wolof 🔊, prix FCFA,
  * unité de vente, badges et ajout au panier avec le vol vers le panier.
  *
  * Elle sert partout : carrousels de l'accueil (tâche 1.2) et grilles de
@@ -43,10 +43,7 @@ export async function VignetteProduit({
   /** Prix de vente flash, qui remplace le prix public et le barre. */
   prixFlash?: number;
 }) {
-  const [t, tPartenaires] = await Promise.all([
-    getTranslations('produit'),
-    getTranslations('partenaires'),
-  ]);
+  const t = await getTranslations('produit');
 
   const prix = prixVignette({ ...produit, prixFlash });
   const badges = badgesProduit(produit, prix);
@@ -112,12 +109,6 @@ export async function VignetteProduit({
         />
       </div>
 
-      {produit.nameWo ? (
-        <p lang="wo" className="text-sm text-muted-foreground">
-          {produit.nameWo}
-        </p>
-      ) : null}
-
       {badges.length > 0 ? (
         <ul className="mt-2 flex flex-wrap gap-1">
           {badges.map((badge) => (
@@ -129,18 +120,6 @@ export async function VignetteProduit({
             </li>
           ))}
         </ul>
-      ) : null}
-
-      {produit.partner ? (
-        <Link
-          href={`/partenaire/${produit.partner.slug}`}
-          className="relative z-10 mt-2 inline-flex w-fit max-w-full rounded-pill border border-border bg-background px-2 py-1 text-left text-xs font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {tPartenaires('badge', {
-            type: tPartenaires(`types.${produit.partner.type}`),
-            nom: produit.partner.market ?? produit.partner.name,
-          })}
-        </Link>
       ) : null}
 
       {/* `mt-auto` : les prix s'alignent d'une carte à l'autre, quel que soit

@@ -28,7 +28,7 @@ enum Gender {
 
 enum Locale {
   fr
-  wo
+  en
 }
 
 enum Universe {

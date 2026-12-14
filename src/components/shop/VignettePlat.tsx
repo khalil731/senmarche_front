@@ -15,7 +15,7 @@ const CLES_BUDGET: Record<string, string> = {
 /**
  * Carte d'un plat « Je cuisine… », pour le carrousel de l'accueil.
  *
- * La page plat (sélecteur de personnes, budget, ingrédients cochables) est la
+ * La page plat (quantités par produit, budget, ingrédients cochables) est la
  * tâche 1.6 ; la carte se contente d'amener jusqu'à elle.
  */
 export async function VignettePlat({
@@ -37,11 +37,6 @@ export async function VignettePlat({
       <IllustrationCatalogue nom={plat.name} cle={cle} />
 
       <h3 className="mt-3 font-display text-base leading-tight font-bold">{plat.name}</h3>
-      {plat.nameWo ? (
-        <p lang="wo" className="text-sm text-muted-foreground">
-          {plat.nameWo}
-        </p>
-      ) : null}
 
       <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1">

@@ -31,7 +31,6 @@ const CHAMPS_CATEGORIE = {
   id: true,
   slug: true,
   name: true,
-  nameWo: true,
 } as const satisfies Prisma.CategorySelect;
 
 export type CategorieCatalogue = Prisma.CategoryGetPayload<{

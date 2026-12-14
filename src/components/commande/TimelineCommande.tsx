@@ -10,7 +10,7 @@ export function TimelineCommande({
   locale,
 }: {
   evenements: Evenement[];
-  locale: 'fr' | 'wo';
+  locale: 'fr' | 'en';
 }) {
   const t = useTranslations('suiviCommande');
   const reduireMouvement = useReducedMotion() !== false;
@@ -37,7 +37,7 @@ export function TimelineCommande({
           <div className="min-w-0">
             <p className="font-semibold">{t(`statuts.${evenement.status}`)}</p>
             <time dateTime={evenement.createdAt} className="text-sm text-muted-foreground">
-              {new Intl.DateTimeFormat(locale === 'fr' ? 'fr-SN' : 'wo-SN', {
+              {new Intl.DateTimeFormat(locale === 'fr' ? 'fr-SN' : 'en-SN', {
                 dateStyle: 'medium',
                 timeStyle: 'short',
                 timeZone: 'Africa/Dakar',

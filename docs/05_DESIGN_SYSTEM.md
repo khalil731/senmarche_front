@@ -9,7 +9,7 @@ Règle d'or : **chaque écran doit pouvoir être reconnu comme sénégalais sans
 - Motifs wax/géométriques animés en fond (SVG, très légers, mouvement lent et continu).
 - Photos de vrais produits du marché, de vraies mains, de vraies cuisines sénégalaises (bol, ndab, marmite).
 - Illustrations : personnages sénégalais (driankés, boubous, jeunes en jean, vendeuses), plats servis dans le bol commun.
-- Micro-textes chaleureux mêlant français et wolof : « Dalal ak jàmm ! » (bienvenue), « Jërëjëf ! » (merci), « Ba beneen yoon » (à la prochaine). *À faire relire par un locuteur.*
+- Textes de l’interface en français ou en anglais. Les audios wolof restent accessibles au haut-parleur.
 
 ## 2. Couleurs
 
@@ -83,7 +83,7 @@ Tous les couples texte/fond doivent respecter un contraste **WCAG AA (≥ 4,5:1)
 | Accueil | Héros : fruits et légumes qui flottent en parallaxe ; titre qui apparaît lettre par lettre |
 | Changement d'univers | Cercle de couleur qui s'étend depuis le bouton (Marché vert ↔ Beauté rose/bleu) |
 | Ajout au panier | La photo du produit « vole » vers l'icône panier + rebond + compteur qui saute |
-| Je cuisine | Les ingrédients tombent dans une marmite animée ; slider de personnes avec bols qui s'ajoutent |
+| Je cuisine | Quantité de chaque produit réglable directement dans la liste des ingrédients |
 | Paiement réussi | Confettis aux couleurs du drapeau + animation Lottie « Jërëjëf ! » |
 | Carte du Sénégal | Régions qui se dessinent au chargement, pulsation des régions livrées, survol en relief |
 | Points fidélité | Compteur qui défile, jauge de niveau qui se remplit, pièces qui tombent |
@@ -100,7 +100,7 @@ Durées : 150-250 ms (micro), 400-600 ms (transitions), courbe `cubic-bezier(.2,
 - Navigation basse avec 5 icônes fixes.
 - Les étapes de commande sont numérotées par des grosses pastilles (1 → 2 → 3).
 - Confirmation par l'image : « Votre commande » montre les photos des produits.
-- Langue FR / Wolof en un tap (drapeau + mot).
+- Langue écrite FR / EN en un tap. Les boutons audio restent en wolof.
 
 ## 7. Responsive
 

@@ -27,8 +27,10 @@ import { PLUS_PETITE_PIECE_FCFA } from '@/lib/money';
 export async function BarreFiltres({
   filtres,
   chemin,
+  univers,
 }: {
   filtres: FiltresCatalogue;
+  univers: 'marche' | 'beaute';
   /** Chemin de la grille courante, pour le lien « Tout effacer ». */
   chemin: string;
 }) {
@@ -73,24 +75,24 @@ export async function BarreFiltres({
         </div>
       </fieldset>
 
-      <Case
-        nom={CHAMPS_FILTRE.local}
-        libelle={t('localLabel')}
-        coche={filtres.local}
-        icone={<Leaf aria-hidden className="size-4 text-primary" />}
-      />
+      {univers === 'marche' ? <Case
+          nom={CHAMPS_FILTRE.local}
+          libelle={t('localLabel')}
+          coche={filtres.local}
+          icone={<Leaf aria-hidden className="size-4 text-primary" />}
+        /> : null}
       <Case
         nom={CHAMPS_FILTRE.promo}
         libelle={t('promoLabel')}
         coche={filtres.promo}
         icone={<Tag aria-hidden className="size-4 text-piment" />}
       />
-      <Case
-        nom={CHAMPS_FILTRE.gie}
-        libelle={t('gieLabel')}
-        coche={filtres.gie}
-        icone={<span aria-hidden className="text-base">🤝</span>}
-      />
+      {univers === 'marche' ? <Case
+          nom={CHAMPS_FILTRE.gie}
+          libelle={t('gieLabel')}
+          coche={filtres.gie}
+          icone={<span aria-hidden className="text-base">🤝</span>}
+        /> : null}
 
       {/* Reste utile même quand le JS applique tri et cases tout seul : c'est
           lui qui valide les bornes de prix, et le seul chemin sans JS. */}

@@ -12,7 +12,7 @@ Une application web (PWA) **100 % sénégalaise** qui remplace le déplacement a
 on choisit son plat, l'app liste les aliments, on ajoute au panier, on paie par **Wave** ou **Orange Money**, on est livré.
 Accessible à **tout le monde** : personnes instruites ou non, budgets modestes compris.
 
-**Promesse :** « Le marché dans ta poche. Ton plat, tes ingrédients, livrés. »
+**Promesse :** « Le marché est avec vous, où que vous soyez. »
 
 ## 2. Problèmes adressés
 
@@ -40,7 +40,7 @@ Sous-rubriques :
 
 Couleur dominante : **vert marché + orange mangue** (voir design system).
 
-### 3.2 Univers « Beauté » (cosmétique & accessoires)
+### 3.2 Univers « Cosmétiques et accessoires »
 Sous-rubriques : soins visage, soins corps (karité, beurre de cacao, savon noir), cheveux (mèches, perruques, huiles), parfums & encens (thiouraye, wousoulane), maquillage, accessoires (bijoux, pagnes, sacs), hommes (barbe, rasage, parfums).
 
 **Couleur adaptée au genre de l'utilisatrice / l'utilisateur** (demandé à l'inscription) :
@@ -52,8 +52,8 @@ Sous-rubriques : soins visage, soins corps (karité, beurre de cacao, savon noir
 
 ## 4. Fonctionnalité phare : « Je cuisine… »
 
-1. L'utilisateur choisit un plat (photo + nom FR + nom wolof + audio) : Ceebu jën, Yassa, Mafé, Domoda, Soupou kanja, Caldou, Thiou, Ceebu yapp, Thiéré, Lakh, Ngalakh, Bassi salté, Accara, Fataya, Pastels, Thiakry, Jus de bissap…
-2. Il indique le **nombre de personnes** (2, 4, 6, 8, 10+) et éventuellement son **budget** (« J'ai 3 000 FCFA »).
+1. L'utilisateur choisit un plat (photo + nom écrit en français ou en anglais + audio wolof) : Ceebu jën, Yassa, Mafé, Domoda, Soupou kanja, Caldou, Thiou, Ceebu yapp, Thiéré, Lakh, Ngalakh, Bassi salté, Accara, Fataya, Pastels, Thiakry, Jus de bissap…
+2. Il choisit la **quantité à acheter pour chaque produit** et peut préciser son **budget** (« J'ai 3 000 FCFA »).
 3. L'app génère la **liste des aliments** (quantités ajustées), avec pour chacun le produit disponible au meilleur prix.
 4. Les aliments déjà présents à la maison peuvent être décochés (« J'ai déjà le riz »).
 5. Bouton **« Tout ajouter au panier »**.
@@ -69,7 +69,7 @@ Les vendeurs des marchés et les GIE **peuvent s'inscrire eux-mêmes sur le site
 ### Modèle commercial : partenariat, pas vente directe
 
 C'est la règle qui structure tout le reste : **le client achète à Sen Marché, jamais au partenaire.**
-Le partenaire nous confie ses produits (dépôt-vente) ; Sen Marché les référence, les vend sous son propre nom, encaisse, livre, assure le service client, puis reverse au partenaire la part convenue.
+Le partenaire travaille avec Sen Marché pour approvisionner les produits. Sen Marché coordonne la vente, le paiement, la livraison et le service client, puis reverse au partenaire la part convenue. Le client peut consulter l’annuaire des partenaires, mais une fiche produit ne révèle pas quel partenaire fournit l’article.
 
 | | Qui le fait |
 |---|---|
@@ -107,7 +107,7 @@ Ce qu'un partenaire **ne fait jamais** :
 
 **Voie A — inscription en ligne par le vendeur lui-même** (nouveau) : page publique **« Devenir partenaire »**.
 1. Le vendeur ou le GIE crée un compte avec son **numéro de téléphone + code SMS** (même OTP que les clients).
-2. Formulaire guidé, court, en français ou en wolof, avec audio 🔊 et photos à chaque étape : type (vendeuse de marché / GIE / producteur / boutique), nom, marché ou siège, région, responsable, numéro Wave ou Orange Money pour les reversements, et pour un GIE son immatriculation et son nombre de membres.
+2. Formulaire guidé, court, écrit en français ou en anglais, avec audio wolof 🔊 et photos à chaque étape : type (vendeuse de marché / GIE / producteur / boutique), nom, marché ou siège, région, responsable, numéro Wave ou Orange Money pour les reversements, et pour un GIE son immatriculation et son nombre de membres.
 3. Acceptation du **contrat partenaire** d'une page, résumé à l'écran et lu en audio (prix de cession, marge, qualité, fraîcheur, délai de préparation, pas de vente directe au client). L'acceptation est horodatée.
 4. Le dossier passe **en attente de validation**. Sen Marché (agent ou admin) appelle, vérifie, visite l'étal si besoin, puis valide, demande un complément ou refuse avec un motif.
 5. Une fois validé, le partenaire **propose ses produits** depuis son espace : photo, nom, unité de vente, prix de cession, stock. Chaque fiche part « en attente » et n'est visible des clients **qu'après validation**.
@@ -117,8 +117,8 @@ Ce qu'un partenaire **ne fait jamais** :
 Les deux voies aboutissent au même dossier partenaire ; on garde seulement la trace de son origine (`source`) et de son statut (brouillon → en attente → validé / refusé / suspendu).
 
 ### Fonctionnement une fois le partenaire validé
-1. **Badge visible** sur chaque produit : « Vendeuse du marché Castors », « GIE de femmes — Thiès », « Producteur local ».
-2. **Page partenaire** : photo, petite histoire, marché, produits — le client sait à qui il achète (« Ma vendeuse »). Le bouton d'achat reste celui de Sen Marché ; aucun contact direct n'y figure.
+1. **Annuaire des partenaires** : le client peut voir les vendeuses, GIE, producteurs et boutiques qui travaillent avec Sen Marché.
+2. **Profil partenaire** : photo, activité, marché et petite histoire ; aucune fiche produit n’est rattachée publiquement à un partenaire.
 3. **Commandes** : le partenaire reçoit ses commandes par notification et SMS/WhatsApp (et dans son espace s'il en a un) ; un agent ou un livreur passe collecter (tournée de collecte par marché).
 4. **Reversements** : la part du partenaire (prix de cession × quantité livrée) est payée par Wave / Orange Money, chaque semaine ou après chaque livraison selon l'accord.
 5. **Contrat** d'une page accepté en ligne (voie A) ou signé / validé à l'oral et enregistré (voie B).
@@ -185,7 +185,7 @@ Seuls les rôles habilités ajoutent des produits.
 
 ### 6.1 Inscription / connexion (le plus simple possible)
 - Numéro de téléphone + **code SMS (OTP)** — pas d'email obligatoire, pas de mot de passe à retenir.
-- Prénom, **genre** (Femme / Homme / Je préfère ne pas dire), langue préférée (Français / Wolof).
+- Prénom, **genre** (Femme / Homme / Je préfère ne pas dire), langue écrite préférée (Français / Anglais). Les audios restent en wolof.
 - **Localisation** : demande d'autorisation GPS + sélection sur la **carte du Sénégal** (région → département → quartier). Repère texte libre (« Derrière la mosquée de… »), habituel au Sénégal.
 - Option : connexion Google.
 
@@ -221,8 +221,8 @@ Accueil → univers (Marché / Beauté) → produit ou plat → panier → adres
 ## 9. Accessibilité « pour tout le monde »
 
 1. **Pictogrammes + photos** sur chaque catégorie et action (panier, payer, livrer).
-2. **Bouton haut-parleur** 🔊 sur les noms de produits, de plats et les étapes clés : audio pré-enregistré en **wolof** et en français.
-3. **Langues** : français + wolof (interface), extensible (pulaar, sérère…).
+2. **Bouton haut-parleur** 🔊 sur les noms de produits, de plats et les étapes clés : audio pré-enregistré en **wolof**.
+3. **Langues écrites** : français + anglais. Les noms audio et enregistrements vocaux restent en wolof.
 4. **Gros boutons** (min. 48 px), contraste fort, texte agrandissable.
 5. **Prix toujours en FCFA**, chiffres très lisibles.
 6. **Parcours en 3 étapes maximum** pour commander.

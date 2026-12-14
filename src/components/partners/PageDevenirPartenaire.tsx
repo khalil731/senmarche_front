@@ -28,13 +28,6 @@ export async function PageDevenirPartenaire() {
         </Link>
       </header>
 
-      <section aria-labelledby="partenaires-modele" className="mt-10">
-        <h2 id="partenaires-modele" className="font-display text-2xl font-extrabold sm:text-3xl">
-          {t('modeleTitre')}
-        </h2>
-        <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{t('modeleTexte')}</p>
-      </section>
-
       <section aria-labelledby="partenaires-avantages" className="mt-10">
         <h2 id="partenaires-avantages" className="font-display text-2xl font-extrabold sm:text-3xl">
           {t('avantagesTitre')}
@@ -64,18 +57,6 @@ export async function PageDevenirPartenaire() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section aria-labelledby="partenaires-contrat" className="mt-10 rounded-card border border-border bg-background p-5 sm:p-7">
-        <h2 id="partenaires-contrat" className="font-display text-2xl font-extrabold">
-          {t('contratTitre')}
-        </h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-          {(t.raw('contratPoints') as string[]).map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t('contratNote')}</p>
       </section>
 
       <section aria-labelledby="partenaires-faq" className="mt-10">

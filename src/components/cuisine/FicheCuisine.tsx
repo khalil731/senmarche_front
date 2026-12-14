@@ -9,33 +9,6 @@ import type { DonneesPlat, ProduitCuisine } from '@/features/cuisine/donnees';
 import { usePanier } from '@/features/panier/store';
 import { formatFcfa } from '@/lib/money';
 
-type IngredientCuisine = Extract<
-  DonneesPlat,
-  { etat: 'disponible' }
->['plat']['ingredients'][number];
-type LigneCalculee = {
-  ingredient: IngredientCuisine;
-  produit: ProduitCuisine | null;
-  quantite: number;
-  paquets: number;
-};
-
-function calculerLigne(
-  ingredient: IngredientCuisine,
-  produit: ProduitCuisine | null,
-  personnes: number,
-): LigneCalculee {
-  const quantite = ingredient.qtyPerPerson * personnes;
-  if (!produit) return { ingredient, produit, quantite, paquets: 0 };
-  const unitePiece = /pi[eè]ce/i.test(ingredient.unit) || /pi[eè]ce/i.test(produit.saleUnit);
-  const capacite = unitePiece ? 1 : produit.unitWeightG;
-  const paquets =
-    capacite && capacite > 0
-      ? Math.max(1, Math.ceil(quantite / capacite))
-      : Math.max(1, Math.ceil(quantite));
-  return { ingredient, produit, quantite, paquets };
-}
-
 export function FicheCuisine({
   plat,
   substituts,
@@ -45,8 +18,10 @@ export function FicheCuisine({
 }) {
   const t = useTranslations('plat');
   const ajouter = usePanier((etat) => etat.ajouter);
-  const [personnes, setPersonnes] = useState(4);
   const [budgetSaisi, setBudgetSaisi] = useState('');
+  const [quantites, setQuantites] = useState<Record<string, number>>(() =>
+    Object.fromEntries(plat.ingredients.map((ingredient) => [ingredient.id, 1])),
+  );
   const [selection, setSelection] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(plat.ingredients.map((ingredient) => [ingredient.id, true])),
   );
@@ -58,9 +33,13 @@ export function FicheCuisine({
       plat.ingredients.map((ingredient) => {
         const slugChoisi = choixSubstitut[ingredient.id];
         const produit = slugChoisi ? (substituts[slugChoisi] ?? null) : ingredient.product;
-        return calculerLigne(ingredient, produit, personnes);
+        return {
+          ingredient,
+          produit,
+          paquets: produit ? Math.max(1, Math.min(99, quantites[ingredient.id] ?? 1)) : 0,
+        };
       }),
-    [choixSubstitut, personnes, plat.ingredients, substituts],
+    [choixSubstitut, plat.ingredients, quantites, substituts],
   );
   const lignesCochees = lignes.filter((ligne) => selection[ligne.ingredient.id]);
   const total = lignesCochees.reduce(
@@ -69,10 +48,6 @@ export function FicheCuisine({
   );
   const budget = budgetSaisi === '' ? null : Number(budgetSaisi);
   const depasseBudget = budget !== null && Number.isFinite(budget) && total > budget;
-
-  function choisirPersonnes(valeur: number) {
-    setPersonnes(Math.max(1, Math.min(20, valeur)));
-  }
 
   function toutAjouter() {
     for (const ligne of lignesCochees) {
@@ -102,38 +77,6 @@ export function FicheCuisine({
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{t('ingredientsIntro')}</p>
           </div>
-          <div className="flex items-center gap-3 rounded-pill border border-border bg-background p-1">
-            <button
-              type="button"
-              onClick={() => choisirPersonnes(personnes - 1)}
-              disabled={personnes <= 1}
-              aria-label={t('moinsPersonne')}
-              className="touch-48 rounded-full text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
-            >
-              <Minus aria-hidden className="mx-auto size-5" />
-            </button>
-            <label className="min-w-24 text-center text-sm font-semibold">
-              <span className="sr-only">{t('personnes')}</span>
-              <input
-                type="number"
-                min={1}
-                max={20}
-                value={personnes}
-                onChange={(event) => choisirPersonnes(Number(event.target.value) || 1)}
-                className="w-10 border-0 bg-transparent text-center font-bold outline-none"
-              />
-              {t('personnes')}
-            </label>
-            <button
-              type="button"
-              onClick={() => choisirPersonnes(personnes + 1)}
-              disabled={personnes >= 20}
-              aria-label={t('plusPersonne')}
-              className="touch-48 rounded-full text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-40"
-            >
-              <Plus aria-hidden className="mx-auto size-5" />
-            </button>
-          </div>
         </div>
 
         <ul className="mt-5 divide-y divide-border rounded-card border border-border bg-background p-0">
@@ -159,13 +102,7 @@ export function FicheCuisine({
                     {produit?.name ?? t('ingredientIntrouvable')}
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {t('quantiteNecessaire', {
-                      quantite: Number(ligne.quantite.toFixed(1)),
-                      unite: ingredient.unit,
-                    })}
-                    {produit
-                      ? ` · ${t('unitesAchat', { nombre: ligne.paquets, unite: produit.saleUnit })}`
-                      : ` · ${t('indisponible')}`}
+                    {produit ? t('uniteVente', { unite: produit.saleUnit }) : t('indisponible')}
                     {ingredient.optional ? ` · ${t('facultatif')}` : ''}
                   </p>
                   {choix.length ? (
@@ -192,9 +129,14 @@ export function FicheCuisine({
                   ) : null}
                 </div>
                 {produit ? (
-                  <span className="text-sm font-semibold">
-                    {formatFcfa(produit.price * ligne.paquets)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center rounded-pill border border-border bg-background">
+                      <button type="button" aria-label={t('diminuerQuantite', { nom: produit.name })} disabled={ligne.paquets <= 1} onClick={() => setQuantites((etat) => ({ ...etat, [ingredient.id]: ligne.paquets - 1 }))} className="touch-48 rounded-full text-primary disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-primary"><Minus aria-hidden className="mx-auto size-4" /></button>
+                      <span aria-live="polite" className="min-w-8 text-center text-sm font-bold">{ligne.paquets}</span>
+                      <button type="button" aria-label={t('augmenterQuantite', { nom: produit.name })} disabled={ligne.paquets >= 99} onClick={() => setQuantites((etat) => ({ ...etat, [ingredient.id]: ligne.paquets + 1 }))} className="touch-48 rounded-full text-primary disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-primary"><Plus aria-hidden className="mx-auto size-4" /></button>
+                    </div>
+                    <span className="text-sm font-semibold">{formatFcfa(produit.price * ligne.paquets)}</span>
+                  </div>
                 ) : null}
               </li>
             );

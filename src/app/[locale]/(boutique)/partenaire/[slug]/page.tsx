@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 
 import { getTranslations } from 'next-intl/server';
 
-import { VignetteProduit } from '@/components/shop/VignetteProduit';
 import { chargerPartenairePublic } from '@/features/partners/public';
 
 export const instant = false;
@@ -59,26 +58,7 @@ export default async function PagePartenaire({
         </div>
       </header>
 
-      <section aria-labelledby="partenaire-produits" className="mt-10">
-        <h2 id="partenaire-produits" className="font-display text-2xl font-extrabold">
-          {t('produitsTitre')}
-        </h2>
-        {partenaire.products.length > 0 ? (
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {partenaire.products.map((produit, index) => (
-              <VignetteProduit
-                key={produit.id}
-                produit={produit}
-                cle={`partenaire-${partenaire.slug}-${produit.id}-${index}`}
-              />
-            ))}
-          </div>
-        ) : (
-          <p className="mt-4 rounded-card border border-border bg-soft p-5 text-muted-foreground">
-            {t('aucunProduit')}
-          </p>
-        )}
-      </section>
+      <p className="mt-6 rounded-card bg-soft p-5 leading-relaxed text-muted-foreground">{t('annuaireExplication')}</p>
     </div>
   );
 }

@@ -125,7 +125,7 @@ export function ProfilClient({
             className="touch-48 w-full rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-primary"
           >
             <option value="fr">{t('langues.fr')}</option>
-            <option value="wo">{t('langues.wo')}</option>
+            <option value="en">{t('langues.en')}</option>
           </select>
         </label>
         <label className="block text-sm font-semibold">

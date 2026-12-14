@@ -25,15 +25,15 @@ function LanguePlaceholder({ locale }: { locale: Locale }) {
       className="touch-48 flex shrink-0 items-center justify-center gap-1 rounded-pill px-2 text-sm font-bold text-foreground"
     >
       <Languages aria-hidden className="size-4" />
-      {locale === 'fr' ? 'WO' : 'FR'}
+      {locale === 'fr' ? 'EN' : 'FR'}
     </span>
   );
 }
 
 function BoutonLangue({ locale }: { locale: Locale }) {
   const t = useTranslations('navigation');
-  const cible = locale === 'fr' ? 'wo' : 'fr';
-  const nomCible = cible === 'wo' ? t('nomWolof') : t('nomFrancais');
+  const cible = locale === 'fr' ? 'en' : 'fr';
+  const nomCible = cible === 'en' ? t('nomAnglais') : t('nomFrancais');
   const chemin = usePathname();
   const recherche = useSearchParams();
   const router = useRouter();

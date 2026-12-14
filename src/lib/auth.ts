@@ -32,7 +32,7 @@ export const auth = betterAuth({
     additionalFields: {
       firstName: { type: 'string', required: false, input: false, returned: true },
       gender: { type: ['F', 'M', 'X'], required: false, defaultValue: 'X', input: false },
-      locale: { type: ['fr', 'wo'], required: false, defaultValue: 'fr', input: false },
+      locale: { type: ['fr', 'en'], required: false, defaultValue: 'fr', input: false },
     },
   },
   rateLimit: {
