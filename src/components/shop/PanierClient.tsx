@@ -9,6 +9,11 @@ import { synchroniserPanier } from '@/features/panier/actions';
 import { creerSessionOrangeMoney, creerSessionWave } from '@/features/paiement/actions';
 import { nombreArticles, totalLignes, type LignePanier } from '@/features/panier/lignes';
 import { usePanier, usePanierPret } from '@/features/panier/store';
+import {
+  pointsMaximumUtilisables,
+  reductionPourPoints,
+} from '@/features/fidelite/bareme';
+import { normaliserCodePromo } from '@/features/promos/code';
 import { formatFcfa } from '@/lib/money';
 
 type AdresseLivraison = {
@@ -24,9 +29,12 @@ type AdresseLivraison = {
 export function PanierClient({
   adresses,
   compteId,
+  soldePoints = 0,
 }: {
   adresses: AdresseLivraison[];
   compteId: string | null;
+  /** Solde Teranga Points du compte, lu côté serveur (tâche 3.7). */
+  soldePoints?: number;
 }) {
   const t = useTranslations('panier');
   const lignes = usePanier((etat) => etat.lignes);
@@ -39,6 +47,8 @@ export function PanierClient({
   const [adresseId, setAdresseId] = useState(adresses[0]?.id ?? '');
   const [creneau, setCreneau] = useState('midi');
   const [moyenPaiement, setMoyenPaiement] = useState<'WAVE' | 'ORANGE_MONEY'>('WAVE');
+  const [utiliserPoints, setUtiliserPoints] = useState(false);
+  const [codePromo, setCodePromo] = useState('');
   const [paiementEnCours, setPaiementEnCours] = useState(false);
   const [erreurPaiement, setErreurPaiement] = useState<string | null>(null);
   const dernierEnvoi = useRef('');
@@ -49,6 +59,11 @@ export function PanierClient({
   const seuil = adresse?.minOrder ?? null;
   const frais = adresse?.fee ?? null;
   const reste = seuil === null ? null : Math.max(0, seuil - total);
+  // Plafond calculé avec la même règle que le serveur : le bouton ne propose
+  // jamais une réduction que l'action refuserait (règle n° 11).
+  const pointsUtilisables = pointsMaximumUtilisables(soldePoints, total, frais ?? 0);
+  const pointsDemandes = utiliserPoints ? pointsUtilisables : 0;
+  const reductionPoints = reductionPourPoints(pointsDemandes);
   const paiementBloque =
     paiementEnCours || !synchronisee || !compteId || !adresseId || frais === null || reste !== 0;
 
@@ -59,8 +74,14 @@ export function PanierClient({
     try {
       const resultat =
         moyenPaiement === 'WAVE'
-          ? await creerSessionWave(adresseId, creneau)
-          : await creerSessionOrangeMoney(adresseId, creneau);
+          ? await creerSessionWave(adresseId, creneau, {
+              points: pointsDemandes,
+              codePromo: codePromo || undefined,
+            })
+          : await creerSessionOrangeMoney(adresseId, creneau, {
+              points: pointsDemandes,
+              codePromo: codePromo || undefined,
+            });
       if (resultat.ok) {
         window.location.assign(resultat.checkoutUrl);
         return;
@@ -222,7 +243,7 @@ export function PanierClient({
                 {t('zone', { zone: adresse.zoneName })}
               </p>
             ) : null}
-            {seuil !== null ? (
+            {seuil !== null && seuil > 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">
                 {reste === 0
                   ? t('minimumAtteint')
@@ -246,6 +267,42 @@ export function PanierClient({
                 ))}
               </select>
             </label>
+            {compteId && pointsUtilisables > 0 ? (
+              <label className="mt-5 flex items-start gap-3 text-sm">
+                <input
+                  type="checkbox"
+                  checked={utiliserPoints}
+                  onChange={(event) => setUtiliserPoints(event.target.checked)}
+                  className="mt-1 size-5 accent-primary"
+                />
+                <span>
+                  {t('utiliserPoints', {
+                    points: pointsUtilisables,
+                    reduction: formatFcfa(reductionPourPoints(pointsUtilisables)),
+                  })}
+                </span>
+              </label>
+            ) : null}
+
+            {compteId ? (
+              <label className="mt-5 block text-sm font-semibold">
+                <span className="mb-2 block">{t('codePromo')}</span>
+                <input
+                  value={codePromo}
+                  onChange={(event) => setCodePromo(normaliserCodePromo(event.target.value))}
+                  placeholder={t('codePromoPlaceholder')}
+                  className="touch-48 w-full rounded-pill border border-border bg-background px-3 uppercase"
+                />
+              </label>
+            ) : null}
+
+            {reductionPoints > 0 ? (
+              <p className="mt-4 flex justify-between gap-3 text-sm">
+                <span>{t('reductionPoints')}</span>
+                <strong>−{formatFcfa(reductionPoints)}</strong>
+              </p>
+            ) : null}
+
             <fieldset className="mt-5">
               <legend className="mb-2 text-sm font-semibold">{t('moyenPaiement')}</legend>
               <div className="grid gap-2 sm:grid-cols-2">

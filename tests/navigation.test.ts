@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import fr from '@/messages/fr.json';
 import {
   estLienActif,
   liensPiedDePage,
@@ -65,5 +66,25 @@ describe('liensPiedDePage', () => {
   // L'inscription d'un partenaire part du pied de page (cahier des charges § 4 bis).
   it('expose « Devenir partenaire »', () => {
     expect(liensPiedDePage.map((lien) => lien.href)).toContain('/devenir-partenaire');
+  });
+
+  // Tâche 1.9 : les pages contractuelles doivent être atteignables depuis
+  // n'importe quelle page, remboursement compris.
+  it('mène à toutes les pages légales', () => {
+    const hrefs = liensPiedDePage.map((lien) => lien.href);
+    for (const page of ['/cgv', '/confidentialite', '/livraison', '/remboursement', '/aide']) {
+      expect(hrefs, `lien ${page}`).toContain(page);
+    }
+  });
+
+  /**
+   * Un lien dont la clé n'existe pas dans les messages s'affiche en brut à
+   * l'écran : le pied de page est rendu sur toutes les pages, donc l'erreur se
+   * verrait partout à la fois.
+   */
+  it('porte une clé traduite pour chaque entrée', () => {
+    for (const lien of liensPiedDePage) {
+      expect(Object.keys(fr.piedDePage), `clé ${lien.cle}`).toContain(lien.cle);
+    }
   });
 });

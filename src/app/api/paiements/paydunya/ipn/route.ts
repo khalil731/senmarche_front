@@ -32,10 +32,10 @@ function lireEvenement(corps: string, contentType: string | null): EvenementPayD
       const objet: unknown = JSON.parse(corps);
       if (typeof objet !== 'object' || objet === null) return null;
       const racine = objet as { data?: unknown; hash?: unknown };
-      const data =
+      const data: Record<string, unknown> =
         typeof racine.data === 'object' && racine.data !== null
           ? (racine.data as Record<string, unknown>)
-          : racine;
+          : (objet as Record<string, unknown>);
       const facture =
         typeof data.invoice === 'object' && data.invoice !== null
           ? (data.invoice as Record<string, unknown>)

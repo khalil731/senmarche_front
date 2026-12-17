@@ -1,8 +1,18 @@
 import type { OrderStatus } from '@/generated/prisma/client';
 
+import { ROLES_ADMIN, aLeRole } from '@/features/auth/roles';
+import { crediterPointsLivraison } from '@/features/fidelite/credit';
+import { doitReapprovisionner } from '@/features/paiement/remboursement';
 import { prisma } from '@/lib/prisma';
 
-const transitions: Partial<Record<OrderStatus, readonly OrderStatus[]>> = {
+/**
+ * Chemins autorisés d'un statut à l'autre.
+ *
+ * Exporté pour que le dashboard propose **exactement** les boutons que le
+ * serveur accepterait : une action grisée ici n'est pas une question de goût,
+ * c'est la machine à états.
+ */
+export const TRANSITIONS_COMMANDE: Partial<Record<OrderStatus, readonly OrderStatus[]>> = {
   EN_ATTENTE_PAIEMENT: ['ANNULEE'],
   PAYEE: ['EN_PREPARATION', 'REMBOURSEE'],
   EN_PREPARATION: ['EN_LIVRAISON', 'REMBOURSEE'],
@@ -10,23 +20,48 @@ const transitions: Partial<Record<OrderStatus, readonly OrderStatus[]>> = {
   LIVREE: ['REMBOURSEE'],
 };
 
+export type ResultatTransition =
+  | 'ok'
+  | 'introuvable'
+  | 'interdit'
+  | 'transition-invalide'
+  | 'paiement-non-rembourse';
+
 /** Transitions opérationnelles réservées à l'équipe, avec vérification optimiste d'état. */
 export async function transitionnerCommande(
   orderId: string,
   actorId: string,
   nextStatus: OrderStatus,
   note?: string,
-): Promise<'ok' | 'introuvable' | 'interdit' | 'transition-invalide' | 'paiement-non-rembourse'> {
+): Promise<ResultatTransition> {
   const acteur = await prisma.user.findUnique({
     where: { id: actorId },
     select: { roles: true, isBlocked: true },
   });
-  if (
-    !acteur ||
-    acteur.isBlocked ||
-    !acteur.roles.some((role) => ['GESTIONNAIRE', 'ADMIN', 'SUPER_ADMIN'].includes(role))
-  )
-    return 'interdit';
+  // L'acteur est passé en paramètre (une tâche planifiée n'a pas de session) :
+  // les rôles sont donc relus ici, mais la liste vient de `roles.ts` (règle n° 4).
+  if (!acteur || acteur.isBlocked || !aLeRole(acteur.roles, ROLES_ADMIN)) return 'interdit';
+
+  return appliquerTransitionCommande(orderId, nextStatus, { byUserId: actorId, note });
+}
+
+/**
+ * Même transition, **sans** contrôle de rôle (tâches 3.19 et 3.22).
+ *
+ * À n'appeler que depuis un chemin qui a déjà vérifié qui agit : une Server
+ * Action d'équipe (via `transitionnerCommande`), ou une action client qui a
+ * prouvé que la commande lui appartient — un client peut faire passer *sa*
+ * commande à `REMBOURSEE` en l'annulant, jamais celle d'un autre.
+ *
+ * `byUserId` garde la trace de l'auteur réel dans l'historique, client compris.
+ */
+export async function appliquerTransitionCommande(
+  orderId: string,
+  nextStatus: OrderStatus,
+  options: { byUserId?: string | null; note?: string } = {},
+): Promise<ResultatTransition> {
+  const actorId = options.byUserId ?? null;
+  const note = options.note;
 
   return prisma.$transaction(async (tx) => {
     const commande = await tx.order.findUnique({
@@ -38,7 +73,7 @@ export async function transitionnerCommande(
       },
     });
     if (!commande) return 'introuvable';
-    if (!transitions[commande.status]?.includes(nextStatus)) return 'transition-invalide';
+    if (!TRANSITIONS_COMMANDE[commande.status]?.includes(nextStatus)) return 'transition-invalide';
     if (
       nextStatus === 'ANNULEE' &&
       commande.payments.some((paiement) => paiement.status === 'SUCCES')
@@ -63,7 +98,11 @@ export async function transitionnerCommande(
       data: { status: nextStatus },
     });
     if (!maj.count) return 'transition-invalide';
-    if (nextStatus === 'ANNULEE') {
+    // La marchandise revient en stock quand elle n'est jamais partie : commande
+    // annulée, ou remboursée avant l'expédition (annulation sous 10 minutes,
+    // rupture constatée en préparation). Après EN_LIVRAISON, elle est dehors :
+    // un remboursement ne la fait pas réapparaître.
+    if (nextStatus === 'ANNULEE' || (nextStatus === 'REMBOURSEE' && doitReapprovisionner(commande.status))) {
       for (const item of commande.items) {
         await tx.product.update({
           where: { id: item.productId },
@@ -71,6 +110,11 @@ export async function transitionnerCommande(
         });
       }
     }
+    // Teranga Points : crédités dans la même transaction que la livraison
+    // (tâche 3.7). Si l'écriture des points échoue, la commande ne passe pas
+    // `LIVREE` — mieux vaut rejouer que devoir les recréditer à la main.
+    if (nextStatus === 'LIVREE') await crediterPointsLivraison(tx, orderId);
+
     await tx.orderStatusEvent.create({
       data: {
         orderId,

@@ -2,6 +2,12 @@ import { randomInt } from 'node:crypto';
 
 import { publicProductWhere, estProduitPublic } from '@/features/catalog/visibility';
 import { commande as configCommande } from '@/config/site';
+import {
+  pointsConsommes,
+  reductionPourPoints,
+  utilisationPointsValide,
+} from '@/features/fidelite/bareme';
+import { evaluerCodePromo, normaliserCodePromo } from '@/features/promos/code';
 import { margeSenMarche, partPartenaire } from '@/lib/money';
 import { prisma } from '@/lib/prisma';
 import { numeroCommande } from '@/features/paiement/wave';
@@ -13,6 +19,8 @@ export type ErreurPaiement =
   | 'panier'
   | 'stock'
   | 'minimum'
+  | 'points'
+  | 'code-promo'
   | 'configuration'
   | 'indisponible'
   | 'session-en-cours';
@@ -35,8 +43,13 @@ export async function preparerCommandePaiement(
   addressId: string,
   slot: string,
   provider: PrestatairePaiement,
+  /** Teranga Points à convertir en réduction (tâche 3.7), multiples de tranche. */
+  pointsUtilises = 0,
+  /** Code promo saisi au panier (tâche 3.9). */
+  codePromo?: string,
 ): Promise<CommandePrete | ErreurPaiement> {
   if (!['matin', 'midi', 'soir'].includes(slot)) return 'panier';
+  if (!Number.isInteger(pointsUtilises) || pointsUtilises < 0) return 'points';
 
   try {
     return await prisma.$transaction(async (tx) => {
@@ -106,9 +119,71 @@ export async function preparerCommandePaiement(
         (sum, { product, quantity }) => sum + product.price * quantity,
         0,
       );
+      // Plus de minimum de commande au lancement (cadrage 1.2) : `minOrder` vaut
+      // 0 partout, donc ce garde-fou ne bloque personne. On le garde malgré
+      // tout — c'est la seule place où un seuil se vérifie, le jour où une zone
+      // éloignée en redemanderait un depuis l'admin.
       if (!Number.isSafeInteger(subtotal) || subtotal < adresse.zone.minOrder)
         throw new ErreurCommande('minimum');
-      const total = subtotal + adresse.zone.fee;
+      // --- Réductions : points de fidélité puis code promo ------------------
+      // Les deux se cumulent, mais la somme ne dépasse jamais le sous-total et
+      // laisse au moins 1 FCFA à payer : un paiement mobile de 0 n'existe pas.
+      // Le compte sert deux fois : le solde pour les points, le niveau pour un
+      // code réservé à un palier. Une seule lecture suffit.
+      const compteFidelite = await tx.loyaltyAccount.findUnique({
+        where: { userId },
+        select: { id: true, balance: true, tier: true },
+      });
+
+      if (pointsUtilises > 0) {
+        if (
+          !compteFidelite ||
+          !utilisationPointsValide(
+            pointsUtilises,
+            compteFidelite.balance,
+            subtotal,
+            adresse.zone.fee,
+          )
+        ) {
+          throw new ErreurCommande('points');
+        }
+      }
+      const reductionPoints = reductionPourPoints(pointsUtilises);
+      const pointsDebites = pointsConsommes(pointsUtilises);
+
+      const codeNormalise = codePromo ? normaliserCodePromo(codePromo) : '';
+      let promoId: string | null = null;
+      let reductionPromo = 0;
+      if (codeNormalise) {
+        const promo = await tx.promoCode.findUnique({
+          where: { code: codeNormalise },
+          select: {
+            id: true,
+            code: true,
+            percentOff: true,
+            amountOff: true,
+            minOrder: true,
+            maxUses: true,
+            usedCount: true,
+            tierOnly: true,
+            userId: true,
+            startsAt: true,
+            endsAt: true,
+            active: true,
+          },
+        });
+        const verdict = evaluerCodePromo(promo, {
+          subtotal,
+          userId,
+          niveau: compteFidelite?.tier ?? 'BRONZE',
+        });
+        if (!verdict.ok) throw new ErreurCommande('code-promo');
+        promoId = promo!.id;
+        reductionPromo = verdict.reduction;
+      }
+
+      const reduction = Math.min(reductionPoints + reductionPromo, subtotal);
+      const total = subtotal + adresse.zone.fee - reduction;
       if (!Number.isSafeInteger(total) || total <= 0 || total > 2_147_483_647)
         throw new ErreurCommande('panier');
 
@@ -151,6 +226,9 @@ export async function preparerCommandePaiement(
           addressId: adresse.id,
           subtotal,
           deliveryFee: adresse.zone.fee,
+          discount: reduction,
+          pointsUsed: pointsDebites,
+          promoCodeId: promoId,
           total,
           slot: slot as Creneau,
           deliveryCode: String(randomInt(1000, 10_000)),

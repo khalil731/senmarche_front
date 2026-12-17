@@ -11,6 +11,7 @@ import { GalerieProduit } from '@/components/shop/GalerieProduit';
 import { SpeakButton } from '@/components/a11y/SpeakButton';
 import { VignetteProduit } from '@/components/shop/VignetteProduit';
 import { badgesProduit, prixVignette } from '@/features/catalog/badges';
+import { chargerEtatAvisProduit } from '@/features/catalog/avis-lecture';
 import { chargerFicheProduit } from '@/features/catalog/fiche';
 import { formatFcfa } from '@/lib/money';
 
@@ -41,6 +42,9 @@ export default async function PageProduit({ params }: PageProps<'/[locale]/produ
   }
 
   const { produit, prixFlash, similaires } = donnees;
+  // Droit d'écrire un avis : lu après la fiche, car il dépend de la session et
+  // de l'historique de commandes, pas du catalogue.
+  const etatAvis = await chargerEtatAvisProduit(produit.id);
   const univers = produit.universe === 'BEAUTE' ? 'beaute' : 'marche';
   const prix = prixVignette({
     ...produit,
@@ -156,9 +160,12 @@ export default async function PageProduit({ params }: PageProps<'/[locale]/produ
       </div>
 
       <AvisProduit
+        produitId={produit.id}
         noteMoyenne={produit.ratingAvg}
         nombreAvis={produit.ratingCount}
         avis={produit.reviews}
+        etatDepot={etatAvis.etat}
+        monAvis={etatAvis.monAvis}
       />
 
       {similaires.length > 0 ? (

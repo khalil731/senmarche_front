@@ -11,18 +11,32 @@ import {
   type ErreurPaiement,
 } from '@/features/paiement/commande';
 import { creerFactureOrangeDunya, paydunyaConfigure } from '@/features/paiement/paydunya';
-import { entetesApiWave, numeroCommande, rechercherSessionWave } from '@/features/paiement/wave';
+import { entetesApiWave, rechercherSessionWave } from '@/features/paiement/wave';
 
 type ResultatCheckout = { ok: true; checkoutUrl: string } | { ok: false; reason: ErreurPaiement };
 
-export async function creerSessionWave(addressId: string, slot: string): Promise<ResultatCheckout> {
+/** Avantages demandés au panier : points de fidélité et code promo (3.7, 3.9). */
+export type Avantages = { points?: number; codePromo?: string };
+
+export async function creerSessionWave(
+  addressId: string,
+  slot: string,
+  avantages: Avantages = {},
+): Promise<ResultatCheckout> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return { ok: false, reason: 'non-connecte' };
   if (!process.env.WAVE_API_KEY) return { ok: false, reason: 'configuration' };
   const base = baseApplication();
   if (!base) return { ok: false, reason: 'configuration' };
 
-  const preparation = await preparerCommandePaiement(session.user.id, addressId, slot, 'WAVE');
+  const preparation = await preparerCommandePaiement(
+    session.user.id,
+    addressId,
+    slot,
+    'WAVE',
+    avantages.points ?? 0,
+    avantages.codePromo,
+  );
   if (typeof preparation === 'string') return { ok: false, reason: preparation };
   if (preparation.kind === 'existant') {
     return urlCheckoutValide(preparation.checkoutUrl, 'pay.wave.com')
@@ -110,6 +124,7 @@ export async function creerSessionWave(addressId: string, slot: string): Promise
 export async function creerSessionOrangeMoney(
   addressId: string,
   slot: string,
+  avantages: Avantages = {},
 ): Promise<ResultatCheckout> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return { ok: false, reason: 'non-connecte' };
@@ -122,6 +137,8 @@ export async function creerSessionOrangeMoney(
     addressId,
     slot,
     'AGREGATEUR',
+    avantages.points ?? 0,
+    avantages.codePromo,
   );
   if (typeof preparation === 'string') return { ok: false, reason: preparation };
   if (preparation.kind === 'existant') {

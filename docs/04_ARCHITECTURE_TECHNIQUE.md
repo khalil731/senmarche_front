@@ -1,14 +1,18 @@
 # SEN MARCHÉ — Architecture technique
 
+> 🔴 Révisé le 16 décembre 2026 : l'espace `/vendeur`, les reversements et l'auto-inscription des
+> partenaires sont **suspendus** (décisions 5.1, 5.2, 5.6 — voir `10_DECISIONS_COMMANDITAIRE.md`).
+> Le cloisonnement décrit au § sécurité reste la règle si cet espace est un jour rouvert.
+
 ## 1. Stack retenue
 
 | Couche | Choix | Pourquoi |
 |---|---|---|
 | Framework | **Next.js** (App Router, dernière version stable) + **React** + **TypeScript** | Rendu serveur (SEO, rapidité en 3G/4G), Server Actions, une seule base de code front + back |
-| Style | **Tailwind CSS** + **shadcn/ui** (Radix) | Rapide, cohérent, accessible, thèmes par variables CSS |
+| Style | **Tailwind CSS 4**, composants maison (shadcn/ui écarté le 16 déc. 2026) | Rapide, cohérent, accessible, thèmes par variables CSS |
 | Animations | **Motion** (ex-Framer Motion) + **GSAP** (motifs en continu, ScrollTrigger) + **Lottie** (illustrations animées) | Les « animations de fous » demandées, en restant fluides |
-| État client | **Zustand** (panier, thème, préférences) + **TanStack Query** (cache données) | Léger |
-| Formulaires | **React Hook Form** + **Zod** | Validation partagée front/back |
+| État client | **Zustand** (panier, thème, préférences) ; pas de TanStack Query (retiré le 16 déc. : tout passe par les Server Components) | Léger |
+| Formulaires | État React + Server Actions, schémas **Zod** partagés (React Hook Form retiré le 16 déc.) | Validation partagée front/back |
 | Base de données | **PostgreSQL** (Neon ou Supabase) + **Prisma** | Relationnel, recherche plein texte, extension `pg_trgm` |
 | Authentification | **Better Auth** (ou Auth.js) — téléphone + OTP, Google | Pas de mot de passe à retenir |
 | Paiement | **Wave Checkout API** + **Orange Money Web Payment** (ou agrégateur PayDunya / PayTech) | Les deux moyens de paiement dominants au Sénégal |

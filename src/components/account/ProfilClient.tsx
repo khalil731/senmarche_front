@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 import type { Locale } from '@/config/site';
+import { emailAffichable } from '@/features/auth/email';
 import { enregistrerProfil } from '@/features/account/profile-action';
 
 type Genre = 'F' | 'M' | 'X';
@@ -36,14 +37,17 @@ export function ProfilClient({
   const [gender, setGender] = useState<Genre>(genre);
   const [language, setLanguage] = useState<Locale>(langueInitiale);
   const [preferredRegionId, setPreferredRegionId] = useState(regionId);
+  // L'adresse technique créée à l'inscription par OTP n'est pas une adresse :
+  // le champ s'ouvre vide tant que le client n'en a pas déclaré une.
+  const [courriel, setCourriel] = useState(emailAffichable(email) ?? '');
   const [enCours, setEnCours] = useState(false);
-  const [erreur, setErreur] = useState(false);
+  const [erreur, setErreur] = useState<'generale' | 'email-pris' | null>(null);
   const [enregistre, setEnregistre] = useState(false);
 
   async function enregistrer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setEnCours(true);
-    setErreur(false);
+    setErreur(null);
     setEnregistre(false);
     try {
       const resultat = await enregistrerProfil({
@@ -51,9 +55,10 @@ export function ProfilClient({
         gender,
         locale: language,
         preferredRegionId,
+        email: courriel.trim(),
       });
       if (!resultat.success) {
-        setErreur(true);
+        setErreur(resultat.reason === 'email-pris' ? 'email-pris' : 'generale');
         return;
       }
       setEnregistre(true);
@@ -62,7 +67,7 @@ export function ProfilClient({
       if (resultat.locale !== locale) router.replace('/compte', { locale: resultat.locale });
       else router.refresh();
     } catch {
-      setErreur(true);
+      setErreur('generale');
     } finally {
       setEnCours(false);
     }
@@ -74,20 +79,10 @@ export function ProfilClient({
       className="rounded-card border border-border bg-background p-5 sm:p-7"
     >
       <h2 className="font-display text-xl font-bold">{t('titre')}</h2>
-      {telephone || email ? (
-        <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-          {telephone ? (
-            <div>
-              <dt className="font-semibold">{t('telephone')}</dt>
-              <dd>{telephone}</dd>
-            </div>
-          ) : null}
-          {email ? (
-            <div>
-              <dt className="font-semibold">{t('email')}</dt>
-              <dd>{email}</dd>
-            </div>
-          ) : null}
+      {telephone ? (
+        <dl className="mt-4 text-sm">
+          <dt className="font-semibold">{t('telephone')}</dt>
+          <dd>{telephone}</dd>
         </dl>
       ) : null}
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -143,10 +138,25 @@ export function ProfilClient({
             ))}
           </select>
         </label>
+        <label className="block text-sm font-semibold sm:col-span-2">
+          <span className="mb-1 block">{t('emailFacultatif')}</span>
+          <input
+            type="email"
+            value={courriel}
+            onChange={(event) => setCourriel(event.target.value)}
+            maxLength={120}
+            autoComplete="email"
+            placeholder={t('emailPlaceholder')}
+            className="touch-48 w-full rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-primary"
+          />
+          <span className="mt-1 block text-xs font-normal text-muted-foreground">
+            {t('emailExplication')}
+          </span>
+        </label>
       </div>
       {erreur ? (
         <p role="alert" className="mt-4 text-sm font-semibold text-piment">
-          {t('erreur')}
+          {erreur === 'email-pris' ? t('emailPris') : t('erreur')}
         </p>
       ) : null}
       {enregistre ? (

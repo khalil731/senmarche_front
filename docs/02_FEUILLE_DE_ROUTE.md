@@ -10,7 +10,14 @@
 Un MVP **en ligne, payant, utilisable** sur Dakar en 1 mois :
 univers Marché + univers Beauté, « Je cuisine… » avec 15 plats, **partenaires locaux (vendeuses des marchés et GIE), qui peuvent s'inscrire eux-mêmes sur le site**, **conseiller teint (version 1)**, paiement Wave + Orange Money, fidélité, carte du Sénégal, dashboard admin, PWA installable.
 
-> **Modèle à garder en tête partout** : les vendeuses et les GIE vendent **en partenariat avec Sen Marché**, pas en direct au client. Sen Marché référence, fixe le prix public, encaisse, livre, assure le service client, puis reverse au partenaire son prix de cession. Ce n'est pas une marketplace ouverte (voir `01_CAHIER_DES_CHARGES.md` § 4 bis).
+> **Modèle à garder en tête partout** (révisé le 16 décembre 2026) : Sen Marché **achète** les
+> produits aux vendeurs locaux et les revend pour son compte — il référence, fixe le prix public,
+> encaisse, livre et assure le service client. Plus de reversement après vente ni d'auto-inscription
+> des vendeuses : décisions 5.1, 5.2 et 5.6, détaillées dans `10_DECISIONS_COMMANDITAIRE.md`. Ce
+> n'est toujours pas une marketplace ouverte.
+>
+> Les points 7 et 7 bis du chemin critique ci-dessous (recrutement de partenaires, contrat
+> dépôt-vente) sont **suspendus** jusqu'à l'arbitrage des modalités d'achat.
 
 ## 2. Vue d'ensemble
 
@@ -19,7 +26,7 @@ univers Marché + univers Beauté, « Je cuisine… » avec 15 plats, **partenai
 | **Sprint 0 — Fondations** | 8 → 9 déc. | Cadrage, comptes marchands, maquettes clés, socle technique | Repo, base de données, design system, déploiement « Hello Sen Marché » |
 | **Sprint 1 — Catalogue & identité** | 10 → 16 déc. | Vitrine magnifique : accueil animé, univers, produits, plats, recherche | Site navigable (sans achat) sur téléphone et ordinateur |
 | **Sprint 2 — Compte, panier, paiement** | 17 → 23 déc. | Inscription OTP, genre/thème, adresse + carte, panier, Wave + OM | Première vraie commande payée en sandbox |
-| **Sprint 3 — Admin, partenaires & fidélité** | 24 → 30 déc. | Dashboard admin, rôles, commandes, livreurs, **auto-inscription des vendeuses et GIE + instruction des dossiers**, points Teranga | Admin gère tout le cycle d'une commande ; une vendeuse s'inscrit seule et vend |
+| **Sprint 3 — Admin, remboursements & fidélité** | 24 → 30 déc. | Dashboard admin, rôles, commandes, livreurs, **remboursement réel, annulation à 10 min, accord de remplacement, réclamation avec photo**, points Teranga (barème à confirmer) | Admin gère tout le cycle d'une commande ; un client annule et est remboursé, un autre réclame avec photo |
 | **Sprint 4 — Finitions & lancement** | 31 déc. → 6 janv. | Conseiller teint v1, accessibilité (audio wolof), PWA, perf, tests terrain, contenu final, passage en production | Bêta publique le 7 janvier |
 | **Après lancement** | Janv. → mars 2027 | Mesure, corrections, phase 2 | Voir § 8 |
 

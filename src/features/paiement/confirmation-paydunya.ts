@@ -1,6 +1,7 @@
 import { PaymentStatus } from '@/generated/prisma/client';
 import { annulerCommandePaiement } from '@/features/paiement/commande';
 import { confirmerFacturePayDunya } from '@/features/paiement/paydunya';
+import { appliquerAvantagesPaiement } from '@/features/fidelite/credit';
 import { prisma } from '@/lib/prisma';
 
 export async function verifierEtAppliquerFacturePayDunya(token: string, orderId?: string) {
@@ -87,6 +88,9 @@ export async function verifierEtAppliquerFacturePayDunya(token: string, orderId?
         note: 'Paiement Orange Money vérifié par PayDunya.',
       },
     });
+    // Points dépensés et code promo comptés maintenant, dans la transaction du
+    // paiement : avant l'encaissement, le compte de fidélité n'est pas touché.
+    await appliquerAvantagesPaiement(tx, paiement.orderId);
     await tx.cartItem.deleteMany({ where: { cart: { userId: paiement.order.customerId } } });
     return true;
   });
