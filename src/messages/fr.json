@@ -1160,8 +1160,8 @@
         "ACCEPTEE": "Acceptée",
         "REFUSEE": "Refusée"
       },
-      "sansPhoto": "Aucune photo déposée (l’envoi de photos n’est pas encore en place).",
-      "photo": "Voir la photo",
+      "sansPhoto": "Aucune photo déposée.",
+      "photo": "Photo de la réclamation {rang}",
       "decision": "Décision",
       "resolution": "Ce qui a été décidé",
       "enregistrer": "Enregistrer",
@@ -1194,25 +1194,6 @@
         "plus-cher": "Un remplacement ne peut pas coûter plus cher : la commande est déjà payée.",
         "difference-non-remboursable": "Wave ne rembourse qu’en totalité : proposez le même prix, ou remboursez toute la commande.",
         "produit-inconnu": "Ce produit n’existe pas au catalogue.",
-        "erreur": "L’envoi a échoué. Réessayez."
-      }
-    },
-    "photos": {
-      "titre": "Photos",
-      "explication": "Jusqu’à {max}. La première est la vignette du catalogue. Les photos sont réduites avant l’envoi : inutile de les préparer.",
-      "prendre": "Prendre une photo",
-      "choisir": "Choisir une photo",
-      "envoi": "Envoi de la photo…",
-      "ajoutees": "{nombre} photo(s) ajoutée(s).",
-      "apercu": "Aperçu de la photo {rang}",
-      "mettreEnPremier": "Mettre en premier",
-      "vignette": "Vignette",
-      "retirer": "Retirer",
-      "erreurs": {
-        "format": "Format non accepté. Utilisez une photo JPEG, PNG ou WebP.",
-        "trop-lourde": "Cette photo est trop lourde, même réduite.",
-        "forbidden": "Votre rôle ne permet pas d’envoyer des photos.",
-        "invalid": "Fichier illisible.",
         "erreur": "L’envoi a échoué. Réessayez."
       }
     }
@@ -1297,7 +1278,6 @@
     },
     "commentaire": "Dites-nous en quelques mots",
     "restantCaracteres": "{nombre} caractères restants",
-    "photosAVenir": "L’envoi de photos depuis cette page n’est pas encore disponible. Gardez-les sur votre téléphone : notre équipe vous rappelle pour les recevoir.",
     "envoyer": "Envoyer ma réclamation",
     "envoi": "Envoi…",
     "deposee": "Votre réclamation est enregistrée. Notre équipe vous rappelle.",
@@ -1306,7 +1286,35 @@
       "non-connecte": "Connectez-vous pour envoyer une réclamation.",
       "introuvable": "Cette commande est introuvable.",
       "delai": "Le délai de trente minutes est écoulé. Appelez-nous, nous regarderons quand même.",
-      "deja": "Une réclamation est déjà en cours sur cette commande."
+      "deja": "Une réclamation est déjà en cours sur cette commande.",
+      "photos": "Une des photos n’a pas pu être jointe. Retirez-la et renvoyez-la."
+    },
+    "photos": "Les photos que vous avez envoyées",
+    "apercuEnvoye": "Photo envoyée {rang}"
+  },
+  "photos": {
+    "titre": "Photos",
+    "explication": {
+      "catalogue": "Jusqu’à {max}. La première est la vignette du catalogue. Les photos sont réduites avant l’envoi : inutile de les préparer.",
+      "reclamation": "Jusqu’à {max}, prises maintenant ou choisies dans votre galerie. Elles sont réduites avant l’envoi et ne sont vues que par notre équipe."
+    },
+    "prendre": "Prendre une photo",
+    "choisir": "Choisir une photo",
+    "envoi": "Envoi de la photo…",
+    "ajoutees": "{nombre} photo(s) ajoutée(s).",
+    "apercu": "Aperçu de la photo {rang}",
+    "mettreEnPremier": "Mettre en premier",
+    "vignette": "Vignette",
+    "retirer": "Retirer",
+    "erreurs": {
+      "format": "Format non accepté. Utilisez une photo JPEG, PNG ou WebP.",
+      "trop-lourde": "Cette photo est trop lourde, même réduite.",
+      "forbidden": "Vous ne pouvez pas envoyer de photo ici.",
+      "invalid": "Fichier illisible.",
+      "non-connecte": "Connectez-vous pour envoyer une photo.",
+      "delai": "Le délai de trente minutes est écoulé.",
+      "trop-de-photos": "Vous avez envoyé beaucoup de photos aujourd’hui. Appelez-nous.",
+      "erreur": "L’envoi a échoué. Réessayez."
     }
   }
 }

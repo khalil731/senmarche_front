@@ -6,11 +6,13 @@ import { useRouter } from 'next/navigation';
 
 import { useTranslations } from 'next-intl';
 
+import { ChampsPhotos } from '@/components/media/ChampsPhotos';
 import {
   LONGUEUR_MAX_COMMENTAIRE,
   MOTIFS_RECLAMATION,
 } from '@/features/commandes/reclamation';
 import { deposerReclamation } from '@/features/commandes/reclamation-action';
+import { PHOTOS_MAX_PAR_RECLAMATION } from '@/features/media/image';
 
 /**
  * Réclamation dans les trente minutes (tâche 3.21, décision 3.6).
@@ -18,9 +20,14 @@ import { deposerReclamation } from '@/features/commandes/reclamation-action';
  * Le compte à rebours vient du serveur ; le serveur le recalcule à la
  * réception, donc un onglet laissé ouvert ne rallonge pas le délai.
  *
- * ⚠️ Les photos ne peuvent pas encore être déposées : il n'y a pas
- * d'hébergement d'images (dépend de la tâche 3.4, bloquée). Le texte le dit
- * plutôt que d'afficher un champ qui ne mènerait nulle part.
+ * Les photos partent **avant** le formulaire : chacune est envoyée dès qu'elle
+ * est prise, et le formulaire ne transporte que des adresses. C'est ce qui
+ * permet de photographier, de regarder le résultat et d'en retirer une sans
+ * perdre le reste de la saisie — et, sur une connexion mobile, de ne pas jouer
+ * trois mégaoctets sur un seul envoi qui échoue en bloc.
+ *
+ * Une photo envoyée puis abandonnée n'est référencée par personne : le ménage
+ * quotidien des images orphelines l'efface après vingt-quatre heures.
  */
 export function FormulaireReclamation({
   orderId,
@@ -34,6 +41,7 @@ export function FormulaireReclamation({
   const [restant, setRestant] = useState(secondesRestantes);
   const [kind, setKind] = useState<(typeof MOTIFS_RECLAMATION)[number]>('MANQUANT');
   const [comment, setComment] = useState('');
+  const [photos, setPhotos] = useState<string[]>([]);
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
   const [deposee, setDeposee] = useState(false);
@@ -49,7 +57,7 @@ export function FormulaireReclamation({
     setEnCours(true);
     setMessage('');
     try {
-      const reponse = await deposerReclamation({ orderId, kind, comment, photos: [] });
+      const reponse = await deposerReclamation({ orderId, kind, comment, photos });
       if (reponse.success) {
         setDeposee(true);
         setMessage(t('deposee'));
@@ -123,9 +131,15 @@ export function FormulaireReclamation({
         </span>
       </p>
 
-      <p className="mt-3 rounded-card bg-soft p-3 text-xs text-muted-foreground">
-        {t('photosAVenir')}
-      </p>
+      <div className="mt-4 rounded-card bg-soft p-3">
+        <ChampsPhotos
+          valeurs={photos}
+          onChange={setPhotos}
+          max={PHOTOS_MAX_PAR_RECLAMATION}
+          variante="reclamation"
+          envoi={{ usage: 'reclamation', orderId }}
+        />
+      </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button

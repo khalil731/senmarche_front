@@ -7,6 +7,11 @@ import {
   reclamationSchema,
 } from '@/features/commandes/reclamation';
 import {
+  PHOTOS_MAX_PAR_RECLAMATION,
+  imageProduitSchema,
+  urlMedia,
+} from '@/features/media/image';
+import {
   DELAI_REPONSE_REMPLACEMENT_MINUTES,
   fenetreReponse,
   propositionPossible,
@@ -134,13 +139,43 @@ describe('reclamationSchema', () => {
     expect(reclamationSchema.safeParse({ ...valide, kind: 'AUTRE' }).success).toBe(false);
   });
 
-  it('refuse plus de cinq photos et une URL invalide', () => {
+  it('accepte les photos envoyées depuis la page, dans la limite', () => {
+    const photos = Array.from({ length: PHOTOS_MAX_PAR_RECLAMATION }, (_, i) =>
+      urlMedia(`ckv9z1a2b3c4d5e6f7g8h9i${i}`),
+    );
+    expect(reclamationSchema.safeParse({ ...valide, photos }).success).toBe(true);
+  });
+
+  it('refuse une photo de trop', () => {
+    const photos = Array.from({ length: PHOTOS_MAX_PAR_RECLAMATION + 1 }, (_, i) =>
+      urlMedia(`ckv9z1a2b3c4d5e6f7g8h9i${i}`),
+    );
+    expect(reclamationSchema.safeParse({ ...valide, photos }).success).toBe(false);
+  });
+
+  it('refuse une adresse extérieure, même en https', () => {
+    // Une fiche produit l'accepterait (des fiches ont été saisies ainsi) ;
+    // une réclamation jamais : sinon un client choisirait ce qui s'affiche
+    // dans le dashboard d'un gestionnaire.
     expect(
-      reclamationSchema.safeParse({
-        ...valide,
-        photos: Array.from({ length: 6 }, (_, i) => `https://exemple.sn/${i}.jpg`),
-      }).success,
+      reclamationSchema.safeParse({ ...valide, photos: ['https://exemple.sn/0.jpg'] }).success,
     ).toBe(false);
+    expect(imageProduitSchema.safeParse('https://exemple.sn/0.jpg').success).toBe(true);
+  });
+
+  it('refuse un chemin inventé et une adresse vide', () => {
     expect(reclamationSchema.safeParse({ ...valide, photos: ['pas-une-url'] }).success).toBe(false);
+    expect(
+      reclamationSchema.safeParse({ ...valide, photos: ['/api/media/../../etc/passwd'] }).success,
+    ).toBe(false);
+    expect(reclamationSchema.safeParse({ ...valide, photos: [''] }).success).toBe(false);
+  });
+
+  it('laisse la liste vide quand le champ est absent', () => {
+    const { photos, ...sansPhotos } = valide;
+    expect(photos).toEqual([]);
+    const analyse = reclamationSchema.safeParse(sansPhotos);
+    expect(analyse.success).toBe(true);
+    if (analyse.success) expect(analyse.data.photos).toEqual([]);
   });
 });

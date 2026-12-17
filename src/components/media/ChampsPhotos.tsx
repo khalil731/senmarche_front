@@ -5,29 +5,40 @@ import { useRef, useState } from 'react';
 import { Camera, ImagePlus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { televerserImage } from '@/features/media/televerser';
+import { televerserImage, type OptionsEnvoi } from '@/features/media/televerser';
 
 /**
- * Photos d'une fiche (tâches 3.4 et 3.5).
+ * Champ « photos », partagé par le dashboard et par le client (3.4, 3.5, 3.21).
  *
  * Deux entrées volontairement distinctes : **prendre une photo** ouvre
  * l'appareil du téléphone, **choisir une photo** ouvre la galerie ou
  * l'ordinateur. Un seul bouton `capture` aurait privé la commanditaire de ses
- * photos déjà prises.
+ * photos déjà prises — et, pour une réclamation, c'est l'inverse qui compte :
+ * la personne vient d'ouvrir son sac, elle photographie sur-le-champ.
  *
- * La première image est la vignette du catalogue ; d'où le bouton « mettre en
- * premier » plutôt qu'un glisser-déposer, impraticable au doigt.
+ * Deux variantes, parce que les deux usages ne demandent pas la même chose :
+ *
+ *  - `catalogue` : la première image est la vignette, d'où le bouton « mettre
+ *    en premier » plutôt qu'un glisser-déposer, impraticable au doigt ;
+ *  - `reclamation` : l'ordre n'a aucun sens, et ces boutons en plus sur un
+ *    téléphone, dans une fenêtre de trente minutes, ne seraient que du bruit.
  */
 export function ChampsPhotos({
   valeurs,
   onChange,
   max,
+  variante = 'catalogue',
+  envoi,
 }: {
   valeurs: string[];
   onChange: (urls: string[]) => void;
   max: number;
+  variante?: 'catalogue' | 'reclamation';
+  /** Contexte transmis à la route d'envoi (une réclamation porte sa commande). */
+  envoi?: OptionsEnvoi;
 }) {
-  const t = useTranslations('admin.photos');
+  const t = useTranslations('photos');
+  const catalogue = variante === 'catalogue';
   const galerie = useRef<HTMLInputElement>(null);
   const appareil = useRef<HTMLInputElement>(null);
   const [enCours, setEnCours] = useState(false);
@@ -41,14 +52,22 @@ export function ChampsPhotos({
     let echec = '';
 
     for (const fichier of Array.from(fichiers).slice(0, max - valeurs.length)) {
-      const resultat = await televerserImage(fichier);
+      const resultat = await televerserImage(fichier, envoi);
       if (resultat.ok) ajoutees.push(resultat.url);
       else echec = resultat.raison;
     }
 
     if (ajoutees.length) onChange([...valeurs, ...ajoutees].slice(0, max));
     if (echec) {
-      const connus = ['format', 'trop-lourde', 'forbidden', 'invalid'];
+      const connus = [
+        'format',
+        'trop-lourde',
+        'forbidden',
+        'invalid',
+        'non-connecte',
+        'delai',
+        'trop-de-photos',
+      ];
       setMessage(t(`erreurs.${connus.includes(echec) ? echec : 'erreur'}`));
     } else if (ajoutees.length) {
       setMessage(t('ajoutees', { nombre: ajoutees.length }));
@@ -61,7 +80,9 @@ export function ChampsPhotos({
   return (
     <div>
       <p className="text-sm font-semibold">{t('titre')}</p>
-      <p className="text-xs text-muted-foreground">{t('explication', { max })}</p>
+      <p className="text-xs text-muted-foreground">
+        {t(`explication.${variante}`, { max })}
+      </p>
 
       {valeurs.length ? (
         <ul className="mt-3 flex flex-wrap gap-3">
@@ -76,7 +97,7 @@ export function ChampsPhotos({
                 className="h-28 w-28 rounded-card border border-border object-cover"
               />
               <div className="mt-1 flex flex-wrap gap-1">
-                {index > 0 ? (
+                {catalogue && index > 0 ? (
                   <button
                     type="button"
                     onClick={() =>
@@ -86,11 +107,12 @@ export function ChampsPhotos({
                   >
                     {t('mettreEnPremier')}
                   </button>
-                ) : (
+                ) : null}
+                {catalogue && index === 0 ? (
                   <span className="inline-flex items-center px-2 text-xs font-semibold text-primary">
                     {t('vignette')}
                   </span>
-                )}
+                ) : null}
                 <button
                   type="button"
                   onClick={() => onChange(valeurs.filter((autre) => autre !== url))}

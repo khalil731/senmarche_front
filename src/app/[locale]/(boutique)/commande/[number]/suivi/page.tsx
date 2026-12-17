@@ -50,7 +50,7 @@ export default async function PageSuiviCommande({
             },
           },
         },
-        claims: { select: { id: true, status: true }, take: 1 },
+        claims: { select: { id: true, status: true, photos: true }, take: 1 },
         address: {
           select: {
             label: true,
@@ -71,6 +71,7 @@ export default async function PageSuiviCommande({
     }),
     getTranslations('suiviCommande'),
   ]);
+  const tReclamation = await getTranslations('reclamation');
   if (!commande) notFound();
 
   // Fenêtre calculée côté serveur : le client ne reçoit qu'un nombre de
@@ -145,9 +146,29 @@ export default async function PageSuiviCommande({
       ) : null}
 
       {commande.claims.length > 0 ? (
-        <p className="mt-6 rounded-card border border-border bg-soft p-4 text-sm">
-          {t('reclamationDeposee')}
-        </p>
+        <div className="mt-6 rounded-card border border-border bg-soft p-4">
+          <p className="text-sm">{t('reclamationDeposee')}</p>
+          {/* Lui remontrer ses propres photos : c'est la seule preuve qu'il a
+              que l'envoi est bien parti, et elles ne sont servies qu'à lui. */}
+          {commande.claims[0].photos.length > 0 ? (
+            <>
+              <p className="mt-3 text-xs font-semibold">{tReclamation('photos')}</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {commande.claims[0].photos.map((photo, rang) => (
+                  <li key={photo}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo}
+                      alt={tReclamation('apercuEnvoye', { rang: rang + 1 })}
+                      loading="lazy"
+                      className="size-20 rounded-card border border-border object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="mt-7 grid gap-6 md:grid-cols-[1fr_18rem]">

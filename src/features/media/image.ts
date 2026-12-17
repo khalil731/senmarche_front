@@ -19,6 +19,25 @@ export const COTE_MAX_PIXELS = 1600;
 /** Nombre d'images par fiche produit. */
 export const IMAGES_MAX_PAR_PRODUIT = 6;
 
+/**
+ * Photos jointes à une réclamation (tâche 3.21).
+ *
+ * Trois suffisent à montrer un sachet percé ou un article manquant, et la
+ * fenêtre n'est que de trente minutes : au-delà, on fait perdre du temps à
+ * quelqu'un qui vient d'être livré.
+ */
+export const PHOTOS_MAX_PAR_RECLAMATION = 3;
+
+/**
+ * Garde-fou d'envoi, par compte et par jour.
+ *
+ * La fenêtre de trente minutes limite déjà l'usage, mais rien n'empêcherait
+ * d'y verser des centaines d'images. Le plafond vaut plusieurs fois ce dont
+ * une réclamation a besoin : on ne gêne personne, on ferme juste la porte au
+ * stockage gratuit.
+ */
+export const ENVOIS_RECLAMATION_MAX_PAR_JOUR = 20;
+
 export function typeImageAccepte(type: string): boolean {
   return (TYPES_IMAGE as readonly string[]).includes(type);
 }
@@ -52,3 +71,17 @@ export const imageProduitSchema = z
 export function estImageStockee(url: string): boolean {
   return MEDIA.test(url);
 }
+
+/**
+ * Photo de réclamation : **uniquement** une de nos images.
+ *
+ * Contrairement à une fiche produit, aucune adresse https extérieure n'est
+ * acceptée. Sinon n'importe quel client pourrait faire charger l'adresse de
+ * son choix dans le dashboard d'un gestionnaire, et nous n'aurions aucune
+ * prise sur ce qui s'y affiche.
+ */
+export const photoReclamationSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((valeur) => MEDIA.test(valeur), { message: 'photo-invalide' });

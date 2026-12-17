@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { ChampsPhotos } from '@/components/admin/ChampsPhotos';
+import { ChampsPhotos } from '@/components/media/ChampsPhotos';
 
 import {
   INGREDIENTS_MAX,

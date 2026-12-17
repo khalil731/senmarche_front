@@ -1160,8 +1160,8 @@
         "ACCEPTEE": "Accepted",
         "REFUSEE": "Declined"
       },
-      "sansPhoto": "No photo attached (photo upload is not in place yet).",
-      "photo": "View photo",
+      "sansPhoto": "No photo attached.",
+      "photo": "Claim photo {rang}",
       "decision": "Decision",
       "resolution": "What was decided",
       "enregistrer": "Save",
@@ -1194,25 +1194,6 @@
         "plus-cher": "A replacement cannot cost more: the order is already paid.",
         "difference-non-remboursable": "Wave only refunds in full: suggest the same price, or refund the whole order.",
         "produit-inconnu": "This product is not in the catalogue.",
-        "erreur": "Sending failed. Please try again."
-      }
-    },
-    "photos": {
-      "titre": "Photos",
-      "explication": "Up to {max}. The first one is the catalogue thumbnail. Photos are resized before sending: no need to prepare them.",
-      "prendre": "Take a photo",
-      "choisir": "Choose a photo",
-      "envoi": "Sending the photo…",
-      "ajoutees": "{nombre} photo(s) added.",
-      "apercu": "Preview of photo {rang}",
-      "mettreEnPremier": "Make it first",
-      "vignette": "Thumbnail",
-      "retirer": "Remove",
-      "erreurs": {
-        "format": "Format not accepted. Use a JPEG, PNG or WebP photo.",
-        "trop-lourde": "This photo is too heavy, even resized.",
-        "forbidden": "Your role does not allow sending photos.",
-        "invalid": "Unreadable file.",
         "erreur": "Sending failed. Please try again."
       }
     }
@@ -1297,7 +1278,6 @@
     },
     "commentaire": "Tell us in a few words",
     "restantCaracteres": "{nombre} characters left",
-    "photosAVenir": "Sending photos from this page is not available yet. Keep them on your phone: our team will call you to collect them.",
     "envoyer": "Send my claim",
     "envoi": "Sending…",
     "deposee": "Your claim is recorded. Our team will call you.",
@@ -1306,7 +1286,35 @@
       "non-connecte": "Sign in to send a claim.",
       "introuvable": "This order cannot be found.",
       "delai": "The thirty-minute window has closed. Call us, we will still look into it.",
-      "deja": "A claim is already open on this order."
+      "deja": "A claim is already open on this order.",
+      "photos": "One of the photos could not be attached. Remove it and send it again."
+    },
+    "photos": "The photos you sent",
+    "apercuEnvoye": "Photo sent {rang}"
+  },
+  "photos": {
+    "titre": "Photos",
+    "explication": {
+      "catalogue": "Up to {max}. The first one is the catalogue thumbnail. Photos are resized before sending: no need to prepare them.",
+      "reclamation": "Up to {max}, taken now or picked from your gallery. They are resized before sending and are only seen by our team."
+    },
+    "prendre": "Take a photo",
+    "choisir": "Choose a photo",
+    "envoi": "Sending the photo…",
+    "ajoutees": "{nombre} photo(s) added.",
+    "apercu": "Preview of photo {rang}",
+    "mettreEnPremier": "Make it first",
+    "vignette": "Thumbnail",
+    "retirer": "Remove",
+    "erreurs": {
+      "format": "Format not accepted. Use a JPEG, PNG or WebP photo.",
+      "trop-lourde": "This photo is too heavy, even resized.",
+      "forbidden": "You cannot send a photo here.",
+      "invalid": "Unreadable file.",
+      "non-connecte": "Sign in to send a photo.",
+      "delai": "The thirty-minute window has closed.",
+      "trop-de-photos": "You have sent many photos today. Please call us.",
+      "erreur": "Sending failed. Please try again."
     }
   }
 }
