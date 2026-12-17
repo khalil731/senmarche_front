@@ -3,6 +3,10 @@
 > Nom : **Sen Marché** — le marché du Sénégal, dans ta poche. Centralisé dans `src/config/site.ts`.
 > Version 1.2 — 9 décembre 2026 — Rédigé pour Ibrahima Khaliloulaye MBALLO
 > Changements v1.2 : inscription en ligne des vendeurs de marché et des GIE (§ 4 bis, voie A), modèle **partenariat** explicite (le client achète à Sen Marché, pas au vendeur), prix de cession + marge.
+>
+> 🔴 **Révision du 16 décembre 2026** — les réponses de la commanditaire modifient le § 4 bis
+> (achat ferme au lieu du dépôt-vente), le § 6.3 et une partie du § 10, et ajoutent trois parcours
+> client. **En cas de contradiction, `docs/10_DECISIONS_COMMANDITAIRE.md` prime sur ce document.**
 
 ---
 
@@ -61,6 +65,15 @@ Sous-rubriques : soins visage, soins corps (karité, beurre de cacao, savon noir
 7. **Conseiller IA** (option) : « Que puis-je cuisiner pour 4 personnes avec 3 000 FCFA ? », « Mon mafé est trop salé ? », conseils de choix des produits.
 
 ## 4 bis. Partenariats avec les vendeurs locaux des marchés et les GIE
+
+> 🔴 **Section révisée le 16 décembre 2026.** La commanditaire a tranché pour un **achat ferme** :
+> « on ne reverse plus au partenaire, on achète directement auprès d'eux » (5.1), « on ne recrute pas
+> de partenaire » (5.2), les reversements « ne s'appliquent plus » (5.6). Tout ce qui suit sur le
+> dépôt-vente, le prix de cession déclaré par le vendeur, l'auto-inscription en ligne et le
+> reversement après vente est donc **caduc ou suspendu** — voir § 2 de
+> `docs/10_DECISIONS_COMMANDITAIRE.md`. Ce qui reste valable : le client achète à Sen Marché, qui
+> encaisse, fixe le prix public, livre et porte le service client ; aucune coordonnée n'est échangée
+> entre client et fournisseur ; rien n'est publié sans validation de Sen Marché.
 
 Sen Marché ne remplace pas le marché : **il le met en ligne**. Les produits viennent en priorité de partenaires locaux.
 
@@ -193,6 +206,9 @@ Seuls les rôles habilités ajoutent des produits.
 Accueil → univers (Marché / Beauté) → produit ou plat → panier → adresse + créneau → paiement **Wave** ou **Orange Money** → confirmation → suivi en temps réel (Reçue → Payée → En préparation → En route → Livrée) → code de livraison à donner au livreur → avis + points gagnés.
 
 ### 6.3 Parcours partenaire (vendeuse de marché, GIE)
+> ⏸️ **Parcours suspendu** (décisions 5.1, 5.2, 5.6) : plus d'auto-inscription ni de reversement. Le
+> fournisseur est enregistré par l'admin ou l'agent, et payé à l'achat. Voir le document 10.
+
 « Devenir partenaire » (lien en pied de page et dans le compte) → téléphone + code SMS → type de partenaire → nom et marché/siège → numéro Wave ou OM pour les reversements → contrat accepté → **demande envoyée** → appel de Sen Marché → validé → ajout de ses produits (photo, unité, prix de cession, stock) → validation par Sen Marché → produits en ligne → commandes reçues par SMS → collecte → reversement Wave.
 
 ### 6.4 Paiement
@@ -202,6 +218,10 @@ Accueil → univers (Marché / Beauté) → produit ou plat → panier → adres
 - Remboursement géré par l'admin (rupture de stock, litige).
 
 ## 7. Fidélité « Teranga Points »
+
+> 🚧 **Barème non confirmé** (question 6.1 du cadrage, sans réponse) : les valeurs ci-dessous sont
+> celles de `src/config/site.ts` et restent des propositions. La tâche 3.7 ne s'écrit pas avant la
+> confirmation — en particulier sur les points retirés en cas de remboursement et sur l'expiration.
 
 - **1 point par tranche de 100 FCFA** payés (hors frais de livraison).
 - Bonus : 1re commande (+50), avis laissé (+10), parrainage (+100 quand le filleul commande), anniversaire (+cadeau).

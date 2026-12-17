@@ -1,0 +1,71 @@
+'use client';
+
+import { useState } from 'react';
+
+import { useRouter } from 'next/navigation';
+
+import { useTranslations } from 'next-intl';
+
+import { confirmerLivraison } from '@/features/livreur/livraison-action';
+
+/**
+ * Saisie du code de remise (tâche 3.10).
+ *
+ * Clavier numérique, champ large, un seul bouton : le livreur est debout, le
+ * client attend. Le code n'est jamais comparé ici — c'est le serveur qui sait.
+ */
+export function ConfirmationLivraison({ orderId }: { orderId: string }) {
+  const t = useTranslations('livreur');
+  const router = useRouter();
+  const [code, setCode] = useState('');
+  const [enCours, setEnCours] = useState(false);
+  const [message, setMessage] = useState('');
+
+  async function confirmer() {
+    setEnCours(true);
+    setMessage('');
+    try {
+      const reponse = await confirmerLivraison({ orderId, code });
+      if (reponse.success) {
+        setMessage(t('confirmee'));
+        router.refresh();
+        return;
+      }
+      setMessage(t(`erreurs.${reponse.reason}`));
+    } catch {
+      setMessage(t('erreurs.invalid'));
+    } finally {
+      setEnCours(false);
+    }
+  }
+
+  return (
+    <div className="mt-4 border-t border-border pt-4">
+      <label htmlFor={`code-${orderId}`} className="block text-sm font-semibold">
+        {t('codeLabel')}
+      </label>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input
+          id={`code-${orderId}`}
+          inputMode="numeric"
+          pattern="[0-9]*"
+          maxLength={4}
+          value={code}
+          onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 4))}
+          className="touch-48 w-28 rounded-pill border border-border bg-background px-4 text-center font-display text-xl tracking-[0.3em] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        />
+        <button
+          type="button"
+          disabled={enCours || code.length !== 4}
+          onClick={() => void confirmer()}
+          className="touch-48 inline-flex flex-1 items-center justify-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {enCours ? t('envoi') : t('confirmer')}
+        </button>
+      </div>
+      <p role="status" aria-live="polite" className="mt-2 text-sm font-semibold">
+        {message}
+      </p>
+    </div>
+  );
+}

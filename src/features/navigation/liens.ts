@@ -42,12 +42,14 @@ export const liensEntete = {
   compte: '/compte',
 } as const;
 
-/** Liens du pied de page — les pages légales arrivent en tâche 1.9. */
+/** Liens du pied de page (tâche 1.9). Chaque `cle` est traduite dans `piedDePage`. */
 export const liensPiedDePage = [
+  { cle: 'partenaires', href: '/partenaires' },
   { cle: 'devenirPartenaire', href: '/devenir-partenaire' },
   { cle: 'cgv', href: '/cgv' },
   { cle: 'confidentialite', href: '/confidentialite' },
   { cle: 'livraison', href: '/livraison' },
+  { cle: 'remboursement', href: '/remboursement' },
   { cle: 'aide', href: '/aide' },
 ] as const;
 

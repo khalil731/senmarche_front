@@ -1,0 +1,119 @@
+# Vérification automatique de chaque PR et de chaque poussée sur main.
+#
+# Jusqu'au 17 déc. 2026 ce dépôt n'avait aucun workflow : les 42 premiers
+# commits ont été fusionnés sans qu'une machine ne rejoue quoi que ce soit.
+# Tout ce qui suit a d'abord été vérifié à la main — l'objet de ce fichier est
+# que personne n'ait plus à le refaire.
+name: Vérification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Une PR poussée deux fois de suite n'occupe pas deux fois les coureurs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # `prisma.config.ts` lit ces deux variables avec `env()`, sans valeur par
+  # défaut : si l'une manque, TOUTE commande prisma échoue au chargement de la
+  # config — y compris le `prisma generate` du postinstall. Elles doivent donc
+  # être posées avant le moindre `pnpm install`.
+  DATABASE_URL: postgresql://senmarche:senmarche@localhost:5432/sen_marche
+  SHADOW_DATABASE_URL: postgresql://senmarche:senmarche@localhost:5432/sen_marche_shadow
+
+jobs:
+  qualite:
+    name: Lint, types et tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # La version de pnpm vient du champ `packageManager` de package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # `--frozen-lockfile` : la CI échoue si le lockfile ne correspond plus au
+      # package.json, au lieu de le réparer en silence.
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  base:
+    name: Migrations et build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: senmarche
+          POSTGRES_PASSWORD: senmarche
+          POSTGRES_DB: sen_marche
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U senmarche -d sen_marche"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Valeurs de façade, suffisantes pour construire : aucun appel sortant
+      # n'est fait pendant le build. Les vrais secrets (Wave, Orange Money, SMS)
+      # vivent dans les secrets du dépôt, jamais ici.
+      BETTER_AUTH_SECRET: ci-secret-de-facade-au-moins-32-caracteres
+      BETTER_AUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_WHATSAPP_NUMBER: '+221770000000'
+      NEXT_PUBLIC_MAP_STYLE_URL: https://tiles.openfreemap.org/styles/positron
+      CRON_SECRET: ci-cron-secret-au-moins-32-caracteres-ok
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Prisma ne crée pas la base jetable dès lors qu'une `shadowDatabaseUrl`
+      # est fournie explicitement : il se contente d'en vider le schéma. En
+      # local c'est `prisma/init/02-base-jetable.sql` qui s'en charge, mais les
+      # scripts d'init ne tournent pas sur un service GitHub Actions.
+      - name: Créer la base jetable
+        run: psql "postgresql://senmarche:senmarche@localhost:5432/sen_marche" -c 'CREATE DATABASE sen_marche_shadow OWNER senmarche;'
+        env:
+          PGPASSWORD: senmarche
+
+      - name: Appliquer les migrations
+        run: pnpm exec prisma migrate deploy
+
+      # Le contrôle qui compte vraiment : les migrations sont écrites à la main,
+      # donc on rejoue les fichiers dans la base jetable et on compare au schéma.
+      # Doit répondre « No difference detected ».
+      - name: Les migrations reproduisent-elles le schéma ?
+        run: |
+          set -o pipefail
+          pnpm exec prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-schema prisma/schema.prisma \
+            --exit-code | tee /tmp/derive.txt
+          grep -q 'No difference detected' /tmp/derive.txt
+
+      - name: Semer le catalogue
+        run: pnpm db:seed
+
+      - run: pnpm build

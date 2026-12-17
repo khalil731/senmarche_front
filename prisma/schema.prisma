@@ -60,6 +60,65 @@ enum PaymentStatus {
   REMBOURSE
 }
 
+// Cycle de vie d'un remboursement chez le prestataire (tâche 3.22).
+// Le statut vit à part de PaymentStatus : un déboursement Orange Money passe par
+// « créé » puis « en cours » avant d'aboutir, ce que PaymentStatus ne sait pas dire.
+enum RefundStatus {
+  DEMANDE // enregistré chez nous, rien n'est parti
+  ENVOYE // transmis au prestataire, réponse définitive pas encore reçue
+  EN_COURS // l'opérateur traite (PayDunya « pending »)
+  REUSSI
+  ECHEC
+}
+
+/**
+ * Image envoyée depuis le dashboard (photo d'un produit, d'un plat).
+ *
+ * Les octets sont dans la base, volontairement : Sen Marché n'a pas encore de
+ * compte chez un hébergeur d'images, et une bêta à Dakar avec quelques
+ * centaines de fiches tient très bien ici. Les photos sont réduites dans le
+ * navigateur avant l'envoi (1600 px de côté au plus), donc on stocke des
+ * fichiers de quelques centaines de kilo-octets, pas des photos brutes de
+ * téléphone. Le jour où un hébergeur est ouvert, `MediaAsset` reste le
+ * registre et `url` pointe ailleurs : rien à migrer côté produits.
+ */
+model MediaAsset {
+  id          String   @id @default(cuid())
+  mimeType    String
+  bytes       Bytes
+  byteSize    Int
+  width       Int?
+  height      Int?
+  alt         String?
+  createdById String?
+  createdBy   User?    @relation("MediaAuthor", fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Accord du client sur un produit de remplacement (tâche 3.20, décision 2.4).
+enum ReplacementStatus {
+  PROPOSE // en attente de la réponse du client
+  ACCEPTE
+  REFUSE
+  EXPIRE // sans réponse dans le délai : la ligne est retirée
+}
+
+// Réclamation déposée après la livraison (tâche 3.21, décision 3.6).
+enum ClaimKind {
+  MANQUANT // article absent du sac
+  ABIME // produit abîmé ou avarié
+  NON_CONFORME // ce n'est pas ce qui était commandé
+}
+
+enum ClaimStatus {
+  DEPOSEE
+  EN_EXAMEN
+  ACCEPTEE
+  REFUSEE
+}
+
 enum PartnerType {
   VENDEUSE_MARCHE
   GIE
@@ -166,6 +225,11 @@ model User {
   sessions      Session[]
   accounts      Account[]
   auditLogs     AuditLog[]
+  requestedRefunds Refund[]  @relation("RefundRequester")
+  claims          Claim[]    @relation("ClaimAuthor")
+  decidedClaims   Claim[]    @relation("ClaimReviewer")
+  proposedReplacements OrderItemReplacement[] @relation("ReplacementProposer")
+  mediaAssets     MediaAsset[] @relation("MediaAuthor")
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
 }
@@ -251,7 +315,7 @@ model DeliveryZone {
   regionId  String
   region    Region    @relation(fields: [regionId], references: [id])
   fee       Int
-  minOrder  Int       @default(2000)
+  minOrder  Int       @default(0) // pas de minimum de commande (cadrage 1.2) ; 0 = aucun seuil
   etaHours  Int       @default(3)
   active    Boolean   @default(true)
   addresses Address[]
@@ -525,6 +589,8 @@ model Order {
   promoCode      PromoCode?  @relation(fields: [promoCodeId], references: [id])
   items          OrderItem[]
   payments       Payment[]
+  refunds        Refund[]
+  claims         Claim[]
   statusHistory  OrderStatusEvent[]
   partnerOrders  PartnerOrder[]
   expiresAt      DateTime // annulation auto si non payée
@@ -551,6 +617,59 @@ model OrderItem {
   shadeId        String? // choisi par le serveur au paiement, révélé ensuite
   shade          FoundationShade? @relation(fields: [shadeId], references: [id])
   shadeExchanged Boolean @default(false) // garantie "Bonne teinte"
+  replacements   OrderItemReplacement[]
+  removedAt      DateTime? // ligne retirée après refus d'un remplacement (3.20)
+}
+
+/**
+ * Proposition de remplacement d'une ligne de commande (tâche 3.20).
+ *
+ * Décision 2.4, « non catégorique » : **aucun remplacement sans l'accord du
+ * client**. Le préparateur propose, le client répond, et passé le délai la
+ * ligne est retirée — le silence ne vaut pas accord.
+ */
+model OrderItemReplacement {
+  id            String            @id @default(cuid())
+  orderItemId   String
+  orderItem     OrderItem         @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  productId     String? // produit de substitution, s'il est au catalogue
+  name          String // nom proposé, figé au moment de la proposition
+  unitPrice     Int // prix unitaire proposé, en FCFA entiers
+  reason        String // pourquoi le produit d'origine manque
+  status        ReplacementStatus @default(PROPOSE)
+  proposedById  String?
+  proposedBy    User?             @relation("ReplacementProposer", fields: [proposedById], references: [id])
+  expiresAt     DateTime // au-delà : la ligne est retirée
+  decidedAt     DateTime?
+  createdAt     DateTime          @default(now())
+
+  @@index([status, expiresAt])
+}
+
+/**
+ * Réclamation après livraison (tâche 3.21).
+ *
+ * Décision 3.6 : trente minutes après la livraison, photos à l'appui.
+ * `createdAt` est l'horodatage opposable ; la fenêtre est recalculée côté
+ * serveur à partir de la livraison, jamais depuis l'horloge du téléphone.
+ */
+model Claim {
+  id           String      @id @default(cuid())
+  orderId      String
+  order        Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User        @relation("ClaimAuthor", fields: [userId], references: [id])
+  kind         ClaimKind
+  comment      String
+  photos       String[]    @default([]) // URL des photos déposées
+  status       ClaimStatus @default(DEPOSEE)
+  resolution   String? // note du gestionnaire : remplacement, remboursement, refus
+  decidedById  String?
+  decidedBy    User?       @relation("ClaimReviewer", fields: [decidedById], references: [id])
+  decidedAt    DateTime?
+  createdAt    DateTime    @default(now())
+
+  @@index([status, createdAt])
 }
 
 model OrderStatusEvent {
@@ -574,8 +693,41 @@ model Payment {
   checkoutUrl     String?
   rawPayload      Json?
   verifiedAt      DateTime?
+  refund          Refund?
   createdAt       DateTime        @default(now())
   updatedAt       DateTime        @updatedAt
+}
+
+/**
+ * Remboursement exécuté chez le prestataire (tâche 3.22).
+ *
+ * Une ligne par paiement (`paymentId` unique) : c'est l'idempotence. Une reprise
+ * après échec réutilise la ligne et incrémente `attempts` ; elle ne crée jamais
+ * un second remboursement. `providerRef` garde le jeton de déboursement PayDunya
+ * ou l'identifiant de session Wave remboursée, pour la réconciliation.
+ */
+model Refund {
+  id            String          @id @default(cuid())
+  orderId       String
+  order         Order           @relation(fields: [orderId], references: [id])
+  paymentId     String          @unique
+  payment       Payment         @relation(fields: [paymentId], references: [id])
+  provider      PaymentProvider
+  amount        Int // FCFA, entier (règle n° 1)
+  reason        String // motif saisi par l'équipe, visible dans le journal
+  status        RefundStatus    @default(DEMANDE)
+  providerRef   String? // jeton PayDunya (disburse_invoice) ou id de session Wave
+  destination   String? // numéro crédité, pour un déboursement
+  attempts      Int             @default(0)
+  lastError     String?
+  rawPayload    Json?
+  requestedById String?
+  requestedBy   User?           @relation("RefundRequester", fields: [requestedById], references: [id])
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  completedAt   DateTime?
+
+  @@index([status, createdAt])
 }
 
 model LoyaltyAccount {

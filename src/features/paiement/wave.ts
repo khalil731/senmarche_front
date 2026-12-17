@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { PaymentStatus } from '@/generated/prisma/client';
+import { appliquerAvantagesPaiement } from '@/features/fidelite/credit';
 import { prisma } from '@/lib/prisma';
 
 const URL_API = process.env.WAVE_API_URL ?? 'https://api.wave.com/v1';
@@ -211,6 +212,9 @@ export async function verifierEtAppliquerSessionWave(sessionId: string, clientRe
         note: 'Paiement Wave vérifié côté serveur.',
       },
     });
+    // Points dépensés et code promo comptés maintenant, dans la transaction du
+    // paiement : avant l'encaissement, le compte de fidélité n'est pas touché.
+    await appliquerAvantagesPaiement(tx, paiement.orderId);
     await tx.cartItem.deleteMany({ where: { cart: { userId: paiement.order.customerId } } });
     return true;
   });

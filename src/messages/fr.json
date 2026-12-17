@@ -44,24 +44,10 @@
     "cgv": "Conditions de vente",
     "confidentialite": "Confidentialité",
     "livraison": "Livraison",
+    "remboursement": "Annulation et remboursement",
     "aide": "Aide",
-    "paiement": "Paiement par Wave ou Orange Money, avant la livraison."
-  },
-  "aVenir": {
-    "etiquette": "Bientôt",
-    "texte": "Cette page arrive avec la tâche {tache} du backlog.",
-    "jeCuisine": "Je cuisine…",
-    "compte": "Mon compte",
-    "panier": "Mon panier",
-    "recherche": "Recherche",
-    "devenirPartenaire": "Devenir partenaire",
-    "cgv": "Conditions de vente",
-    "confidentialite": "Confidentialité",
-    "livraison": "Livraison",
-    "aide": "Aide",
-    "produit": "Le produit",
-    "plat": "Le plat",
-    "inscriptionPartenaire": "Demande de partenariat"
+    "paiement": "Paiement par Wave ou Orange Money, avant la livraison.",
+    "partenaires": "Nos partenaires"
   },
   "accueil": {
     "salutation": "Dalal ak jàmm",
@@ -166,6 +152,16 @@
     "nombreAvis": "{nombre} avis",
     "noteSurCinq": "Note : {note} sur 5",
     "aucunAvis": "Aucun avis pour le moment.",
+    "avisTitreNouveau": "Donner mon avis",
+    "avisTitreModifier": "Modifier mon avis",
+    "avisNoteLegende": "Votre note",
+    "avisCommentaireLabel": "Votre commentaire (facultatif)",
+    "avisCommentaireAide": "{restant} caractères restants",
+    "avisEnvoyer": "Envoyer mon avis",
+    "avisEnvoiEnCours": "Envoi…",
+    "avisMerci": "Merci, votre avis est publié.",
+    "avisErreur": "Votre avis n’a pas pu être enregistré. Réessayez.",
+    "avisReserve": "Seuls les clients à qui ce produit a été livré peuvent laisser un avis.",
     "similaires": "Produits similaires",
     "indisponible": "Cette fiche produit n’a pas pu être chargée.",
     "reessayer": "Réessayer",
@@ -308,6 +304,48 @@
         }
       ]
     },
+    "remboursement": {
+      "titre": "Annulation et remboursement",
+      "intro": "Ce que vous pouvez annuler, ce que nous remboursons, et comment le demander.",
+      "miseAJour": "Politique v1, à relire par la responsable du service client. Les droits prévus par la loi applicable prévalent.",
+      "sections": [
+        {
+          "titre": "Annuler une commande",
+          "paragraphes": [
+            "Vous disposez de 10 minutes après le paiement pour annuler votre commande depuis son suivi. Passé ce délai, la préparation est lancée et la commande ne peut plus être annulée : contactez l’assistance, qui regardera ce qui est encore possible.",
+            "Une commande non payée s’annule toute seule au bout de 30 minutes : rien ne vous est prélevé et les produits retournent en stock."
+          ]
+        },
+        {
+          "titre": "Comment nous remboursons",
+          "paragraphes": [
+            "Tout remboursement est effectué sur le moyen de paiement d’origine, pour le montant payé : un paiement Wave est remboursé sur le numéro Wave qui a payé, un paiement Orange Money sur le numéro Orange Money. Nous ne remboursons ni en espèces, ni sur un autre numéro que celui du paiement.",
+            "Nous lançons le remboursement dès que la demande est validée. Le temps qu’il met à apparaître sur votre compte dépend ensuite de l’opérateur."
+          ]
+        },
+        {
+          "titre": "Produit manquant, abîmé ou non conforme",
+          "paragraphes": [
+            "Vérifiez votre commande à la livraison. Un produit manquant, abîmé, non conforme ou livré en quantité différente doit nous être signalé avec une photo dans les 30 minutes suivant la réception, par l’application ou par WhatsApp, avec votre numéro de commande.",
+            "Selon le cas, nous remplaçons le produit ou nous remboursons sa part du montant payé. Au-delà de ce délai, nous ne pouvons plus établir l’état du produit à la réception."
+          ]
+        },
+        {
+          "titre": "Produit indisponible au moment de la préparation",
+          "paragraphes": [
+            "Nous ne remplaçons jamais un produit par un autre sans votre accord. Si un produit manque lors de la préparation, nous vous contactons : vous choisissez un remplacement, ou nous retirons le produit de la commande et nous vous remboursons son montant.",
+            "Si le remplacement accepté coûte moins cher, nous vous remboursons la différence ; s’il coûte plus cher, rien ne vous est prélevé de plus sans votre accord."
+          ]
+        },
+        {
+          "titre": "Paiement débité sans commande confirmée",
+          "paragraphes": [
+            "Une commande n’entre en préparation qu’après confirmation du paiement par Wave ou Orange Money. Si votre compte a été débité sans que la commande apparaisse comme payée, envoyez-nous la référence de la transaction : nous faisons le rapprochement avec l’opérateur, puis nous validons la commande ou nous vous remboursons.",
+            "En cas de double paiement pour une même commande, le second paiement est remboursé en entier."
+          ]
+        }
+      ]
+    },
     "aide": {
       "titre": "Aide et questions fréquentes",
       "intro": "Les réponses aux questions les plus courantes sur les commandes Sen Marché.",
@@ -365,7 +403,14 @@
     "aucunProduit": "Ce partenaire n’a pas encore de produit disponible.",
     "annuaireTitre": "Nos partenaires",
     "annuaireIntro": "Découvrez les vendeuses, producteurs et groupements qui travaillent avec Sen Marché.",
-    "annuaireExplication": "Sen Marché travaille avec des vendeuses, producteurs et groupements locaux. Vous pouvez découvrir nos partenaires ici ; les fiches produit ne précisent pas quel partenaire fournit un article."
+    "annuaireExplication": "Sen Marché travaille avec des vendeuses, producteurs et groupements locaux. Vous pouvez découvrir nos partenaires ici ; les fiches produit ne précisent pas quel partenaire fournit un article.",
+    "voirTous": "Voir tous les partenaires",
+    "compteur": "{nombre} partenaires",
+    "aucun": "L’annuaire des partenaires sera publié prochainement.",
+    "pagination": "Pages de l’annuaire",
+    "pagePrecedente": "Page précédente",
+    "pageSuivante": "Page suivante",
+    "pageCourante": "Page {page} sur {total}"
   },
   "devenirPartenaire": {
     "surtitre": "Vendeuses, GIE, producteurs et boutiques",
@@ -429,6 +474,31 @@
         "reponse": "Non. Un agent terrain peut gérer la fiche et les produits avec toi. L’inscription en ligne est également prévue pour les partenaires qui souhaitent la faire eux-mêmes."
       }
     ]
+  },
+  "demandePartenaire": {
+    "titre": "Je veux vendre mes produits",
+    "intro": "Sen Marché achète les produits aux vendeuses des marchés, aux GIE, aux producteurs et aux boutiques, puis les revend et les livre à ses clients. Laissez vos informations : un agent vous rappelle pour voir ensemble ce que vous vendez.",
+    "suite": "Nous ne demandons ici ni numéro de paiement, ni papiers : tout se discute de vive voix, puis sur place. Vos coordonnées ne sont jamais montrées aux clients.",
+    "typeLabel": "Vous êtes",
+    "types": {
+      "VENDEUSE_MARCHE": "Vendeuse ou vendeur au marché",
+      "GIE": "GIE ou groupement",
+      "PRODUCTEUR": "Producteur, pêcheur, éleveur",
+      "BOUTIQUE": "Boutique"
+    },
+    "nomLabel": "Nom de la vendeuse, du GIE ou de la boutique",
+    "telephoneLabel": "Téléphone",
+    "telephoneAide": "9 chiffres, ou le numéro complet avec +221.",
+    "lieuLabel": "Marché, quartier ou siège (facultatif)",
+    "messageLabel": "Ce que vous vendez (facultatif)",
+    "consentement": "J’accepte d’être rappelé·e par Sen Marché au sujet de cette demande.",
+    "envoyer": "Envoyer ma demande",
+    "envoiEnCours": "Envoi…",
+    "merciTitre": "Demande enregistrée",
+    "merciTexte": "Un agent de Sen Marché vous rappellera à ce numéro.",
+    "dejaEnregistree": "Une demande est déjà enregistrée pour ce numéro : un agent vous rappellera.",
+    "erreurSaisie": "Vérifiez le nom, le téléphone et la case d’accord.",
+    "erreurServeur": "La demande n’a pas pu être enregistrée. Réessayez dans un moment."
   },
   "connexion": {
     "titre": "Créer un compte ou me connecter",
@@ -598,14 +668,20 @@
       "minimum": "Le minimum de commande de cette zone n’est pas atteint.",
       "configuration": "Ce moyen de paiement n’est pas encore configuré.",
       "indisponible": "Le paiement est momentanément indisponible. Réessaie dans quelques instants.",
-      "session-en-cours": "Une session de paiement est déjà ouverte. Termine-la ou attends son expiration avant de choisir un autre moyen de paiement."
+      "session-en-cours": "Une session de paiement est déjà ouverte. Termine-la ou attends son expiration avant de choisir un autre moyen de paiement.",
+      "points": "Ces points ne peuvent pas être utilisés sur cette commande.",
+      "code-promo": "Ce code promo n’est pas valable pour cette commande."
     },
     "moyenPaiement": "Moyen de paiement",
     "moyens": {
       "WAVE": "Wave",
       "ORANGE_MONEY": "Orange Money"
     },
-    "payerAvec": "Payer avec {moyen}"
+    "payerAvec": "Payer avec {moyen}",
+    "utiliserPoints": "Utiliser {points} Teranga Points ({reduction} de réduction)",
+    "reductionPoints": "Réduction fidélité",
+    "codePromo": "Code promo",
+    "codePromoPlaceholder": "Si vous en avez un"
   },
   "commande": {
     "numero": "Commande {number}",
@@ -677,7 +753,11 @@
     "profilRaccourci": "Mes informations",
     "deconnexion": "Me déconnecter",
     "deconnexionEnCours": "Déconnexion…",
-    "deconnexionErreur": "Impossible de te déconnecter. Réessaie."
+    "deconnexionErreur": "Impossible de te déconnecter. Réessaie.",
+    "emailFacultatif": "Adresse e-mail (facultatif)",
+    "emailPlaceholder": "nom@exemple.sn",
+    "emailExplication": "Vous vous connectez toujours avec votre téléphone. L’e-mail sert seulement à recevoir vos reçus, si vous en voulez.",
+    "emailPris": "Cette adresse est déjà utilisée par un autre compte."
   },
   "suiviCommande": {
     "titre": "Suivi de commande",
@@ -697,6 +777,536 @@
       "LIVREE": "Commande livrée",
       "ANNULEE": "Commande annulée",
       "REMBOURSEE": "Commande remboursée"
+    },
+    "reclamationDeposee": "Une réclamation est en cours sur cette commande. Notre équipe vous rappelle."
+  },
+  "annulation": {
+    "titre": "Annuler ma commande",
+    "explication": "Vous pouvez annuler pendant les dix minutes qui suivent le paiement. Le montant payé repart vers le moyen de paiement utilisé.",
+    "restant": "Il reste {minutes} min {secondes} s",
+    "bouton": "Annuler ma commande",
+    "confirmer": "Oui, annuler",
+    "renoncer": "Non, garder",
+    "enCours": "Annulation…",
+    "faiteTitre": "Commande annulée",
+    "faiteTexte": "Le remboursement est parti vers votre moyen de paiement.",
+    "faiteEnCours": "Le remboursement est en cours chez l’opérateur.",
+    "echec": "L’annulation n’a pas abouti. Contactez-nous par WhatsApp."
+  },
+  "admin": {
+    "titre": "Administration",
+    "navigationTitre": "Sections de l’administration",
+    "rappelRoles": "Vous ne voyez que les sections ouvertes à vos rôles.",
+    "sections": {
+      "tableauDeBord": "Tableau de bord",
+      "commandes": "Commandes",
+      "produits": "Produits",
+      "plats": "Plats",
+      "promotions": "Promotions",
+      "fidelite": "Fidélité",
+      "utilisateurs": "Utilisateurs",
+      "journal": "Journal",
+      "reclamations": "Réclamations"
+    },
+    "tableauDeBord": {
+      "sousTitre": "Les chiffres sont arrêtés à minuit (heure de Dakar).",
+      "jour": "Aujourd’hui",
+      "operations": "En cours",
+      "trenteJours": "30 derniers jours",
+      "caDuJour": "Encaissé aujourd’hui",
+      "commandesDuJour": "Commandes du jour",
+      "panierMoyen": "Panier moyen",
+      "clientsDuJour": "Clients servis aujourd’hui",
+      "aPreparer": "À préparer",
+      "enLivraison": "En livraison",
+      "livreesDuJour": "Livrées aujourd’hui",
+      "ruptures": "Produits publiés en rupture",
+      "caTrenteJours": "Encaissé sur 30 jours",
+      "remboursees": "Commandes remboursées",
+      "courbesAVenir": "Les courbes d’évolution arriveront avec la tâche 3.2 : la bibliothèque de graphiques n’est pas encore installée."
+    },
+    "commandes": {
+      "compteur": "{nombre} commandes",
+      "rechercheLabel": "Rechercher une commande",
+      "recherchePlaceholder": "Numéro ou téléphone",
+      "rechercher": "Rechercher",
+      "filtres": "Filtrer par statut",
+      "toutes": "Toutes",
+      "aucune": "Aucune commande ne correspond.",
+      "articles": "{nombre} articles",
+      "livreur": "Livreur : {nom}",
+      "pagination": "Pages de commandes",
+      "precedente": "Précédente",
+      "suivante": "Suivante",
+      "pageCourante": "Page {page} sur {total}"
+    },
+    "commande": {
+      "client": "Client",
+      "clientBloque": "Ce compte est bloqué.",
+      "livraison": "Livraison",
+      "code": "Code de remise :",
+      "articles": "Articles",
+      "sousTotal": "Sous-total",
+      "fraisLivraison": "Frais de livraison",
+      "remise": "Remise",
+      "points": "Points utilisés",
+      "total": "Total",
+      "paiements": "Paiements",
+      "aucunPaiement": "Aucun paiement enregistré.",
+      "remboursements": "Remboursements",
+      "historique": "Historique",
+      "actions": "Actions",
+      "fait": "C’est fait.",
+      "echec": "Refusé : {raison}",
+      "aucuneTransition": "Aucun changement de statut possible depuis cet état.",
+      "affecterLivreur": "Affecter un livreur",
+      "sansLivreur": "Aucun livreur",
+      "enregistrer": "Enregistrer",
+      "rembourser": "Rembourser la commande",
+      "remboursementAvertissement": "Le montant payé repart vers le moyen de paiement d’origine. L’opération ne s’annule pas.",
+      "motifPlaceholder": "Motif du remboursement",
+      "confirmerRemboursement": "Oui, rembourser",
+      "renoncer": "Renoncer",
+      "envoi": "Envoi…",
+      "dejaRembourse": "Cette commande a déjà été remboursée.",
+      "remplacementEnAttente": "Remplacement proposé : {produit} à {prix} — en attente de la réponse du client."
+    },
+    "remboursement": {
+      "statuts": {
+        "DEMANDE": "Demandé",
+        "ENVOYE": "Envoyé au prestataire",
+        "EN_COURS": "En cours chez l’opérateur",
+        "REUSSI": "Remboursé",
+        "ECHEC": "Échec"
+      }
+    },
+    "produit": {
+      "titreListe": "Produits",
+      "nouveau": "Nouveau produit",
+      "compteur": "{nombre} fiches",
+      "rechercheLabel": "Rechercher un produit",
+      "recherchePlaceholder": "Nom ou identifiant d’URL",
+      "filtrer": "Filtrer",
+      "filtreRupture": "En rupture seulement",
+      "aucun": "Aucune fiche ne correspond.",
+      "pagination": "Pages de produits",
+      "precedente": "Précédente",
+      "suivante": "Suivante",
+      "pageCourante": "Page {page} sur {total}",
+      "sousTitreEdition": "Modifier la fiche. Le prix public et la mise en ligne dépendent de votre rôle.",
+      "sousTitreCreation": "Une fiche neuve part en attente de validation.",
+      "nom": "Nom",
+      "nomWolof": "Nom en wolof",
+      "slug": "Identifiant d’URL",
+      "description": "Description",
+      "univers": "Univers",
+      "univers_MARCHE": "Marché",
+      "univers_BEAUTE": "Beauté",
+      "categorie": "Catégorie",
+      "choisir": "Choisir…",
+      "fournisseur": "Fournisseur",
+      "sansFournisseur": "Aucun fournisseur",
+      "fournisseurNonValide": "dossier non validé",
+      "prix": "Prix public (FCFA)",
+      "prixBarre": "Prix barré (FCFA)",
+      "prixAchat": "Prix d’achat (FCFA)",
+      "prixReserve": "Le prix public est fixé par un gestionnaire.",
+      "publicationReservee": "La mise en ligne est décidée par un gestionnaire.",
+      "unite": "Unité de vente",
+      "unitePlaceholder": "tas, kg, sachet, pièce…",
+      "poidsUnitaire": "Poids d’une unité (g)",
+      "stock": "Stock",
+      "stockCourt": "stock {nombre}",
+      "majStock": "Mettre à jour",
+      "publier": "Publier",
+      "depublier": "Retirer",
+      "actif": "Actif",
+      "local": "Produit local",
+      "misEnAvant": "Mis en avant",
+      "statut": "Statut",
+      "images": "Images",
+      "enregistrer": "Enregistrer",
+      "enregistrement": "Enregistrement…",
+      "enregistre": "Fiche enregistrée.",
+      "fait": "C’est fait.",
+      "statuts": {
+        "BROUILLON": "Brouillon",
+        "EN_ATTENTE_VALIDATION": "En attente de validation",
+        "PUBLIE": "Publié",
+        "REFUSE": "Refusé",
+        "ARCHIVE": "Archivé"
+      },
+      "erreurs": {
+        "invalid": "Vérifiez les champs : nom, identifiant d’URL, catégorie et unité de vente.",
+        "forbidden": "Votre rôle ne permet pas cette modification.",
+        "introuvable": "Cette fiche n’existe plus.",
+        "prix-manquant": "Une fiche publiée doit avoir un prix.",
+        "slug-pris": "Cet identifiant d’URL est déjà utilisé.",
+        "erreur": "L’enregistrement a échoué. Réessayez."
+      }
+    },
+    "plat": {
+      "titreListe": "Plats",
+      "nouveau": "Nouveau plat",
+      "rechercheLabel": "Rechercher un plat",
+      "recherchePlaceholder": "Nom ou identifiant d’URL",
+      "filtrer": "Filtrer",
+      "aucun": "Aucun plat ne correspond.",
+      "inactif": "inactif",
+      "minutesCourt": "{nombre} min",
+      "ingredientsCourt": "{nombre} ingrédients",
+      "sousTitreEdition": "Modifier le plat et ses ingrédients.",
+      "sousTitreCreation": "Un plat a besoin d’au moins un ingrédient.",
+      "nom": "Nom",
+      "nomWolof": "Nom en wolof",
+      "slug": "Identifiant d’URL",
+      "description": "Description",
+      "minutes": "Temps de préparation (min)",
+      "budget": "Budget",
+      "budgets": {
+        "economique": "Économique",
+        "moyen": "Moyen"
+      },
+      "tags": "Étiquettes (séparées par des virgules)",
+      "ingredients": "Ingrédients",
+      "ingredientsAide": "Quantité par personne : « Je cuisine… » la multiplie par le nombre de convives.",
+      "produit": "Produit",
+      "choisirProduit": "Choisir un produit…",
+      "quantite": "Quantité",
+      "unite": "Unité",
+      "unites": {
+        "g": "grammes",
+        "ml": "millilitres",
+        "piece": "pièces"
+      },
+      "facultatif": "Facultatif",
+      "retirer": "Retirer",
+      "ajouterIngredient": "Ajouter un ingrédient",
+      "actif": "Actif",
+      "enregistrer": "Enregistrer",
+      "enregistrement": "Enregistrement…",
+      "enregistre": "Plat enregistré.",
+      "erreurs": {
+        "invalid": "Vérifiez le nom, le temps de préparation et les ingrédients.",
+        "forbidden": "Votre rôle ne permet pas cette modification.",
+        "slug-pris": "Cet identifiant d’URL est déjà utilisé.",
+        "ingredient-double": "Un produit apparaît deux fois dans la liste.",
+        "produit-inconnu": "Un des produits choisis n’existe plus.",
+        "erreur": "L’enregistrement a échoué. Réessayez."
+      }
+    },
+    "utilisateurs": {
+      "titre": "Utilisateurs",
+      "compteur": "{nombre} comptes",
+      "rechercheLabel": "Rechercher un compte",
+      "recherchePlaceholder": "Téléphone ou nom",
+      "filtreRole": "Filtrer par rôle",
+      "tousRoles": "Tous les rôles",
+      "filtreBloques": "Comptes bloqués",
+      "filtrer": "Filtrer",
+      "aucun": "Aucun compte ne correspond.",
+      "pagination": "Pages de comptes",
+      "precedente": "Précédente",
+      "suivante": "Suivante",
+      "pageCourante": "Page {page} sur {total}",
+      "moi": "c’est vous",
+      "nonVerifie": "téléphone non vérifié",
+      "bloque": "bloqué",
+      "commandes": "{nombre} commandes",
+      "rolesDe": "Rôles de {nom}",
+      "enregistrerRoles": "Enregistrer les rôles",
+      "bloquer": "Bloquer",
+      "debloquer": "Débloquer",
+      "fait": "C’est fait.",
+      "roles": {
+        "CLIENT": "Client",
+        "VENDEUR": "Vendeur",
+        "AGENT": "Agent terrain",
+        "LIVREUR": "Livreur",
+        "GESTIONNAIRE": "Gestionnaire",
+        "ADMIN": "Administrateur",
+        "SUPER_ADMIN": "Super administrateur"
+      },
+      "erreurs": {
+        "invalid": "Sélection invalide.",
+        "forbidden": "Votre rôle ne permet pas cette opération.",
+        "introuvable": "Ce compte n’existe plus.",
+        "role-inconnu": "Rôle inconnu.",
+        "reserve-super-admin": "Seul un super administrateur peut toucher à ce rôle.",
+        "client-obligatoire": "Le rôle Client ne se retire pas.",
+        "auto-retrait": "Vous ne pouvez pas retirer vos propres droits de supervision.",
+        "auto-blocage": "Vous ne pouvez pas bloquer votre propre compte.",
+        "aucun-changement": "Aucun changement à enregistrer.",
+        "erreur": "L’opération a échoué. Réessayez.",
+        "telephone-pris": "Ce numéro a déjà un compte. Modifiez ses droits dans la liste ci-dessous.",
+        "email-pris": "Cette adresse e-mail est déjà utilisée par un autre compte."
+      },
+      "creerCompte": "Créer un compte",
+      "nouveauCompte": "Nouveau compte",
+      "sansMotDePasse": "Aucun mot de passe : la personne se connectera elle-même avec son numéro et un code reçu par SMS.",
+      "prenom": "Prénom",
+      "nomFacultatif": "Nom (facultatif)",
+      "telephone": "Téléphone",
+      "emailFacultatif": "E-mail (facultatif)",
+      "rolesDuCompte": "Droits de ce compte",
+      "clientObligatoire": "Le rôle Client reste toujours coché : tout le monde peut commander.",
+      "ouvrirLeCompte": "Ouvrir le compte",
+      "creation": "Création…",
+      "renoncer": "Renoncer",
+      "compteCree": "Compte créé. La personne peut se connecter avec son numéro."
+    },
+    "fidelite": {
+      "titre": "Fidélité",
+      "compteur": "{nombre} comptes de fidélité",
+      "baremeProvisoire": "Barème provisoire, en attente de confirmation : 1 point par {fcfa} FCFA dépensés, {points} points = {reduction} FCFA de réduction. Aucune page publique n’annonce ce taux.",
+      "aucun": "Aucun compte de fidélité pour l’instant.",
+      "bloque": "compte bloqué",
+      "commandes": "{nombre} commandes",
+      "solde": "{points} points",
+      "douzeMois": "{points} sur 12 mois",
+      "niveaux": {
+        "BRONZE": "Bronze",
+        "ARGENT": "Argent",
+        "OR": "Or",
+        "DIAMANT": "Diamant"
+      },
+      "offrir": "Offrir des points",
+      "pointsAOffrir": "Points à offrir",
+      "motif": "Motif",
+      "confirmer": "Offrir",
+      "renoncer": "Renoncer",
+      "envoi": "Envoi…",
+      "offert": "Points offerts.",
+      "pagination": "Pages du classement",
+      "precedente": "Précédente",
+      "suivante": "Suivante",
+      "pageCourante": "Page {page} sur {total}",
+      "erreurs": {
+        "invalid": "Vérifiez le nombre de points et le motif.",
+        "forbidden": "Votre rôle ne permet pas ce geste.",
+        "introuvable": "Ce compte n’existe plus.",
+        "erreur": "L’opération a échoué. Réessayez."
+      }
+    },
+    "promotions": {
+      "titre": "Promotions",
+      "sousTitre": "Codes promo et ventes flash.",
+      "nouveau": "Nouveau code",
+      "code": "Code",
+      "typeReduction": "Type de réduction",
+      "typePourcentage": "Pourcentage",
+      "typeMontant": "Montant fixe",
+      "valeurPourcentage": "Réduction (%)",
+      "valeurMontant": "Réduction (FCFA)",
+      "minimumCommande": "Commande minimum (FCFA)",
+      "maxUtilisations": "Utilisations maximum",
+      "sansLimite": "Sans limite",
+      "debut": "Début",
+      "fin": "Fin",
+      "creer": "Créer le code",
+      "creation": "Création…",
+      "cree": "Code créé.",
+      "codesExistants": "Codes existants",
+      "aucunCode": "Aucun code promo.",
+      "pourcentage": "−{valeur} %",
+      "montant": "−{valeur}",
+      "minimum": "dès {valeur}",
+      "niveau": "niveau {niveau}",
+      "cible": "code nominatif",
+      "utilisations": "{utilisees} / {maximum} utilisations",
+      "actif": "Actif",
+      "inactif": "Inactif",
+      "activer": "Activer",
+      "desactiver": "Désactiver",
+      "ventesFlash": "Ventes flash",
+      "aucuneVenteFlash": "Aucune vente flash programmée.",
+      "produitsEnVente": "{nombre} produits",
+      "ventesFlashLecture": "Les ventes flash se créent encore depuis le seed ; leur édition viendra avec la suite de la tâche 3.9.",
+      "erreurs": {
+        "invalid": "Vérifiez le code, la réduction et les dates.",
+        "forbidden": "Votre rôle ne permet pas cette opération.",
+        "code-pris": "Ce code existe déjà.",
+        "dates-incoherentes": "La date de fin doit suivre la date de début.",
+        "client-inconnu": "Le client visé n’existe pas.",
+        "erreur": "L’enregistrement a échoué. Réessayez."
+      }
+    },
+    "journal": {
+      "titre": "Journal d’activité",
+      "sousTitre": "Lecture seule : chaque ligne est écrite par l’action qui l’a provoquée.",
+      "filtreAction": "Filtrer par action",
+      "toutesActions": "Toutes les actions",
+      "filtrer": "Filtrer",
+      "aucune": "Aucune activité enregistrée.",
+      "pagination": "Pages du journal",
+      "precedente": "Précédente",
+      "suivante": "Suivante",
+      "pageCourante": "Page {page} sur {total}"
+    },
+    "reclamations": {
+      "titre": "Réclamations",
+      "sousTitre": "Déposées par les clients dans les trente minutes suivant la livraison.",
+      "aucune": "Aucune réclamation.",
+      "voirToutes": "Voir toutes les réclamations",
+      "voirOuvertes": "Voir seulement celles en cours",
+      "motifs": {
+        "MANQUANT": "Article manquant",
+        "ABIME": "Produit abîmé",
+        "NON_CONFORME": "Non conforme"
+      },
+      "statuts": {
+        "DEPOSEE": "Déposée",
+        "EN_EXAMEN": "En examen",
+        "ACCEPTEE": "Acceptée",
+        "REFUSEE": "Refusée"
+      },
+      "sansPhoto": "Aucune photo déposée (l’envoi de photos n’est pas encore en place).",
+      "photo": "Voir la photo",
+      "decision": "Décision",
+      "resolution": "Ce qui a été décidé",
+      "enregistrer": "Enregistrer",
+      "envoi": "Envoi…",
+      "enregistree": "Décision enregistrée.",
+      "voirCommande": "Ouvrir la commande",
+      "erreurs": {
+        "invalid": "Écrivez ce qui a été décidé.",
+        "forbidden": "Votre rôle ne permet pas cette décision.",
+        "introuvable": "Cette réclamation est déjà close.",
+        "erreur": "L’enregistrement a échoué. Réessayez."
+      }
+    },
+    "remplacement": {
+      "proposer": "Proposer un remplacement",
+      "produitPropose": "Produit de remplacement",
+      "prixPropose": "Prix unitaire proposé (FCFA)",
+      "motif": "Pourquoi le produit manque",
+      "envoyer": "Envoyer au client",
+      "envoi": "Envoi…",
+      "renoncer": "Renoncer",
+      "proposee": "Proposition envoyée. Le client a trente minutes pour répondre.",
+      "erreurs": {
+        "invalid": "Vérifiez le nom, le prix et le motif.",
+        "forbidden": "Votre rôle ne permet pas cette proposition.",
+        "introuvable": "Cette ligne n’existe plus.",
+        "etat": "La commande n’est plus au stade de la préparation.",
+        "deja-proposee": "Une proposition est déjà en attente sur cette ligne.",
+        "non-paye": "Aucun paiement réussi sur cette commande.",
+        "plus-cher": "Un remplacement ne peut pas coûter plus cher : la commande est déjà payée.",
+        "difference-non-remboursable": "Wave ne rembourse qu’en totalité : proposez le même prix, ou remboursez toute la commande.",
+        "produit-inconnu": "Ce produit n’existe pas au catalogue.",
+        "erreur": "L’envoi a échoué. Réessayez."
+      }
+    },
+    "photos": {
+      "titre": "Photos",
+      "explication": "Jusqu’à {max}. La première est la vignette du catalogue. Les photos sont réduites avant l’envoi : inutile de les préparer.",
+      "prendre": "Prendre une photo",
+      "choisir": "Choisir une photo",
+      "envoi": "Envoi de la photo…",
+      "ajoutees": "{nombre} photo(s) ajoutée(s).",
+      "apercu": "Aperçu de la photo {rang}",
+      "mettreEnPremier": "Mettre en premier",
+      "vignette": "Vignette",
+      "retirer": "Retirer",
+      "erreurs": {
+        "format": "Format non accepté. Utilisez une photo JPEG, PNG ou WebP.",
+        "trop-lourde": "Cette photo est trop lourde, même réduite.",
+        "forbidden": "Votre rôle ne permet pas d’envoyer des photos.",
+        "invalid": "Fichier illisible.",
+        "erreur": "L’envoi a échoué. Réessayez."
+      }
+    }
+  },
+  "fidelite": {
+    "titre": "Mes Teranga Points",
+    "solde": "Points disponibles",
+    "equivaut": "soit {montant} de réduction",
+    "niveau": "Niveau",
+    "douzeMois": "Points sur 12 mois",
+    "prochain": "Encore {points} points pour le niveau {niveau}",
+    "historique": "Historique",
+    "aucun": "Aucun point pour le moment. Vos points arrivent à la livraison de vos commandes.",
+    "niveaux": {
+      "BRONZE": "Bronze",
+      "ARGENT": "Argent",
+      "OR": "Or",
+      "DIAMANT": "Diamant"
+    },
+    "raisons": {
+      "COMMANDE": "Commande livrée",
+      "PREMIERE_COMMANDE": "Première commande",
+      "AVIS": "Avis déposé",
+      "PARRAINAGE": "Parrainage",
+      "ANNIVERSAIRE": "Anniversaire",
+      "UTILISATION": "Points utilisés",
+      "CADEAU_ADMIN": "Geste de Sen Marché"
+    }
+  },
+  "livreur": {
+    "titre": "Sen Marché · Livreur",
+    "mesLivraisons": "Mes livraisons",
+    "resume": "{restantes} à livrer · {livrees} livrées aujourd’hui",
+    "aucune": "Aucune livraison en cours.",
+    "appeler": "Appeler {nom}",
+    "itineraire": "Itinéraire",
+    "pasEncorePartie": "Cette commande n’est pas encore partie en livraison.",
+    "codeLabel": "Code à 4 chiffres donné par le client",
+    "confirmer": "Confirmer la remise",
+    "envoi": "Envoi…",
+    "confirmee": "Remise confirmée. Merci !",
+    "creneaux": {
+      "matin": "Matin",
+      "midi": "Midi",
+      "soir": "Soir"
+    },
+    "erreurs": {
+      "invalid": "Saisie incorrecte.",
+      "forbidden": "Vous n’êtes pas livreur.",
+      "introuvable": "Cette commande n’est pas dans votre tournée.",
+      "code": "Ce code ne correspond pas.",
+      "etat": "Cette commande n’est pas en cours de livraison."
+    }
+  },
+  "remplacement": {
+    "titre": "Un produit manque",
+    "indisponible": "{quantite} × {produit} n’est pas disponible.",
+    "propose": "À la place, nous vous proposons {produit} à {prix} (au lieu de {prixOrigine}).",
+    "tempsRestant": "Il vous reste {minutes} min {secondes} pour répondre.",
+    "sansReponse": "Sans réponse de votre part, l’article sera simplement retiré de votre commande.",
+    "accepter": "J’accepte le remplacement",
+    "refuser": "Non merci, retirez l’article",
+    "accepte": "Remplacement accepté. Merci !",
+    "refuse": "L’article a été retiré de votre commande.",
+    "erreurs": {
+      "invalid": "Réponse incorrecte.",
+      "non-connecte": "Connectez-vous pour répondre.",
+      "introuvable": "Cette proposition n’est plus en attente.",
+      "delai-depasse": "Le délai de réponse est écoulé ; l’article a été retiré.",
+      "erreur": "L’envoi a échoué. Réessayez."
+    }
+  },
+  "reclamation": {
+    "titre": "Un problème avec cette livraison ?",
+    "introduction": "Vous pouvez nous signaler un souci dans les trente minutes qui suivent la livraison.",
+    "tempsRestant": "Il vous reste {minutes} min {secondes}.",
+    "motif": "Que s’est-il passé ?",
+    "motifs": {
+      "MANQUANT": "Un article manque dans le sac",
+      "ABIME": "Un produit est abîmé",
+      "NON_CONFORME": "Ce n’est pas ce que j’avais commandé"
+    },
+    "commentaire": "Dites-nous en quelques mots",
+    "restantCaracteres": "{nombre} caractères restants",
+    "photosAVenir": "L’envoi de photos depuis cette page n’est pas encore disponible. Gardez-les sur votre téléphone : notre équipe vous rappelle pour les recevoir.",
+    "envoyer": "Envoyer ma réclamation",
+    "envoi": "Envoi…",
+    "deposee": "Votre réclamation est enregistrée. Notre équipe vous rappelle.",
+    "erreurs": {
+      "invalid": "Décrivez le problème en quelques mots (10 caractères au moins).",
+      "non-connecte": "Connectez-vous pour envoyer une réclamation.",
+      "introuvable": "Cette commande est introuvable.",
+      "delai": "Le délai de trente minutes est écoulé. Appelez-nous, nous regarderons quand même.",
+      "deja": "Une réclamation est déjà en cours sur cette commande."
     }
   }
 }

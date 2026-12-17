@@ -1,0 +1,12 @@
+-- Base jetable de `prisma migrate dev` et de `migrate diff --from-migrations`.
+--
+-- Prisma ne la CRÉE PAS lui-même dès lors qu'une `shadowDatabaseUrl` est fournie
+-- explicitement (c'est le cas dans prisma.config.ts) : il se contente d'en vider
+-- le schéma. Sans cette ligne, `pnpm db:migrate` échoue sur
+-- « Database `sen_marche_shadow` does not exist ». Vérifié le 17 déc. 2026.
+--
+-- Ce script ne s'exécute qu'au tout premier démarrage du conteneur, quand le
+-- volume est vide. Sur un volume déjà en place, créer la base à la main :
+--   docker exec senmarche-db psql -U senmarche -d postgres \
+--     -c 'CREATE DATABASE sen_marche_shadow OWNER senmarche;'
+CREATE DATABASE sen_marche_shadow OWNER senmarche;

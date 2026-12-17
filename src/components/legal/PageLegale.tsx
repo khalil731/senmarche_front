@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
-type PageJuridique = 'cgv' | 'confidentialite' | 'livraison' | 'aide';
+type PageJuridique = 'cgv' | 'confidentialite' | 'livraison' | 'remboursement' | 'aide';
 
 type Section = { titre: string; paragraphes: string[] };
 

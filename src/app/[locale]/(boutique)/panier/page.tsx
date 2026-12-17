@@ -8,6 +8,14 @@ export const instant = false;
 
 export default async function PagePanier() {
   const session = await auth.api.getSession({ headers: await headers() });
+  // Solde de fidélité lu côté serveur : le panier ne décide pas de ce qu'il
+  // peut déduire, il l'affiche (tâche 3.7).
+  const fidelite = session
+    ? await prisma.loyaltyAccount.findUnique({
+        where: { userId: session.user.id },
+        select: { balance: true },
+      })
+    : null;
   const adresses = session
     ? await prisma.address.findMany({
         where: { userId: session.user.id },
@@ -26,6 +34,7 @@ export default async function PagePanier() {
   return (
     <PanierClient
       compteId={session?.user.id ?? null}
+      soldePoints={fidelite?.balance ?? 0}
       adresses={adresses.map((adresse) => ({
         id: adresse.id,
         label: adresse.label,

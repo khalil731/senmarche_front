@@ -3,37 +3,23 @@ import { Prisma } from '@/generated/prisma/client';
 import { CHAMPS_VIGNETTE_PRODUIT, type ProduitVignette } from '@/features/catalog/vignette';
 import { publicProductWhere } from '@/features/catalog/visibility';
 import type { PlatVignette } from '@/features/catalog/accueil';
+import { LONGUEUR_MAX_REQUETE, termesRecherche } from '@/features/search/synonymes';
 import { prisma } from '@/lib/prisma';
 
 const LIMITE_SUGGESTIONS = 5;
 const LIMITE_CANDIDATS = 60;
 
-const SYNONYMES: Record<string, string[]> = {
-  ceeb: ['riz'],
-  thieb: ['riz'],
-  'ceeb jen': ['ceebu jën', 'riz'],
-  'tiebou dieune': ['ceebu jën', 'riz'],
-  thieboudienne: ['ceebu jën', 'riz'],
-  'riz au poisson': ['ceebu jën'],
-};
-
-function normaliser(texte: string): string {
-  return texte
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLocaleLowerCase('fr-SN')
-    .replace(/[’']/g, ' ')
-    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function termesRecherche(requete: string): string[] {
-  const terme = requete.trim().slice(0, 80);
-  const termes = [terme];
-  for (const synonyme of SYNONYMES[normaliser(terme)] ?? []) termes.push(synonyme);
-  return [...new Set(termes.filter((valeur) => valeur.length > 0))];
-}
+/**
+ * Score donné quand le terme apparaît tel quel dans le nom.
+ *
+ * Il doit dépasser toute ressemblance trigramme (qui plafonne à 1 mais reste
+ * en pratique sous 0,6 sur ces noms courts), sinon le bruit passe devant :
+ * « thiebou » ressemble à « Thiou » à 0,40 et à « Thiéré » à 0,36, alors que
+ * son synonyme « riz » n'atteint que 0,26 sur « Riz au poisson » — le plat
+ * cherché arrivait donc troisième. Une correspondance littérale est un signal
+ * plus sûr qu'une distance d'édition : elle passe devant.
+ */
+const SCORE_SOUS_CHAINE = 0.9;
 
 type Candidat = { id: string; score: number };
 export type SuggestionRecherche =
@@ -58,7 +44,13 @@ async function chercherCandidats(table: 'Product' | 'Dish', termes: string[]) {
     (terme) => Prisma.sql`GREATEST(
       similarity(public.search_unaccent(lower("name")), public.search_unaccent(lower(${terme}))),
       similarity(public.search_unaccent(lower("slug")), public.search_unaccent(lower(${terme}))),
-      similarity(public.search_unaccent(lower(coalesce("nameWo", ''))), public.search_unaccent(lower(${terme})))
+      similarity(public.search_unaccent(lower(coalesce("nameWo", ''))), public.search_unaccent(lower(${terme}))),
+      CASE
+        WHEN position(public.search_unaccent(lower(${terme})) in public.search_unaccent(lower("name"))) > 0
+          OR position(public.search_unaccent(lower(${terme})) in public.search_unaccent(lower(coalesce("nameWo", '')))) > 0
+        THEN ${Prisma.raw(SCORE_SOUS_CHAINE.toFixed(2))}::real
+        ELSE 0::real
+      END
     )`,
   );
 
@@ -78,7 +70,7 @@ export async function rechercher(
   requete: string,
   limite = LIMITE_SUGGESTIONS,
 ): Promise<ResultatsRecherche> {
-  const q = requete.trim().slice(0, 80);
+  const q = requete.trim().slice(0, LONGUEUR_MAX_REQUETE);
   if (q.length < 2) return { etat: 'disponible', produits: [], plats: [] };
 
   try {
@@ -135,7 +127,4 @@ export async function rechercher(
   }
 }
 
-export function libelleSynonyme(requete: string): string | null {
-  const synonymes = SYNONYMES[normaliser(requete.trim().slice(0, 80))];
-  return synonymes?.[0] ?? null;
-}
+export { libelleSynonyme, LONGUEUR_MAX_REQUETE, normaliser } from '@/features/search/synonymes';

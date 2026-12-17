@@ -3,32 +3,58 @@
 Ce fichier se place à la racine du repo. Il donne le contexte à Claude / Claude Code.
 
 ## Projet
-Sen Marché : PWA e-commerce 100 % sénégalaise (univers Marché alimentaire + univers Beauté), fonctionnalité phare « Je cuisine… » (plat sénégalais → liste d'ingrédients → panier), partenaires locaux (vendeuses des marchés, GIE) qui s'inscrivent en ligne pour vendre **en partenariat** avec l'app, conseiller teint par photo (teinte révélée après achat), paiement Wave / Orange Money uniquement, fidélité Teranga Points, carte SVG du Sénégal, dashboard admin multi-rôles.
-Lire d'abord : `docs/01_CAHIER_DES_CHARGES.md`, `docs/04_ARCHITECTURE_TECHNIQUE.md`, `docs/05_DESIGN_SYSTEM.md`.
+Sen Marché : PWA e-commerce 100 % sénégalaise (univers Marché alimentaire + univers Beauté), fonctionnalité phare « Je cuisine… » (plat sénégalais → liste d'ingrédients → panier), produits **achetés** à des vendeurs locaux puis revendus par Sen Marché, conseiller teint par photo (teinte révélée après achat), paiement Wave / Orange Money uniquement, fidélité Teranga Points, carte SVG du Sénégal, dashboard admin multi-rôles.
+Lire d'abord : `docs/10_DECISIONS_COMMANDITAIRE.md` (décisions du 16 déc. 2026 — **prime sur le reste**), `docs/01_CAHIER_DES_CHARGES.md`, `docs/04_ARCHITECTURE_TECHNIQUE.md`, `docs/05_DESIGN_SYSTEM.md`.
 
 ## Stack
-Next.js App Router + React + TypeScript strict · Tailwind + shadcn/ui · Motion + GSAP + Lottie · Prisma + PostgreSQL · Better Auth (OTP téléphone) · next-intl (fr, wo) · Zustand · TanStack Query · RHF + Zod · Serwist (PWA) · MapLibre · Recharts.
+Installé et utilisé : Next.js App Router + React 19 + TypeScript strict · Tailwind 4 (composants écrits à la main, **pas** de shadcn/ui) · Motion + animations CSS · Prisma + PostgreSQL · Better Auth (OTP téléphone) · next-intl (**fr, en** ; le wolof reste en audio) · Zustand · Zod · MapLibre · Vitest.
+Prévu mais pas encore installé : GSAP, Lottie, Recharts (toujours pas installé : les KPI du dashboard sont des chiffres, les courbes de la tâche 3.2 restent à faire), Serwist et Web Push (sprint 4), Playwright.
+Écarté le 16 déc. 2026 (tâche 0.4) : shadcn/ui et Radix (composants maison), TanStack Query et React Hook Form (retirés du `package.json`). Ne pas les réintroduire sans raison écrite ; un composant Radix isolé reste possible pour le dashboard.
+
+## Comptes et images (17 déc. 2026)
+- **On entre par le téléphone.** Inscription client = numéro + code SMS, rien d'autre ; l'e-mail est **facultatif** et ne sert qu'aux reçus, jamais à se connecter. Un compte sans e-mail déclaré porte une adresse technique `…@phone.senmarche.invalid` qui ne s'affiche jamais (`features/auth/email.ts`).
+- **Les comptes du personnel sont créés par l'administratrice** depuis `/admin/utilisateurs`, avec leurs droits. **Aucun mot de passe n'est créé ni transmis** : la personne se connecte par code SMS comme un client. `phoneVerified` ne passe à vrai qu'à cette première connexion.
+- **Le catalogue est saisi par l'admin** (ou un rôle à qui elle donne le droit). Un produit sans fournisseur est public dès qu'il est `PUBLIE` ; `publicProductWhere()` le prévoit.
+- **Photos** : envoyées depuis le dashboard, prises à l'appareil ou importées, réduites à 1600 px **dans le navigateur**, servies par `/api/media/<id>`. Les octets sont en base (`MediaAsset`) : **décision du 17 déc., § 8 du document 10** — pas de Cloudinary, pas de bucket, et on n'y revient pas sans raison écrite. Pour en changer un jour, ne toucher qu'à `features/media/image.ts`. Une tâche planifiée efface les images orphelines. Jamais de SVG, et le type est relu dans les octets côté serveur, pas cru sur parole.
 
 ## Règles impératives
 1. **Argent** : FCFA en `Int`, jamais de `Float`. Formatage via `formatFcfa()` (`1 500 FCFA`).
 2. **Paiement** : une commande passe `PAYEE` uniquement après vérification serveur (webhook signé + GET statut). Jamais sur le seul `success_url`. Idempotence par `providerRef`.
 3. **Pas de paiement à la livraison.**
-4. **Rôles** : `requireRole()` dans chaque Server Action et route API admin/vendeur/livreur.
-5. **Textes** : aucun texte en dur ; tout dans `src/messages/fr.json` et `wo.json`.
+4. **Rôles** : `requireRole()` dans chaque Server Action et route API admin/vendeur/livreur. Créé le 17 déc. (tâche 3.1) : `features/auth/roles.ts` porte les règles **pures** (`aLeRole()`, listes de rôles, **sans hiérarchie** : un `ADMIN` ne passe pas un contrôle `['LIVREUR']`), `features/auth/roles-serveur.ts` porte `verifierRole()` (pour une action : renvoie l'acteur) et `requireRole()` (pour une page : redirige ou `notFound()`). Les deux **relisent les rôles et `isBlocked` en base**, jamais depuis la session. Les sections du dashboard et leurs rôles vivent dans `features/admin/navigation.ts`, lue à la fois par la navigation et par la garde de chaque page. **Une seule exception à l'absence de hiérarchie** (17 déc.) : `SUPER_ADMIN` — le compte de la commanditaire — passe tous les contrôles, y compris l'espace livreur. Les données restent filtrées par propriétaire (`courierId`, `customerId`) : passer un contrôle de rôle n'a jamais donné accès aux données de quelqu'un d'autre.
+5. **Textes** : aucun texte en dur ; tout dans `src/messages/fr.json` et `en.json`, à parité stricte de clés *et* de variables `{…}` (vérifiée par `tests/messages.test.ts`).
 6. **Thème** : couleurs uniquement via les variables CSS de `styles/tokens.css` (`data-universe`, `data-gender`). Beauté = rose seulement si `gender = F`.
 7. **Accessibilité** : toute action = icône + texte ; boutons ≥ 48 px ; `SpeakButton` sur noms de produits/plats ; contraste AA.
 8. **Animations** : `transform`/`opacity` seulement ; respecter `prefers-reduced-motion` et `saveData`.
 9. **Responsive** : tester 360 px, 768 px, 1280 px, 1920 px.
 10. **Server Components par défaut** ; `"use client"` seulement si interaction.
-11. Validation Zod partagée front/back pour chaque formulaire.
+11. **Formulaires** : un schéma Zod par formulaire, partagé front/back (le composant refuse ce que l'action refuserait). Les formulaires sont écrits à la main (état React + Server Action), **pas** avec React Hook Form. Toute validation refaite côté serveur, sans exception.
 12. **Conseiller teint** : la photo ne quitte jamais le navigateur ; le nom/la référence de la teinte (`FoundationShade.shadeName`, `sku`, `id`) n'est JAMAIS envoyé au client avant le paiement vérifié (ni dans l'API, ni dans le HTML, ni dans les props) ; seul le serveur choisit la teinte.
-13. **Partenaires — partenariat, pas vente directe** : les vendeuses des marchés et les GIE s'inscrivent eux-mêmes en ligne (ou via un `AGENT`), mais **le client achète toujours à Sen Marché** (dépôt-vente, pas marketplace). Donc :
-    - `Product.price` (prix public) n'est écrit que par `GESTIONNAIRE`/`ADMIN` ; le partenaire ne renseigne que `Product.costPrice` (prix de cession). Le reversement se calcule sur `OrderItem.unitCostPrice`, figé à la commande.
-    - rien n'est public sans double condition : `Product.status = PUBLIE` **et** `Partner.status = VALIDE` — via le helper partagé `publicProductWhere()`, jamais réécrit à la main.
-    - aucune coordonnée de partenaire exposée au client (`phone`, `payoutPhone`, `contactName`) ; aucune coordonnée de client exposée au partenaire.
-    - dans l'espace `/vendeur` : `requireRole(['VENDEUR'])` **plus** filtrage par `partnerId` résolu côté serveur — jamais un `partnerId` venant du client.
-    - un partenaire peut ne pas avoir de compte ; l'agent agit pour lui. Toute commande est découpée en `PartnerOrder`.
-14. Commits conventionnels (`feat:`, `fix:`…), une PR par tâche du backlog (`docs/03_SPRINTS.md`).
+13. **Fournisseurs — achat ferme** (décisions 5.1, 5.2 et 5.6 du 16 déc. 2026 ; remplace le dépôt-vente du § 4 bis) : Sen Marché **achète** les produits aux vendeurs locaux et les revend pour son compte. Plus de reversement après vente, plus d'auto-inscription de partenaires. Donc :
+    - `Product.price` (prix public) n'est écrit que par `GESTIONNAIRE`/`ADMIN` ; `Product.costPrice` est le **prix d'achat**, saisi par l'admin ou l'`AGENT`, jamais par le fournisseur. `OrderItem.unitCostPrice` reste figé à la commande : c'est la marge réelle de la vente.
+    - rien n'est public sans double condition : `Product.status = PUBLIE` **et** `Partner.status = VALIDE` — via le helper partagé `publicProductWhere()`, jamais réécrit à la main. Cette règle ne bouge pas : un fournisseur écarté ne vend plus, même sur des fiches déjà publiées.
+    - aucune coordonnée de fournisseur exposée au client (`phone`, `payoutPhone`, `contactName`) ; aucune coordonnée de client exposée à un fournisseur. Liste blanche `PARTENAIRE_CHAMPS_PUBLICS`.
+    - **gelé jusqu'à décision** : auto-inscription en ligne, file d'instruction, espace `/vendeur`, modération des produits proposés, reversements (`Payout`), notifications aux partenaires. Ne rien écrire là-dessus, ne rien supprimer non plus : voir § 2 de `docs/10_DECISIONS_COMMANDITAIRE.md`.
+    - si l'espace `/vendeur` est un jour rouvert : `requireRole(['VENDEUR'])` **plus** filtrage par `partnerId` résolu côté serveur — jamais un `partnerId` venant du client.
+14. **Règles de commande actées** (document de cadrage du 16 déc. 2026) — elles priment sur le cahier des charges :
+    - **aucun minimum de commande** (`DeliveryZone.minOrder = 0`) ;
+    - **bêta à Dakar uniquement** ; les autres régions affichent « Bientôt disponible » (`Region.availability`) ;
+    - le client peut **annuler dans les 10 minutes** suivant le paiement ;
+    - **aucun remplacement de produit sans son accord explicite** ;
+    - **réclamation avec photos dans les 30 minutes** suivant la livraison ;
+    - tout remboursement part vers le **moyen de paiement d'origine**, pour le montant payé ;
+    - **ne jamais inventer** un délai de remboursement, un barème de fidélité, une garantie ou un engagement de service : ce qui n'est pas tranché ne s'écrit pas dans une page publique (§ 6 du document 10).
+15. Commits conventionnels (`feat:`, `fix:`…), une PR par tâche du backlog (`docs/03_SPRINTS.md`).
+
+## Chaîne vérifiée le 17 déc. 2026
+Premier passage réel de `pnpm lint && pnpm typecheck && pnpm test` + `pnpm build` : **tout passe** (279 tests, 23 fichiers). Les onze migrations s'appliquent et `prisma migrate diff` ne voit **aucun écart** avec `schema.prisma`. Sept pièges relevés ce jour-là, à ne pas réintroduire :
+- **`src/proxy.ts`, jamais à la racine.** Le proxy next-intl doit être à côté du dossier `app` : comme `app` vit dans `src/`, le fichier aussi. À la racine, Next ne le charge pas du tout et `/` renvoie **404** au lieu de rediriger vers `/fr` — sans aucun avertissement au build.
+- **Pas de `export const runtime` dans une route**, incompatible avec `cacheComponents: true` (le build échoue). Node est déjà le runtime par défaut : il n'y a rien à déclarer.
+- **Le `Link` de `@/i18n/navigation` n'accepte pas `params`** tant que `routing` n'a pas de table `pathnames`. Pour une route dynamique, écrire un gabarit : ``href={`/admin/commandes/${id}`}``.
+- **`prisma migrate dev` efface les données dès qu'il voit une dérive**, même quand son message ressemble à une simple suggestion (« You may use prisma migrate reset »). Sur la base Docker en ordre, il ne fait rien de tel : vérifié le 17 déc., il répond « Already in sync » et les 64 produits sont toujours là. Mais avant de le lancer sur une base qui porte des données, prendre un `pg_dump`, et pour simplement regarder l'état se contenter de `prisma migrate status` et `prisma migrate diff`, qui ne touchent à rien. Pour recoller l'historique après coup : `prisma migrate resolve --applied <migration>`.
+- **La base jetable n'est créée par personne d'autre que `prisma/init/02-base-jetable.sql`.** Dès qu'une `shadowDatabaseUrl` est fournie explicitement — c'est le cas ici — Prisma ne crée pas `sen_marche_shadow`, il se contente d'en vider le schéma, et `docker-compose.yml` ne crée que `sen_marche`. Sans ce script, `pnpm db:migrate` échoue d'entrée. Les scripts d'init ne tournent qu'au premier démarrage du conteneur : sur un volume déjà en place, créer la base à la main.
+- **`SHADOW_DATABASE_URL` doit exister** : `prisma.config.ts` la lit avec `env()`, sans valeur par défaut, donc si elle manque **toutes** les commandes prisma échouent au chargement du fichier de config — y compris celles qui n'ont aucun besoin d'une base jetable.
+- **`--skip-seed` n'existe plus** sur Prisma 7 : `pnpm db:reset` était cassé, il est redevenu `prisma migrate reset --force` (le seed est déclaré dans `prisma.config.ts`, il part tout seul).
 
 ## Commandes
 ```
@@ -37,6 +63,13 @@ pnpm db:migrate     # prisma migrate dev
 pnpm db:seed        # seed depuis data/*.json
 pnpm lint && pnpm typecheck && pnpm test
 ```
+
+## Dépôt (17 déc. 2026)
+`git@github.com:khalil731/senmarche_front.git`, branche `main`. Le back est `senmarche_back`, **vide des deux côtés** à ce jour.
+
+L'authentification passe par **SSH** (`~/.ssh/nafia_github`, déjà chargée dans l'agent) : `ssh -T git@github.com` répond « Hi khalil731! ». **Aucun jeton n'est stocké dans le dépôt, et il ne doit jamais y en avoir** — ni dans un fichier, ni dans l'URL d'un dépôt distant, où il finirait dans `.git/config` et dans l'historique des commandes. Si un jeton est nécessaire un jour (Actions, CI), il va dans les secrets GitHub ou dans un gestionnaire d'identifiants hors du dépôt, jamais ici.
+
+Le dossier de travail a vécu sans `.git` du 15 au 17 déc. : ce travail est entré en **un seul commit** posé sur la pointe de `main`, pas en histoire parallèle. La branche `import-local-17dec` garde l'import d'origine, elle peut être supprimée une fois `main` poussée.
 
 ## Comment me demander une tâche
 « Implémente la tâche 1.6 du fichier SPRINTS (Je cuisine…). Respecte CLAUDE.md. »

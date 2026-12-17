@@ -1,17 +1,26 @@
 import { Star } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { FormulaireAvis } from '@/components/shop/FormulaireAvis';
+import { depotAutorise, type EtatDepotAvis } from '@/features/catalog/avis';
+import type { MonAvis } from '@/features/catalog/avis-lecture';
 import type { FicheProduit } from '@/features/catalog/fiche';
 
 /** Avis publiés, présentés sans exposer l'identité ou les coordonnées des clients. */
 export async function AvisProduit({
+  produitId,
   noteMoyenne,
   nombreAvis,
   avis,
+  etatDepot,
+  monAvis,
 }: {
+  produitId: string;
   noteMoyenne: number;
   nombreAvis: number;
   avis: FicheProduit['reviews'];
+  etatDepot: EtatDepotAvis;
+  monAvis: MonAvis;
 }) {
   const [t, locale] = await Promise.all([getTranslations('produit'), getLocale()]);
   const noteFormatee = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
@@ -84,6 +93,20 @@ export async function AvisProduit({
       ) : (
         <p className="mt-4 text-muted-foreground">{t('aucunAvis')}</p>
       )}
+
+      {depotAutorise(etatDepot) ? (
+        <FormulaireAvis
+          produitId={produitId}
+          noteInitiale={monAvis?.rating ?? null}
+          commentaireInitial={monAvis?.comment ?? null}
+          modification={etatDepot === 'modifiable'}
+        />
+      ) : null}
+      {etatDepot === 'non-achete' ? (
+        <p className="mt-6 rounded-card bg-soft p-4 text-sm text-muted-foreground">
+          {t('avisReserve')}
+        </p>
+      ) : null}
     </section>
   );
 }
