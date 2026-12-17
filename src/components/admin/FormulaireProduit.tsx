@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 
 import { useTranslations } from 'next-intl';
 
-import { ChampsPhotos } from '@/components/admin/ChampsPhotos';
+import { ChampsPhotos } from '@/components/media/ChampsPhotos';
 
 import { enregistrerProduit } from '@/features/admin/produits-action';
 import { IMAGES_MAX, STATUTS_PRODUIT, UNIVERS, droitsProduit } from '@/features/admin/produit';

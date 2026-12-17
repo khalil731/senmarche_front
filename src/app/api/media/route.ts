@@ -1,19 +1,32 @@
+import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 
 import { ROLES_CATALOGUE } from '@/features/auth/roles';
 import { verifierRole } from '@/features/auth/roles-serveur';
+import { accesReclamation } from '@/features/commandes/reclamation-serveur';
 import {
+  ENVOIS_RECLAMATION_MAX_PAR_JOUR,
   TAILLE_MAX_OCTETS,
   typeImageAccepte,
   urlMedia,
 } from '@/features/media/image';
+import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
 /**
- * Envoi d'une photo depuis le dashboard (tâches 3.4 et 3.5).
+ * Envoi d'une photo (tâches 3.4, 3.5 et 3.21).
  *
- * Réservé aux comptes qui tiennent le catalogue. Deux vérifications que le
- * navigateur ne peut pas faire à notre place :
+ * Deux appelants, deux droits, deux portées :
+ *
+ *  - le **dashboard** envoie des photos de catalogue. Réservé aux comptes qui
+ *    tiennent le catalogue ; l'image est `PUBLIC` ;
+ *  - un **client** joint des photos à une réclamation. Il n'a aucun rôle : ce
+ *    qui l'autorise, c'est sa commande — livrée, à lui, dans la fenêtre de
+ *    trente minutes, sans réclamation déjà ouverte. L'image est `RECLAMATION`
+ *    et ne sera servie qu'à lui et au dashboard.
+ *
+ * Dans les deux cas, deux vérifications que le navigateur ne peut pas faire à
+ * notre place :
  *
  *  - le type est relu **dans les octets**, pas seulement dans l'en-tête que le
  *    client annonce : on reconnaît JPEG, PNG et WebP à leur signature. Un
@@ -21,14 +34,16 @@ import { prisma } from '@/lib/prisma';
  *  - la taille est mesurée après lecture, pas crue sur parole.
  */
 export async function POST(request: Request) {
-  const role = await verifierRole(ROLES_CATALOGUE);
-  if (!role.autorise) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
-
   let formulaire: FormData;
   try {
     formulaire = await request.formData();
   } catch {
     return NextResponse.json({ error: 'invalid' }, { status: 400 });
+  }
+
+  const autorisation = await autoriser(formulaire);
+  if (!autorisation.ok) {
+    return NextResponse.json({ error: autorisation.erreur }, { status: autorisation.statut });
   }
 
   const fichier = formulaire.get('fichier');
@@ -55,13 +70,61 @@ export async function POST(request: Request) {
       mimeType: type,
       bytes: octets,
       byteSize: octets.byteLength,
+      scope: autorisation.scope,
       alt: typeof alt === 'string' && alt.trim() ? alt.trim().slice(0, 160) : null,
-      createdById: role.acteur.id,
+      createdById: autorisation.auteurId,
     },
     select: { id: true },
   });
 
   return NextResponse.json({ url: urlMedia(media.id) }, { status: 201 });
+}
+
+type Autorisation =
+  | { ok: true; scope: 'PUBLIC' | 'RECLAMATION'; auteurId: string }
+  | { ok: false; erreur: string; statut: number };
+
+/** Qui envoie, et à quel titre. */
+async function autoriser(formulaire: FormData): Promise<Autorisation> {
+  if (formulaire.get('usage') !== 'reclamation') {
+    const role = await verifierRole(ROLES_CATALOGUE);
+    if (!role.autorise) return { ok: false, erreur: 'forbidden', statut: 403 };
+    return { ok: true, scope: 'PUBLIC', auteurId: role.acteur.id };
+  }
+
+  const orderId = formulaire.get('orderId');
+  if (typeof orderId !== 'string' || !orderId || orderId.length > 64) {
+    return { ok: false, erreur: 'invalid', statut: 400 };
+  }
+
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) return { ok: false, erreur: 'non-connecte', statut: 401 };
+
+  const acces = await accesReclamation(session.user.id, orderId);
+  if (!acces.ouvert) {
+    // `introuvable` et `deja` répondent 403 : la commande n'est pas la sienne,
+    // ou elle a déjà sa réclamation. Le client n'a pas à savoir laquelle.
+    return {
+      ok: false,
+      erreur: acces.raison === 'delai' ? 'delai' : 'forbidden',
+      statut: 403,
+    };
+  }
+
+  // Plafond quotidien : la fenêtre de trente minutes ne suffit pas à elle
+  // seule à empêcher d'y verser des centaines d'images.
+  const envoyeesAujourdhui = await prisma.mediaAsset.count({
+    where: {
+      createdById: session.user.id,
+      scope: 'RECLAMATION',
+      createdAt: { gte: new Date(Date.now() - 24 * 3_600_000) },
+    },
+  });
+  if (envoyeesAujourdhui >= ENVOIS_RECLAMATION_MAX_PAR_JOUR) {
+    return { ok: false, erreur: 'trop-de-photos', statut: 429 };
+  }
+
+  return { ok: true, scope: 'RECLAMATION', auteurId: session.user.id };
 }
 
 /** Type réel d'après la signature du fichier, ou `null` si on ne reconnaît pas. */

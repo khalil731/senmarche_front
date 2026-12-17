@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+import {
+  PHOTOS_MAX_PAR_RECLAMATION,
+  photoReclamationSchema,
+} from '@/features/media/image';
+
 /**
  * Règles de la réclamation après livraison (tâche 3.21, décision 3.6).
  *
@@ -18,10 +23,10 @@ export const reclamationSchema = z.object({
   orderId: z.string().min(1).max(64),
   kind: z.enum(MOTIFS_RECLAMATION),
   comment: z.string().trim().min(10).max(LONGUEUR_MAX_COMMENTAIRE),
-  // Les photos arrivent sous forme d'URL : tant que l'hébergement d'images
-  // n'est pas en place (tâche 3.4), la liste reste vide et le gestionnaire
-  // rappelle le client. Le champ existe pour ne pas avoir à migrer ensuite.
-  photos: z.array(z.string().url().max(500)).max(5).default([]),
+  // Les photos ont été envoyées avant l'envoi du formulaire et ne sont ici
+  // que des adresses `/api/media/<id>` : rien d'extérieur n'est accepté, et
+  // l'action revérifie en base que chacune appartient bien à ce client.
+  photos: z.array(photoReclamationSchema).max(PHOTOS_MAX_PAR_RECLAMATION).default([]),
 });
 
 export function fenetreReclamation(

@@ -82,17 +82,32 @@ enum RefundStatus {
  * téléphone. Le jour où un hébergeur est ouvert, `MediaAsset` reste le
  * registre et `url` pointe ailleurs : rien à migrer côté produits.
  */
+/// Qui a le droit de voir les octets d'une image (tâche 3.21).
+///
+/// Une photo de produit est faite pour être vue : elle est `PUBLIC`, servie à
+/// qui demande son adresse, et mise en cache pour un an. Une photo de
+/// réclamation ne l'est pas : le client y photographie son sac de courses, sa
+/// cuisine, parfois sa porte d'entrée. Une adresse « que personne ne devine »
+/// n'est pas une protection — elle passe dans l'historique du navigateur, dans
+/// un copier-coller, dans une capture d'écran du dashboard. D'où une portée
+/// inscrite sur l'image elle-même, et relue à chaque lecture des octets.
+enum MediaScope {
+  PUBLIC // photo de catalogue : visible de tous
+  RECLAMATION // photo déposée par un client : lui et le dashboard, personne d'autre
+}
+
 model MediaAsset {
-  id          String   @id @default(cuid())
+  id          String     @id @default(cuid())
   mimeType    String
   bytes       Bytes
   byteSize    Int
   width       Int?
   height      Int?
   alt         String?
+  scope       MediaScope @default(PUBLIC)
   createdById String?
-  createdBy   User?    @relation("MediaAuthor", fields: [createdById], references: [id])
-  createdAt   DateTime @default(now())
+  createdBy   User?      @relation("MediaAuthor", fields: [createdById], references: [id])
+  createdAt   DateTime   @default(now())
 
   @@index([createdAt])
 }

@@ -17,7 +17,22 @@ import { COTE_MAX_PIXELS, TAILLE_MAX_OCTETS, typeImageAccepte } from '@/features
 
 export type ResultatEnvoi = { ok: true; url: string } | { ok: false; raison: string };
 
-export async function televerserImage(fichier: File): Promise<ResultatEnvoi> {
+/**
+ * Contexte de l'envoi.
+ *
+ * Sans options, c'est une photo de catalogue envoyée depuis le dashboard. Avec
+ * `usage: 'reclamation'`, c'est un client qui joint une photo à la réclamation
+ * d'une de ses commandes (tâche 3.21) : le numéro de commande part avec le
+ * fichier, parce que c'est lui — et non un rôle — qui ouvre le droit d'envoi.
+ * Le serveur le revérifie de toute façon ; ce n'est pas le navigateur qui
+ * décide de la portée de l'image.
+ */
+export type OptionsEnvoi = { usage: 'reclamation'; orderId: string };
+
+export async function televerserImage(
+  fichier: File,
+  options?: OptionsEnvoi,
+): Promise<ResultatEnvoi> {
   if (!fichier.type.startsWith('image/')) return { ok: false, raison: 'format' };
 
   let aEnvoyer: Blob = fichier;
@@ -34,6 +49,10 @@ export async function televerserImage(fichier: File): Promise<ResultatEnvoi> {
 
   const corps = new FormData();
   corps.append('fichier', aEnvoyer, nomFichier(fichier, aEnvoyer.type));
+  if (options) {
+    corps.append('usage', options.usage);
+    corps.append('orderId', options.orderId);
+  }
 
   const reponse = await fetch('/api/media', { method: 'POST', body: corps });
   if (!reponse.ok) {

@@ -59,16 +59,22 @@ export default async function PageReclamationsAdmin({
               {reclamation.photos.length === 0 ? (
                 <p className="mt-2 text-xs text-muted-foreground">{t('sansPhoto')}</p>
               ) : (
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {reclamation.photos.map((photo) => (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {reclamation.photos.map((photo, rang) => (
                     <li key={photo}>
-                      <a
-                        href={photo}
-                        rel="noreferrer"
-                        target="_blank"
-                        className="text-sm underline"
-                      >
-                        {t('photo')}
+                      {/* Ouvrir en grand reste utile : un sachet percé se voit
+                          mal dans une vignette de 96 px. */}
+                      <a href={photo} rel="noreferrer" target="_blank">
+                        {/* Balise native : ces photos ne passent pas par
+                            l'optimiseur, qui ne saurait pas les lire — elles
+                            ne sont servies qu'aux comptes autorisés. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={photo}
+                          alt={t('photo', { rang: rang + 1 })}
+                          loading="lazy"
+                          className="size-24 rounded-card border border-border object-cover"
+                        />
                       </a>
                     </li>
                   ))}

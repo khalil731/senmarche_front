@@ -8,10 +8,13 @@ import {
   estEmailTechnique,
 } from '@/features/auth/email';
 import {
+  ENVOIS_RECLAMATION_MAX_PAR_JOUR,
   IMAGES_MAX_PAR_PRODUIT,
+  PHOTOS_MAX_PAR_RECLAMATION,
   TAILLE_MAX_OCTETS,
   estImageStockee,
   imageProduitSchema,
+  photoReclamationSchema,
   typeImageAccepte,
   urlMedia,
 } from '@/features/media/image';
@@ -78,5 +81,33 @@ describe('images du catalogue', () => {
   it('garde des limites raisonnables pour un téléphone à Dakar', () => {
     expect(IMAGES_MAX_PAR_PRODUIT).toBe(6);
     expect(TAILLE_MAX_OCTETS).toBe(2 * 1024 * 1024);
+  });
+});
+
+describe('photos de réclamation', () => {
+  const stockee = urlMedia('ckv9z1a2b3c4d5e6f7g8h9i0');
+
+  it('accepte une photo que nous servons nous-mêmes', () => {
+    expect(photoReclamationSchema.safeParse(stockee).success).toBe(true);
+  });
+
+  it('n’accepte aucune adresse extérieure, contrairement à une fiche produit', () => {
+    const exterieure = 'https://images.exemple.sn/sac.jpg';
+    expect(photoReclamationSchema.safeParse(exterieure).success).toBe(false);
+    expect(imageProduitSchema.safeParse(exterieure).success).toBe(true);
+  });
+
+  it('refuse un chemin qui ressemble au nôtre sans en être', () => {
+    expect(photoReclamationSchema.safeParse('/api/media/../../etc/passwd').success).toBe(false);
+    expect(photoReclamationSchema.safeParse('/api/media/').success).toBe(false);
+    expect(photoReclamationSchema.safeParse('/uploads/sac.jpg').success).toBe(false);
+    expect(photoReclamationSchema.safeParse('').success).toBe(false);
+  });
+
+  it('plafonne ce qu’une réclamation et un compte peuvent envoyer', () => {
+    expect(PHOTOS_MAX_PAR_RECLAMATION).toBe(3);
+    // Le plafond quotidien laisse de la marge sur la limite par réclamation :
+    // il ferme la porte au stockage gratuit, il ne gêne pas un client.
+    expect(ENVOIS_RECLAMATION_MAX_PAR_JOUR).toBeGreaterThan(PHOTOS_MAX_PAR_RECLAMATION);
   });
 });
