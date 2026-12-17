@@ -64,5 +64,12 @@ pnpm db:seed        # seed depuis data/*.json
 pnpm lint && pnpm typecheck && pnpm test
 ```
 
+## Dépôt (17 déc. 2026)
+`git@github.com:khalil731/senmarche_front.git`, branche `main`. Le back est `senmarche_back`, **vide des deux côtés** à ce jour.
+
+L'authentification passe par **SSH** (`~/.ssh/nafia_github`, déjà chargée dans l'agent) : `ssh -T git@github.com` répond « Hi khalil731! ». **Aucun jeton n'est stocké dans le dépôt, et il ne doit jamais y en avoir** — ni dans un fichier, ni dans l'URL d'un dépôt distant, où il finirait dans `.git/config` et dans l'historique des commandes. Si un jeton est nécessaire un jour (Actions, CI), il va dans les secrets GitHub ou dans un gestionnaire d'identifiants hors du dépôt, jamais ici.
+
+Le dossier de travail a vécu sans `.git` du 15 au 17 déc. : ce travail est entré en **un seul commit** posé sur la pointe de `main`, pas en histoire parallèle. La branche `import-local-17dec` garde l'import d'origine, elle peut être supprimée une fois `main` poussée.
+
 ## Comment me demander une tâche
 « Implémente la tâche 1.6 du fichier SPRINTS (Je cuisine…). Respecte CLAUDE.md. »
