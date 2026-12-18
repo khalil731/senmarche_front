@@ -1,0 +1,211 @@
+/* Notifications temporaires (toasts) et fenêtres de confirmation.
+   Haut-centre sur téléphone (au-dessus de tout, loin du pouce et de la
+   barre basse), haut-droite à partir de la tablette. */
+
+@layer components {
+  .toasts {
+    position: fixed;
+    z-index: 130;
+    top: max(12px, env(safe-area-inset-top));
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    gap: 10px;
+    width: min(420px, calc(100vw - 24px));
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .toasts {
+      left: auto;
+      right: 20px;
+      translate: none;
+      top: 20px;
+    }
+  }
+  .toast {
+    --ton: var(--baobab);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    overflow: hidden;
+    padding: 14px 12px 16px 14px;
+    border-radius: 20px;
+    background: var(--nuit);
+    color: white;
+    box-shadow:
+      0 18px 50px -12px rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    pointer-events: auto;
+  }
+  .toast[data-ton='erreur'] {
+    --ton: var(--piment);
+  }
+  .toast[data-ton='info'] {
+    --ton: var(--primary);
+  }
+  .toast-icone {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: var(--ton);
+    color: white;
+  }
+  .toast[data-ton='succes'] .toast-icone {
+    background: var(--soleil);
+    color: var(--nuit);
+  }
+  .toast-fermer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: -4px -2px 0 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+  }
+  .toast-barre {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--soleil);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .toast[data-ton='erreur'] .toast-barre {
+    background: var(--piment);
+  }
+
+  /* Fenêtre de confirmation */
+  .confirmation-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: var(--soft);
+    color: var(--primary);
+  }
+  .confirmation-icone[data-danger] {
+    background: color-mix(in oklab, var(--piment) 14%, transparent);
+    color: var(--piment);
+  }
+}
+
+@keyframes retour-entree {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes retour-barre {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes retour-dialogue {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) {
+    .toast {
+      animation: retour-entree 320ms var(--ease-out) both;
+    }
+    .toast-barre {
+      animation: retour-barre var(--duree-toast, 4.8s) linear both;
+    }
+    .toast:hover .toast-barre {
+      animation-play-state: paused;
+    }
+    dialog.event[open] {
+      animation: retour-dialogue 300ms var(--ease-out) both;
+    }
+  }
+}
+
+/* ---------- Écran « Paiement confirmé » (18 déc. 2026) ----------
+   Visible et immobile par défaut ; l'éclat et les confettis ne s'ajoutent
+   que si le mouvement est permis. transform/opacity seulement. */
+@layer components {
+  .confirmation-pastille {
+    background: color-mix(in oklab, var(--color-primary) 14%, transparent);
+    color: var(--color-primary);
+  }
+  .confirmation-commande[data-etat='attente'] .confirmation-pastille {
+    background: color-mix(in oklab, var(--color-soleil) 22%, transparent);
+    color: var(--color-foreground);
+  }
+  .confirmation-commande[data-etat='annulee'] .confirmation-pastille {
+    background: color-mix(in oklab, var(--color-piment) 14%, transparent);
+    color: var(--color-piment);
+  }
+  .confettis {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .confettis > span {
+    position: absolute;
+    top: -12px;
+    left: calc(6% + var(--rang) * 6.5%);
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--color-primary);
+  }
+  .confettis > span:nth-child(3n + 1) { background: var(--color-soleil); }
+  .confettis > span:nth-child(3n + 2) { background: var(--color-vert-vif); }
+  .confettis > span:nth-child(4n) { width: 10px; height: 10px; border-radius: 50%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) {
+    .confirmation-commande[data-etat='payee'] .confirmation-pastille {
+      animation: conf-pastille 700ms var(--ease-out) both;
+    }
+    .confettis {
+      opacity: 1;
+    }
+    .confettis > span {
+      opacity: 0;
+      animation: conf-chute 2.4s var(--ease-out) calc(200ms + var(--rang) * 70ms) 1 both;
+    }
+  }
+}
+
+@keyframes conf-pastille {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes conf-chute {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(340px) rotate(calc(200deg + var(--rang) * 37deg)); opacity: 0; }
+}

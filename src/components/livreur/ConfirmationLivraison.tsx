@@ -20,10 +20,12 @@ export function ConfirmationLivraison({ orderId }: { orderId: string }) {
   const [code, setCode] = useState('');
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
+  const [erreur, setErreur] = useState(false);
 
   async function confirmer() {
     setEnCours(true);
     setMessage('');
+    setErreur(false);
     try {
       const reponse = await confirmerLivraison({ orderId, code });
       if (reponse.success) {
@@ -31,8 +33,10 @@ export function ConfirmationLivraison({ orderId }: { orderId: string }) {
         router.refresh();
         return;
       }
+      setErreur(true);
       setMessage(t(`erreurs.${reponse.reason}`));
     } catch {
+      setErreur(true);
       setMessage(t('erreurs.invalid'));
     } finally {
       setEnCours(false);
@@ -54,7 +58,8 @@ export function ConfirmationLivraison({ orderId }: { orderId: string }) {
           onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 4))}
           className="touch-48 w-28 rounded-pill border border-border bg-background px-4 text-center font-display text-xl tracking-[0.3em] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
-        <button data-confirmer=""
+        {/* Pas de fenêtre de confirmation : le code saisi est déjà la confirmation. */}
+        <button
           type="button"
           disabled={enCours || code.length !== 4}
           onClick={() => void confirmer()}
@@ -63,9 +68,14 @@ export function ConfirmationLivraison({ orderId }: { orderId: string }) {
           {enCours ? t('envoi') : t('confirmer')}
         </button>
       </div>
-      <p role="status" aria-live="polite" className="mt-2 text-sm font-semibold">
-        {message}
-      </p>
+      {message ? (
+        <p
+          role={erreur ? 'alert' : 'status'}
+          className={`mt-2 text-sm font-semibold ${erreur ? 'text-piment' : 'text-primary'}`}
+        >
+          {message}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import '../styles/tokens.css';
 @import '../styles/animations.css';
+@import '../styles/accueil.css';
+@import '../styles/retours.css';
 
 body {
   background: var(--background);
@@ -50,6 +52,14 @@ select option {
   select,
   select::picker(select) {
     appearance: base-select;
+  }
+  /* La flèche native s'ajouterait à celle dessinée en fond : une seule suffit. */
+  select::picker-icon {
+    display: none;
+  }
+  select {
+    display: inline-flex;
+    align-items: center;
   }
   select::picker(select) {
     margin-block: 0.35rem;
@@ -1025,5 +1035,24 @@ li.carteCompte:hover {
   @keyframes apparition-etape {
     from { opacity: 0; transform: translateX(-8px); }
     to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* Filtres du catalogue : volet replié sur téléphone, toujours ouvert dès la
+   tablette (::details-content là où il existe, sinon <FormulaireFiltres />
+   ouvre le volet en JS). */
+.filtres-plus > summary {
+  list-style: none;
+}
+.filtres-plus > summary::-webkit-details-marker {
+  display: none;
+}
+@media (min-width: 768px) {
+  .filtres-plus > summary {
+    display: none;
+  }
+  .filtres-plus::details-content {
+    content-visibility: visible;
+    height: auto;
   }
 }

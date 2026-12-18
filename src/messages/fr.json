@@ -83,7 +83,114 @@
     "reboursHeures": "h",
     "reboursMinutes": "min",
     "reboursSecondes": "s",
-    "mascotteAlt": "Lëk, un lièvre de conte sénégalais avec un panier de marché."
+    "mascotteAlt": "Lëk, un lièvre de conte sénégalais avec un panier de marché.",
+    "hero": {
+      "badge": "Bêta · livraison à Dakar",
+      "avantMots": "Du marché à ta porte :",
+      "mots": {
+        "m1": "riz parfumé",
+        "m2": "poisson frais",
+        "m3": "légumes du jour",
+        "m4": "épices",
+        "m5": "bissap"
+      },
+      "phraseComplete": "Du marché à ta porte : riz, poisson, légumes, épices et bissap.",
+      "preuvePaiement": "Wave · Orange Money",
+      "preuveLivraison": "Livré à Dakar",
+      "preuveLocal": "Produits de nos marchés",
+      "pastilleCuisine": "Ta liste de courses en un clic",
+      "pastillePaiement": "Paiement vérifié avant préparation",
+      "visuelAlt": "Une vendeuse du marché tenant une corbeille de fruits et légumes."
+    },
+    "defile": {
+      "titre": "Ce que Sen Marché t'apporte",
+      "local": "Produits de nos marchés",
+      "dakar": "Livraison à Dakar",
+      "paiement": "Paiement Wave ou Orange Money",
+      "minimum": "Aucun minimum de commande",
+      "annulation": "Annulation possible 10 min après le paiement",
+      "reclamation": "Réclamation avec photo sous 30 min",
+      "teranga": "Teranga Points à chaque livraison",
+      "cuisine": "Je cuisine… : la liste d'ingrédients en un clic"
+    },
+    "chiffres": {
+      "titre": "Sen Marché en chiffres",
+      "produits": "produits au marché",
+      "plats": "plats sénégalais",
+      "regions": "régions sur la carte",
+      "minimum": "FCFA de minimum de commande"
+    },
+    "rayons": {
+      "titre": "Les rayons",
+      "description": "Tout ce qu'il faut pour la cuisine de chez nous, et un peu plus.",
+      "nombre": "{n, plural, =0 {Bientôt disponible} one {# produit} other {# produits}}"
+    },
+    "cuisine": {
+      "surtitre": "Notre spécialité",
+      "titre": "Dis-nous ce que tu cuisines, on fait la liste.",
+      "texte": "Choisis un plat et le nombre de personnes : Sen Marché calcule les quantités, tu coches ce que tu as déjà, et tout le reste part au panier.",
+      "ingredients": "Les ingrédients du {plat}",
+      "duree": "Prêt en {minutes} min",
+      "action": "Préparer ce plat",
+      "tousLesPlats": "Voir tous les plats",
+      "ajoute": "ajouté"
+    },
+    "etapes": {
+      "titre": "Comment ça marche ?",
+      "description": "Quatre étapes, de ton téléphone à ta cuisine.",
+      "e1t": "Choisis tes produits",
+      "e1d": "Parcours le marché, ou pars d'un plat avec « Je cuisine… ».",
+      "e2t": "Paie en toute sécurité",
+      "e2d": "Wave ou Orange Money. Ta commande est confirmée dès que le paiement est vérifié.",
+      "e3t": "On prépare et on livre",
+      "e3d": "Suis ta commande étape par étape, jusqu'à ta porte à Dakar.",
+      "e4t": "Cumule des Teranga Points",
+      "e4d": "Chaque livraison te rapporte des points, à échanger contre une réduction."
+    },
+    "engagements": {
+      "titre": "Nos engagements",
+      "description": "Ce qui est garanti, noir sur blanc.",
+      "a1t": "10 minutes pour changer d'avis",
+      "a1d": "Tu peux annuler ta commande dans les 10 minutes qui suivent le paiement.",
+      "a2t": "Aucun remplacement sans ton accord",
+      "a2d": "Si un produit manque, on te demande avant de le remplacer.",
+      "a3t": "Réclamation avec photo",
+      "a3d": "Un produit abîmé ? Signale-le avec une photo dans les 30 minutes après la livraison.",
+      "a4t": "Remboursé sur ton moyen de paiement",
+      "a4d": "Un remboursement repart toujours vers le moyen de paiement d'origine, pour le montant payé.",
+      "lien": "Lire les conditions de remboursement"
+    },
+    "teranga": {
+      "badge": "Fidélité",
+      "titre": "Teranga Points",
+      "texte": "Chaque livraison te rapporte des points. Échange-les contre une réduction sur ton prochain panier, et parraine tes proches.",
+      "action": "Voir mes points"
+    },
+    "livraison": {
+      "titre": "On commence par Dakar",
+      "texte": "La bêta livre Dakar. Les autres régions arrivent : elles s'affichent « Bientôt disponible ».",
+      "disponible": "Disponible",
+      "bientot": "Bientôt",
+      "action": "Zones et frais de livraison"
+    },
+    "faq": {
+      "titre": "Questions fréquentes",
+      "q1": "Comment je paie ?",
+      "r1": "Par Wave ou Orange Money, directement dans l'application. Il n'y a pas de paiement à la livraison.",
+      "q2": "Où livrez-vous ?",
+      "r2": "Pendant la bêta, à Dakar uniquement. Les autres régions arrivent bientôt.",
+      "q3": "Y a-t-il un minimum de commande ?",
+      "r3": "Non, aucun minimum de commande.",
+      "q4": "Je peux annuler ma commande ?",
+      "r4": "Oui, dans les 10 minutes qui suivent le paiement, depuis le suivi de ta commande. Tu es remboursé sur ton moyen de paiement d'origine.",
+      "q5": "Et si un produit arrive abîmé ?",
+      "r5": "Envoie une réclamation avec photo dans les 30 minutes après la livraison, depuis le suivi de ta commande.",
+      "lien": "Toute l'aide"
+    },
+    "final": {
+      "titre": "Ton marché t'attend.",
+      "texte": "Ouvre le marché, ou dis-nous ce que tu cuisines ce soir."
+    }
   },
   "recherche": {
     "titreVide": "Chercher sur Sen Marché",
@@ -131,7 +238,8 @@
     "aucunResultat": "Aucun produit ne correspond à ces filtres. Élargis le prix ou enlève un filtre.",
     "catalogueAVenir": "Ce rayon n'a pas encore de produits. Il se remplit à mesure que le catalogue est saisi.",
     "indisponible": "Le catalogue n'a pas pu être chargé. Vérifie ta connexion.",
-    "gieLabel": "Produits de GIE"
+    "gieLabel": "Produits de GIE",
+    "plusDeFiltres": "Prix et filtres"
   },
   "produit": {
     "marche": "Marché",
@@ -155,13 +263,13 @@
     "aucunAvis": "Aucun avis pour le moment.",
     "avisTitreNouveau": "Donner mon avis",
     "avisTitreModifier": "Modifier mon avis",
-    "avisNoteLegende": "Votre note",
-    "avisCommentaireLabel": "Votre commentaire (facultatif)",
+    "avisNoteLegende": "Ta note",
+    "avisCommentaireLabel": "Ton commentaire (facultatif)",
     "avisCommentaireAide": "{restant} caractères restants",
     "avisEnvoyer": "Envoyer mon avis",
     "avisEnvoiEnCours": "Envoi…",
-    "avisMerci": "Merci, votre avis est publié.",
-    "avisErreur": "Votre avis n’a pas pu être enregistré. Réessayez.",
+    "avisMerci": "Merci, ton avis est publié.",
+    "avisErreur": "Ton avis n’a pas pu être enregistré. Réessaie.",
     "avisReserve": "Seuls les clients à qui ce produit a été livré peuvent laisser un avis.",
     "similaires": "Produits similaires",
     "indisponible": "Cette fiche produit n’a pas pu être chargée.",
@@ -627,7 +735,9 @@
       "lat": "L’épingle doit être posée au Sénégal, et les deux champs remplis.",
       "lng": "La longitude doit être comprise entre -17,8 et -11,2."
     },
-    "aucuneIntro": "Ajoute ton domicile ou ton bureau : tu le choisiras en un geste au moment de payer."
+    "aucuneIntro": "Ajoute ton domicile ou ton bureau : tu le choisiras en un geste au moment de payer.",
+    "enregistree": "Adresse enregistrée.",
+    "regionBientot": "{nom} · bientôt"
   },
   "panier": {
     "titre": "Mon panier",
@@ -678,13 +788,15 @@
     "moyenPaiement": "Moyen de paiement",
     "moyens": {
       "WAVE": "Wave",
-      "ORANGE_MONEY": "Orange Money"
+      "ORANGE_MONEY": "Orange Money",
+      "DEMO": "Démo (gratuit)"
     },
     "payerAvec": "Payer avec {moyen}",
     "utiliserPoints": "Utiliser {points} Teranga Points ({reduction} de réduction)",
     "reductionPoints": "Réduction fidélité",
     "codePromo": "Code promo",
-    "codePromoPlaceholder": "Si vous en avez un"
+    "codePromoPlaceholder": "Si tu en as un",
+    "demoInfo": "Mode démonstration de la préproduction : la commande est marquée payée sans aucun prélèvement, pour tester le suivi, l’annulation et la réclamation."
   },
   "commande": {
     "numero": "Commande {number}",
@@ -703,6 +815,14 @@
     "annulee": {
       "titre": "Commande annulée",
       "texte": "La session de paiement a échoué ou a expiré. Les articles réservés ont été remis en stock."
+    },
+    "continuer": "Continuer mes courses",
+    "suite": {
+      "titre": "Et maintenant ?",
+      "preparation": "Nous préparons tes articles au marché.",
+      "livraison": "Un livreur t’apporte la commande, sur le créneau choisi.",
+      "code": "Donne au livreur le code à 4 chiffres affiché dans le suivi : c’est ta preuve de remise.",
+      "annulation": "Tu peux encore annuler pendant les dix minutes qui suivent le paiement, depuis le suivi."
     }
   },
   "profil": {
@@ -759,7 +879,7 @@
     "deconnexionErreur": "Impossible de te déconnecter. Réessaie.",
     "emailFacultatif": "Adresse e-mail (facultatif)",
     "emailPlaceholder": "nom@exemple.sn",
-    "emailExplication": "Vous vous connectez toujours avec votre téléphone. L’e-mail sert seulement à recevoir vos reçus, si vous en voulez.",
+    "emailExplication": "Tu te connectes toujours avec ton téléphone. L’e-mail sert seulement à recevoir tes reçus, si tu en veux.",
     "emailPris": "Cette adresse est déjà utilisée par un autre compte.",
     "chiffreCommandes": "Commandes",
     "chiffreAdresses": "Adresses",
@@ -789,18 +909,18 @@
       "ANNULEE": "Commande annulée",
       "REMBOURSEE": "Commande remboursée"
     },
-    "reclamationDeposee": "Une réclamation est en cours sur cette commande. Notre équipe vous rappelle."
+    "reclamationDeposee": "Une réclamation est en cours sur cette commande. Notre équipe te rappelle."
   },
   "annulation": {
     "titre": "Annuler ma commande",
-    "explication": "Vous pouvez annuler pendant les dix minutes qui suivent le paiement. Le montant payé repart vers le moyen de paiement utilisé.",
+    "explication": "Tu peux annuler pendant les dix minutes qui suivent le paiement. Le montant payé repart vers le moyen de paiement utilisé.",
     "restant": "Il reste {minutes} min {secondes} s",
     "bouton": "Annuler ma commande",
     "confirmer": "Oui, annuler",
     "renoncer": "Non, garder",
     "enCours": "Annulation…",
     "faiteTitre": "Commande annulée",
-    "faiteTexte": "Le remboursement est parti vers votre moyen de paiement.",
+    "faiteTexte": "Le remboursement est parti vers ton moyen de paiement.",
     "faiteEnCours": "Le remboursement est en cours chez l’opérateur.",
     "echec": "L’annulation n’a pas abouti. Contactez-nous par WhatsApp."
   },
@@ -1244,7 +1364,7 @@
     "douzeMois": "Points sur 12 mois",
     "prochain": "Encore {points} points pour le niveau {niveau}",
     "historique": "Historique",
-    "aucun": "Aucun point pour le moment. Vos points arrivent à la livraison de vos commandes.",
+    "aucun": "Aucun point pour le moment. Tes points arrivent à la livraison de tes commandes.",
     "niveaux": {
       "BRONZE": "Bronze",
       "ARGENT": "Argent",
@@ -1261,12 +1381,12 @@
       "CADEAU_ADMIN": "Geste de Sen Marché"
     },
     "gagner": "Gagner des points",
-    "bareme": "Chaque tranche de {achat} FCFA d’achats hors livraison rapporte 1 point. Échangez {points} points contre {montant} FCFA. Votre premier avis sur chaque produit livré rapporte {avis} points.",
-    "partager": "Partagez votre code. Vous recevrez {bonus} points à la première livraison de chaque filleul.",
-    "saisir": "Vous avez reçu un code ? Saisissez-le avant votre première livraison. Ce choix est définitif.",
+    "bareme": "Chaque tranche de {achat} FCFA d’achats hors livraison rapporte 1 point. Échange {points} points contre {montant} FCFA. Ton premier avis sur chaque produit livré rapporte {avis} points.",
+    "partager": "Partage ton code. Tu recevras {bonus} points à la première livraison de chaque filleul.",
+    "saisir": "Tu as reçu un code ? Saisis-le avant ta première livraison. Ce choix est définitif.",
     "valider": "Enregistrer mon parrain",
-    "refus": "Code incorrect ou parrainage indisponible. Vérifiez le code et réessayez.",
-    "enregistre": "Votre parrain est enregistré."
+    "refus": "Code incorrect ou parrainage indisponible. Vérifie le code et réessaie.",
+    "enregistre": "Ton parrain est enregistré."
   },
   "livreur": {
     "titre": "Sen Marché · Livreur",
@@ -1296,52 +1416,52 @@
   "remplacement": {
     "titre": "Un produit manque",
     "indisponible": "{quantite} × {produit} n’est pas disponible.",
-    "propose": "À la place, nous vous proposons {produit} à {prix} (au lieu de {prixOrigine}).",
-    "tempsRestant": "Il vous reste {minutes} min {secondes} pour répondre.",
-    "sansReponse": "Sans réponse de votre part, l’article sera simplement retiré de votre commande.",
+    "propose": "À la place, nous te proposons {produit} à {prix} (au lieu de {prixOrigine}).",
+    "tempsRestant": "Il te reste {minutes} min {secondes} s pour répondre.",
+    "sansReponse": "Sans réponse de ta part, l’article sera simplement retiré de ta commande.",
     "accepter": "J’accepte le remplacement",
-    "refuser": "Non merci, retirez l’article",
+    "refuser": "Non merci, retire l’article",
     "accepte": "Remplacement accepté. Merci !",
-    "refuse": "L’article a été retiré de votre commande.",
+    "refuse": "L’article a été retiré de ta commande.",
     "erreurs": {
       "invalid": "Réponse incorrecte.",
-      "non-connecte": "Connectez-vous pour répondre.",
+      "non-connecte": "Connecte-toi pour répondre.",
       "introuvable": "Cette proposition n’est plus en attente.",
       "delai-depasse": "Le délai de réponse est écoulé ; l’article a été retiré.",
-      "erreur": "L’envoi a échoué. Réessayez."
+      "erreur": "L’envoi a échoué. Réessaie."
     }
   },
   "reclamation": {
     "titre": "Un problème avec cette livraison ?",
-    "introduction": "Vous pouvez nous signaler un souci dans les trente minutes qui suivent la livraison.",
-    "tempsRestant": "Il vous reste {minutes} min {secondes}.",
+    "introduction": "Tu peux nous signaler un souci dans les trente minutes qui suivent la livraison.",
+    "tempsRestant": "Il te reste {minutes} min {secondes} s.",
     "motif": "Que s’est-il passé ?",
     "motifs": {
       "MANQUANT": "Un article manque dans le sac",
       "ABIME": "Un produit est abîmé",
       "NON_CONFORME": "Ce n’est pas ce que j’avais commandé"
     },
-    "commentaire": "Dites-nous en quelques mots",
+    "commentaire": "Dis-nous en quelques mots",
     "restantCaracteres": "{nombre} caractères restants",
     "envoyer": "Envoyer ma réclamation",
     "envoi": "Envoi…",
-    "deposee": "Votre réclamation est enregistrée. Notre équipe vous rappelle.",
+    "deposee": "Ta réclamation est enregistrée. Notre équipe te rappelle.",
     "erreurs": {
-      "invalid": "Décrivez le problème en quelques mots (10 caractères au moins).",
-      "non-connecte": "Connectez-vous pour envoyer une réclamation.",
+      "invalid": "Décris le problème en quelques mots (10 caractères au moins).",
+      "non-connecte": "Connecte-toi pour envoyer une réclamation.",
       "introuvable": "Cette commande est introuvable.",
-      "delai": "Le délai de trente minutes est écoulé. Appelez-nous, nous regarderons quand même.",
+      "delai": "Le délai de trente minutes est écoulé. Appelle-nous, nous regarderons quand même.",
       "deja": "Une réclamation est déjà en cours sur cette commande.",
-      "photos": "Une des photos n’a pas pu être jointe. Retirez-la et renvoyez-la."
+      "photos": "Une des photos n’a pas pu être jointe. Retire-la et renvoie-la."
     },
-    "photos": "Les photos que vous avez envoyées",
+    "photos": "Les photos que tu as envoyées",
     "apercuEnvoye": "Photo envoyée {rang}"
   },
   "photos": {
     "titre": "Photos",
     "explication": {
       "catalogue": "Jusqu’à {max}. La première est la vignette du catalogue. Les photos sont réduites avant l’envoi : inutile de les préparer.",
-      "reclamation": "Jusqu’à {max}, prises maintenant ou choisies dans votre galerie. Elles sont réduites avant l’envoi et ne sont vues que par notre équipe."
+      "reclamation": "Jusqu’à {max}, prises maintenant ou choisies dans ta galerie. Elles sont réduites avant l’envoi et ne sont vues que par notre équipe."
     },
     "prendre": "Prendre une photo",
     "choisir": "Choisir une photo",
@@ -1352,14 +1472,14 @@
     "vignette": "Vignette",
     "retirer": "Retirer",
     "erreurs": {
-      "format": "Format non accepté. Utilisez une photo JPEG, PNG ou WebP.",
+      "format": "Format non accepté. Utilise une photo JPEG, PNG ou WebP.",
       "trop-lourde": "Cette photo est trop lourde, même réduite.",
-      "forbidden": "Vous ne pouvez pas envoyer de photo ici.",
+      "forbidden": "Tu ne peux pas envoyer de photo ici.",
       "invalid": "Fichier illisible.",
-      "non-connecte": "Connectez-vous pour envoyer une photo.",
+      "non-connecte": "Connecte-toi pour envoyer une photo.",
       "delai": "Le délai de trente minutes est écoulé.",
-      "trop-de-photos": "Vous avez envoyé beaucoup de photos aujourd’hui. Appelez-nous.",
-      "erreur": "L’envoi a échoué. Réessayez."
+      "trop-de-photos": "Tu as envoyé beaucoup de photos aujourd’hui. Appelle-nous.",
+      "erreur": "L’envoi a échoué. Réessaie."
     }
   },
   "tarifs": {
@@ -1387,5 +1507,41 @@
     "meilleurJour": "Meilleur jour : {date}, {montant}",
     "aucuneVente": "Aucune vente encaissée sur cette période.",
     "aucuneVenteRegion": "Aucune région n’a encore de vente sur cette période."
+  },
+  "session": {
+    "monCompte": "Mon compte",
+    "monEspace": "Mon espace",
+    "notifications": "Annonces et événements",
+    "fermer": "Fermer",
+    "bienvenue": "Bienvenue {nom}",
+    "bienvenueSansNom": "Bienvenue",
+    "titreProfil": "Profil attribué · {profil}",
+    "titreAdmin": "Pilotage des commandes",
+    "titreLivreur": "Ta tournée",
+    "titreCatalogue": "Ton catalogue",
+    "titreClient": "Le marché du jour",
+    "droits": "Tes droits · {droits}",
+    "texteClient": "Retrouve les produits de saison et prépare ton panier.",
+    "texteEquipe": "Retrouve tes activités et tes outils dans ton espace.",
+    "continuer": "Continuer",
+    "evenements": "Tous mes événements",
+    "connexionTitre": "Connexion réussie",
+    "connexionTexte": "Bienvenue {nom}, ravi de te revoir sur Sen Marché.",
+    "connexionTexteSansNom": "Bienvenue sur Sen Marché.",
+    "deconnexionTitre": "Déconnexion réussie",
+    "deconnexionTexte": "À bientôt sur Sen Marché !",
+    "erreurTitre": "Attention",
+    "infoTitre": "Information",
+    "succesTitre": "C'est fait"
+  },
+  "confirmation": {
+    "titre": "Confirmer cette action ?",
+    "defaut": "Vérifie avant de valider : le changement est pris en compte tout de suite.",
+    "annuler": "Annuler",
+    "confirmer": "Confirmer",
+    "deconnexionTitre": "Te déconnecter ?",
+    "deconnexion": "Tu devras saisir à nouveau ton numéro et un code pour revenir sur ton compte.",
+    "deconnexionBouton": "Me déconnecter",
+    "titreAction": "« {action} » ?"
   }
 }

@@ -50,6 +50,7 @@ enum PaymentProvider {
   WAVE
   ORANGE_MONEY
   AGREGATEUR
+  DEMO // préproduction uniquement (PAIEMENT_DEMO=1) : aucun argent ne circule
 }
 
 enum PaymentStatus {

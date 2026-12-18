@@ -11,11 +11,14 @@ async function autorise(action: boolean) {
   if (process.env.NODE_ENV !== 'development' || process.env.SENMARCHE_DEMO !== '1') return false;
   const db = new URL(process.env.DATABASE_URL!);
   const h = await headers();
+  const hote = h.get('host') ?? '';
+  // Poste de développement uniquement : localhost ou 127.0.0.1, quel que soit le port.
+  const hoteLocal = /^(localhost|127\.0\.0\.1):\d{2,5}$/.test(hote);
   return (
     db.host === 'localhost:5433' &&
     db.pathname === '/sen_marche' &&
-    h.get('host') === 'localhost:3000' &&
-    (!action || h.get('origin') === 'http://localhost:3000')
+    hoteLocal &&
+    (!action || h.get('origin') === `http://${hote}`)
   );
 }
 

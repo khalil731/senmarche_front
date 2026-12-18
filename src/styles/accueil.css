@@ -1,0 +1,457 @@
+/* SEN MARCHÉ — page d'accueil (refonte du 18 déc. 2026)
+
+   Mêmes règles que styles/animations.css :
+   - seules `transform` et `opacity` bougent (règle n° 8) ;
+   - les animations sont AJOUTÉES sous `prefers-reduced-motion: no-preference`
+     et hors économie de données. Sans elles, tout est visible et immobile ;
+   - l'apparition au défilement passe par `animation-timeline: view()` :
+     aucun JavaScript, et un navigateur qui ne la connaît pas affiche
+     simplement le contenu. Rien n'est jamais caché en attendant un script. */
+
+@property --compte {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+
+/* Couche « components » : les utilitaires Tailwind (hidden, sm:…) gardent
+   le dernier mot sur ces classes. */
+@layer components {
+/* ---------- Héros ---------- */
+
+.hero-sen {
+  background: var(--gradient-hero-accueil);
+}
+
+/* Lueurs qui respirent derrière le contenu */
+.hero-lueur {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Mots qui défilent dans la phrase d'accroche */
+.mots-tournants {
+  display: inline-grid;
+  height: 1.25em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.mots-tournants-piste > span {
+  display: block;
+  height: 1.25em;
+  line-height: 1.25em;
+  white-space: nowrap;
+}
+.mots-tournants-piste > span:not(:first-child) {
+  display: none;
+}
+
+/* Composition visuelle : photo ronde, anneau, bulles de produits */
+.orbite {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+.orbite-anneau {
+  position: absolute;
+  inset: 4%;
+  border-radius: 999px;
+  border: 2px dashed rgb(255 255 255 / 0.35);
+}
+.orbite-anneau-2 {
+  inset: -3%;
+  border-style: dotted;
+  border-color: rgb(255 197 61 / 0.45);
+}
+.orbite-photo {
+  position: absolute;
+  inset: 13%;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.12),
+    0 30px 60px -20px rgb(0 0 0 / 0.55);
+}
+.orbite-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 30%;
+}
+.bulle {
+  position: absolute;
+  width: var(--taille, 22%);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgb(255 255 255 / 0.9),
+    0 16px 30px -10px rgb(0 0 0 / 0.45);
+}
+.bulle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pastille-flottante {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.96);
+  color: var(--nuit);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.5);
+  max-width: 62%;
+}
+
+/* ---------- Bandeau qui défile ---------- */
+
+.defile {
+  position: relative;
+}
+.defile-piste {
+  display: flex;
+}
+.defile-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+}
+.defile-copie {
+  display: none;
+}
+
+/* ---------- Compteurs ---------- */
+
+.compteur-anime {
+  display: none;
+}
+
+/* ---------- Bloc « Je cuisine » : ingrédients ---------- */
+
+.ingredient-puce {
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+/* ---------- Étapes ---------- */
+
+.etape-numero {
+  background: var(--hero-gradient);
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+/* ---------- Carte de livraison : pastille qui pulse ---------- */
+
+.point-dakar {
+  position: relative;
+}
+
+/* ---------- Animations (mouvement autorisé uniquement) ---------- */
+
+@keyframes acc-tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes acc-tourne-inverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes acc-flotte {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--inclinaison, 0deg));
+  }
+  50% {
+    transform: translate3d(0, calc(var(--amplitude, 12px) * -1), 0)
+      rotate(calc(var(--inclinaison, 0deg) * -1));
+  }
+}
+@keyframes acc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acc-respire {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.7;
+  }
+}
+@keyframes acc-mots {
+  0%,
+  16% {
+    transform: translate3d(0, 0, 0);
+  }
+  20%,
+  36% {
+    transform: translate3d(0, -1.25em, 0);
+  }
+  40%,
+  56% {
+    transform: translate3d(0, -2.5em, 0);
+  }
+  60%,
+  76% {
+    transform: translate3d(0, -3.75em, 0);
+  }
+  80%,
+  96% {
+    transform: translate3d(0, -5.0em, 0);
+  }
+  100% {
+    transform: translate3d(0, -6.25em, 0);
+  }
+}
+@keyframes acc-defile {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes acc-reveler {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acc-reveler-gauche {
+  from {
+    opacity: 0;
+    transform: translate3d(-48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acc-reveler-droite {
+  from {
+    opacity: 0;
+    transform: translate3d(48px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acc-compter {
+  from {
+    --compte: 0;
+  }
+  to {
+    --compte: var(--cible);
+  }
+}
+@keyframes acc-onde {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes acc-brillance {
+  from {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(320%, 0, 0) skewX(-18deg);
+  }
+}
+@keyframes acc-entree-ingredient {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.9);
+  }
+  16%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes acc-coche {
+  0%,
+  20% {
+    transform: scale(0);
+  }
+  30%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) {
+    .hero-lueur {
+      animation: acc-respire var(--duree, 9s) ease-in-out var(--delai, 0s) infinite;
+    }
+
+    .mots-tournants-piste > span:not(:first-child) {
+      display: block;
+    }
+    .mots-tournants-piste {
+      animation: acc-mots 12.5s var(--ease-out) infinite;
+    }
+
+    .orbite-anneau {
+      animation: acc-tourne 60s linear infinite;
+    }
+    .orbite-anneau-2 {
+      animation: acc-tourne-inverse 90s linear infinite;
+    }
+    .bulle,
+    .pastille-flottante {
+      animation:
+        acc-pop 700ms var(--ease-out) calc(300ms + var(--rang, 0) * 120ms) both,
+        acc-flotte var(--duree, 7s) ease-in-out calc(1s + var(--rang, 0) * 0.4s) infinite;
+    }
+
+    .defile-piste {
+      width: max-content;
+      animation: acc-defile var(--duree, 40s) linear infinite;
+    }
+    .defile {
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .defile-groupe {
+      width: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      padding-right: 1.5rem;
+    }
+    .defile-copie {
+      display: flex;
+    }
+    .defile:hover .defile-piste,
+    .defile:focus-within .defile-piste {
+      animation-play-state: paused;
+    }
+
+    .brillance {
+      position: relative;
+      overflow: hidden;
+    }
+    .brillance::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+      animation: acc-brillance 3.6s var(--ease-out) 1.5s infinite;
+      pointer-events: none;
+    }
+
+    .point-dakar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: currentColor;
+      animation: acc-onde 2s var(--ease-out) infinite;
+    }
+
+    .ingredient-anime {
+      animation: acc-entree-ingredient 9s var(--ease-out) calc(var(--rang, 0) * 0.45s) infinite
+        both;
+    }
+    .ingredient-anime .coche {
+      animation: acc-coche 9s var(--ease-out) calc(var(--rang, 0) * 0.45s + 0.3s) infinite both;
+    }
+
+    .ingredient-puce:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+  }
+}
+
+/* Apparition au défilement : seulement là où la frise de défilement existe. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='reduced']) {
+      .reveler,
+      .reveler-gauche,
+      .reveler-droite {
+        animation: acc-reveler linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 85%;
+      }
+      .reveler-gauche {
+        animation-name: acc-reveler-gauche;
+      }
+      .reveler-droite {
+        animation-name: acc-reveler-droite;
+      }
+
+      /* Compteurs : le chiffre monte quand il entre à l'écran. Le vrai
+         nombre reste dans le DOM (lu par les lecteurs d'écran), seule sa
+         copie animée est visible. */
+      .compteur-texte {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .compteur-anime {
+        display: inline;
+        counter-reset: compte var(--compte);
+        animation: acc-compter linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+      .compteur-anime::after {
+        content: counter(compte);
+      }
+    }
+  }
+}
+
+}

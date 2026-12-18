@@ -14,6 +14,12 @@ const UNIVERS: readonly LienNavigation[] = navigationPrincipale.filter(
   (lien) => lien.icone === 'marche' || lien.icone === 'beaute',
 );
 
+/** Photos de l'éventail de chaque carte (fichiers de `public/produits`). */
+const PHOTOS: Record<string, readonly string[]> = {
+  marche: ['/produits/tomate.jpg', '/produits/thiof.jpg', '/produits/mangue.jpg'],
+  beaute: ['/produits/foulard.jpg', '/produits/creoles.jpg', '/produits/bracelet.jpg'],
+};
+
 /**
  * Sélecteur d'univers avec transition de couleur plein écran (tâche 1.2).
  *
@@ -110,20 +116,38 @@ export function SelecteurUnivers() {
                  l'attribut, pas seulement <html> (règle n° 6). */
               data-universe={lien.univers}
               data-gender="x"
-              className="shadow-theme flex h-full items-center gap-4 overflow-hidden rounded-card p-5 text-left text-white transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-1"
+              className="group shadow-theme relative isolate flex h-full min-h-32 items-center gap-4 overflow-hidden rounded-card p-5 text-left text-white transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-1 sm:min-h-40 sm:p-6"
               style={{ background: 'var(--hero-gradient)' }}
             >
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-pill bg-white/20">
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-pill bg-white/20 ring-1 ring-white/30 backdrop-blur">
                 <IconeNavigation nom={lien.icone} className="size-7" />
               </span>
 
-              <span className="min-w-0">
-                <span className="block font-display text-xl font-extrabold">
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-xl font-extrabold sm:text-2xl">
                   {t(`univers.${lien.univers}.titre`)}
                 </span>
-                <span className="block text-sm opacity-95">
+                <span className="mt-0.5 block text-sm opacity-95">
                   {t(`univers.${lien.univers}.texte`)}
                 </span>
+              </span>
+
+              {/* Trois photos en éventail : décoratives, elles s'écartent au survol. */}
+              <span aria-hidden="true" className="relative hidden h-24 w-28 shrink-0 min-[460px]:block sm:h-28 sm:w-36">
+                {PHOTOS[lien.univers].map((photo, i) => (
+                  <span
+                    key={photo}
+                    className="absolute top-1/2 size-16 overflow-hidden rounded-2xl bg-white shadow-lg ring-2 ring-white transition-transform duration-500 ease-(--ease-out) sm:size-20"
+                    style={{
+                      left: `${i * 22}%`,
+                      transform: `translateY(-50%) rotate(${(i - 1) * 10}deg)`,
+                      zIndex: i === 1 ? 2 : 1,
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={photo} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+                  </span>
+                ))}
               </span>
             </Link>
           </li>
