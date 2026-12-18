@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { ContactRound } from 'lucide-react';
 
 import { useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -76,9 +77,12 @@ export function ProfilClient({
   return (
     <form
       onSubmit={(event) => void enregistrer(event)}
-      className="rounded-card border border-border bg-background p-5 sm:p-7"
+      className="carteCompte p-5 sm:p-7"
     >
-      <h2 className="font-display text-xl font-bold">{t('titre')}</h2>
+      <h2 className="titreSection">
+        <ContactRound aria-hidden />
+        {t('titre')}
+      </h2>
       {telephone ? (
         <dl className="mt-4 text-sm">
           <dt className="font-semibold">{t('telephone')}</dt>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useId, useState } from 'react';
+import { MapPin, MapPinPlus, Plus } from 'lucide-react';
 
 import { useRouter } from '@/i18n/navigation';
 
@@ -215,15 +216,19 @@ export function GestionAdresses({
     <section className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-extrabold">{t('titre')}</h2>
+          <h2 className="titreSection">
+            <MapPin aria-hidden />
+            {t('titre')}
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">{t('intro')}</p>
         </div>
         {!brouillon ? (
           <button
             type="button"
             onClick={() => modifier()}
-            className="touch-48 rounded-pill bg-primary px-5 font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="touch-48 inline-flex items-center gap-2 rounded-pill bg-primary px-5 font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
+            <Plus size={18} aria-hidden />
             {t('ajouter')}
           </button>
         ) : null}
@@ -453,7 +458,7 @@ export function GestionAdresses({
       {adresses.length ? (
         <ul className="grid gap-3 md:grid-cols-2">
           {adresses.map((adresse) => (
-            <li key={adresse.id} className="rounded-card border border-border bg-background p-4">
+            <li key={adresse.id} className="carteCompte p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="font-bold">
@@ -482,8 +487,8 @@ export function GestionAdresses({
                     </p>
                   ) : null}
                 </div>
-                <span aria-hidden className="text-xl text-primary">
-                  ⌖
+                <span aria-hidden className="pastilleIcone">
+                  <MapPin size={20} />
                 </span>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -504,7 +509,7 @@ export function GestionAdresses({
                     {t('definirParDefaut')}
                   </button>
                 ) : null}
-                <button
+                <button data-confirmer=""
                   type="button"
                   onClick={() => void actionAdresse(() => supprimerAdresse(adresse.id))}
                   disabled={adresse.hasOrders}
@@ -520,9 +525,13 @@ export function GestionAdresses({
           ))}
         </ul>
       ) : !brouillon ? (
-        <p className="rounded-card border border-dashed border-border p-5 text-sm text-muted-foreground">
-          {t('aucune')}
-        </p>
+        <div className="etatVide">
+          <span className="pastilleIcone pastilleIcone--grande" aria-hidden>
+            <MapPinPlus size={30} />
+          </span>
+          <p className="font-display text-lg font-bold">{t('aucune')}</p>
+          <p className="max-w-md text-sm text-muted-foreground">{t('aucuneIntro')}</p>
+        </div>
       ) : null}
     </section>
   );
