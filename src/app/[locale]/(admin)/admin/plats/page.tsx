@@ -30,7 +30,6 @@ export default async function PagePlatsAdmin({
           <PageIcon className="pageIcon" aria-hidden />
           {t('titreListe')}
         </h1>
-        <Info texte="Les quantités sont indiquées pour une personne. Un produit ne peut être ajouté qu’une fois. Les substituts sont les références de remplacement séparées par des virgules." />
         {!acteur.permissions || acteur.permissions.includes('creerPlat') ? (
           <Link
             href="/admin/plats/nouveau"
@@ -40,6 +39,7 @@ export default async function PagePlatsAdmin({
           </Link>
         ) : null}
       </div>
+      <Info texte="Les quantités sont indiquées pour une personne. Un produit ne peut être ajouté qu’une fois. Les substituts sont les références de remplacement séparées par des virgules." />
 
       <form action="" className="mt-5 flex flex-wrap gap-2">
         <label htmlFor="recherche-plat" className="sr-only">
@@ -50,7 +50,7 @@ export default async function PagePlatsAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('recherchePlaceholder')}
-          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-[1_1_14rem]"
         />
         <button
           type="submit"
@@ -85,7 +85,9 @@ export default async function PagePlatsAdmin({
                   </span>
                 </Link>
               ) : (
-                <Link className="font-semibold underline" href={`/admin/plats/${plat.id}`}>{plat.name}</Link>
+                <Link className="font-semibold underline" href={`/admin/plats/${plat.id}`}>
+                  {plat.name}
+                </Link>
               )}
             </li>
           ))}

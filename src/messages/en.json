@@ -1226,7 +1226,14 @@
       "ouvrirLeCompte": "Open the account",
       "creation": "Creating…",
       "renoncer": "Cancel",
-      "compteCree": "Account created. The person can sign in with their number."
+      "compteCree": "Account created. The person can sign in with their number.",
+      "aideComptes": "Create an account and choose its role. For a field agent, also pick an access profile (Access profiles tab). With an email, the person gets an invitation and signs in with a code; otherwise by SMS. Blocking revokes open sessions.",
+      "aideProfils": "A profile groups the actions a field agent is allowed to perform. Create or edit a profile here, then assign it to an account in the Accounts tab.",
+      "onglets": {
+        "titre": "User sections",
+        "comptes": "Accounts",
+        "profils": "Access profiles"
+      }
     },
     "fidelite": {
       "titre": "Loyalty",

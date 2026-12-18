@@ -1,6 +1,7 @@
 import { Info } from '@/components/admin/Info';
 import { UsersRound as PageIcon } from 'lucide-react';
-import { Profils, Evenement } from '@/components/admin/Profils';
+import { Evenement } from '@/components/admin/Profils';
+import { OngletsUtilisateurs } from '@/components/admin/OngletsUtilisateurs';
 import { prisma } from '@/lib/prisma';
 import { standard } from '@/features/admin/permissions';
 import { modele, profils } from '@/features/admin/profils';
@@ -55,13 +56,13 @@ export default async function PageUtilisateursAdmin({
         <PageIcon className="pageIcon" aria-hidden />
         {t('titre')}
       </h1>
-      <Info texte="Créez un profil, puis choisissez Agent terrain lors de la création du compte. Un livreur se connecte avec le numéro enregistré par l’administrateur. Un blocage révoque les sessions ouvertes." />
+      <OngletsUtilisateurs actif="comptes" profils={!acteur.permissions} />
+      <Info texte={t('aideComptes')} />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('compteur', { nombre: resultat.total })}
       </p>
 
       {(!acteur.permissions || acteur.permissions.includes('evenement')) && <Evenement />}
-      {!acteur.permissions && <Profils liste={liste} superAdmin={superAdmin} />}
       {superAdmin && <FormulaireCompte profils={liste} rolesPossibles={modifiables} />}
 
       <form action="" className="mt-5 flex flex-wrap gap-2">

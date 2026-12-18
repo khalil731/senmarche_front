@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import { LienSectionAdmin } from '@/components/admin/LienSectionAdmin';
 import { getPathname } from '@/i18n/navigation';
 import { SECTIONS_ADMIN, sectionsVisibles } from '@/features/admin/navigation';
 
@@ -59,13 +60,14 @@ export async function NavigationAdmin({
           const Icone = ICONES[section.icone] ?? Box;
           return (
             <li key={section.cle} className="shrink-0 md:shrink">
-              <a
+              <LienSectionAdmin
                 href={getPathname({ locale, href: section.href })}
+                cible={section.href}
                 className="touch-48 flex items-center gap-3 rounded-pill px-4 font-semibold whitespace-nowrap hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Icone aria-hidden className="size-5 shrink-0 text-primary" />
                 {t(`sections.${section.cle}`)}
-              </a>
+              </LienSectionAdmin>
             </li>
           );
         })}

@@ -346,6 +346,40 @@ main h2:has(> svg) {
 }
 .gestion > nav li a {
   border-radius: 14px;
+  position: relative;
+}
+/* Section affichée : pastille sable, lisible sur le vert de la barre */
+.gestion > nav li a[aria-current='page'] {
+  background: #ffe0a1;
+  color: #063e33;
+  box-shadow: 0 6px 18px -10px #000a;
+}
+.gestion > nav li a[aria-current='page'] svg {
+  color: #063e33;
+}
+.gestion > nav li a[aria-current='page']:hover,
+.gestion > nav li a[aria-current='page']:focus {
+  background: #ffd47a;
+}
+/* Rangée de pastilles qui défile sur téléphone au lieu de s'empiler */
+.gestion main .flex.defile:not(.flex-col) {
+  flex-wrap: nowrap;
+}
+@media (min-width: 768px) {
+  .gestion > nav li a[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #ffe0a1;
+  }
+  .gestion main .flex.defile:not(.flex-col) {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 .gestion > nav > p:first-child {
   letter-spacing: -0.025em;
@@ -788,8 +822,10 @@ li.carteCompte:hover {
     font-size: 1rem;
     padding-block: 10px 0;
   }
-  .gestion > nav li a {
+  .gestion > nav li a:not([aria-current='page']) {
     background: #ffffff12;
+  }
+  .gestion > nav li a {
     font-size: 14px;
   }
   .gestion main :is(.grid, .flex) > * {

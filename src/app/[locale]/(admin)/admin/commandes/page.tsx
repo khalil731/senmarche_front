@@ -63,7 +63,7 @@ export default async function PageCommandesAdmin({
         </button>
       </form>
 
-      <nav aria-label={t('commandes.filtres')} className="mt-4 flex gap-2 overflow-x-auto pb-1">
+      <nav aria-label={t('commandes.filtres')} className="defile mt-4 flex gap-2 overflow-x-auto pb-1">
         <Link
           href="/admin/commandes"
           aria-current={statut ? undefined : 'page'}

@@ -25,7 +25,7 @@ export default async function LayoutLivreur({
   const t = await getTranslations('livreur');
 
   return (
-    <div className="tournee flex min-h-full flex-col">
+    <div className="tournee flex min-h-full flex-1 flex-col">
       <header className="border-b border-border bg-background px-4 py-4">
         <p className="font-display text-lg font-extrabold">{t('titre')}</p>
       </header>

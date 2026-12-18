@@ -47,7 +47,6 @@ export default async function PageProduitsAdmin({
           <PageIcon className="pageIcon" aria-hidden />
           {t('titreListe')}
         </h1>
-        <Info texte="Recherchez une référence, vérifiez les stocks et ouvrez son nom pour modifier la fiche. Retirer un produit le masque de la boutique et conserve les anciennes commandes." />
         {!acteur.permissions || acteur.permissions.includes('creerProduit') ? (
           <Link
             href="/admin/produits/nouveau"
@@ -57,6 +56,7 @@ export default async function PageProduitsAdmin({
           </Link>
         ) : null}
       </div>
+      <Info texte="Recherchez une référence, vérifiez les stocks et ouvrez son nom pour modifier la fiche. Retirer un produit le masque de la boutique et conserve les anciennes commandes." />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('compteur', { nombre: resultat.total })}
       </p>
@@ -70,7 +70,7 @@ export default async function PageProduitsAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('recherchePlaceholder')}
-          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-[1_1_14rem]"
         />
         <label className="touch-48 flex items-center gap-2 rounded-pill border border-border px-4 text-sm font-semibold">
           <input
@@ -118,7 +118,9 @@ export default async function PageProduitsAdmin({
                     {produit.name}
                   </Link>
                 ) : (
-                  <Link className="font-semibold underline" href={`/admin/produits/${produit.id}`}>{produit.name}</Link>
+                  <Link className="font-semibold underline" href={`/admin/produits/${produit.id}`}>
+                    {produit.name}
+                  </Link>
                 )}
                 <span className="block text-xs text-muted-foreground">
                   {produit.category.name} · {t(`statuts.${produit.status}`)}
