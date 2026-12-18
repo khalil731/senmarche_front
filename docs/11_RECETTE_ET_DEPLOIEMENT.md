@@ -78,6 +78,13 @@ permettent de tout tester. Ils vivent dans les variables de l'hébergeur, **jama
 | `RECETTE_CODES="+221770000001=482915,+221770000002=903114"` | pour ces numéros seulement, aucun SMS ne part : le code attendu est celui de la liste. Tout le reste du contrôle s'applique (expiration, essais, blocage, rôles relus en base). |
 | `PAIEMENT_DEMO=1` | le panier propose « Démo (gratuit) » : la commande passe payée **sans aucun prélèvement**, avec la mention « Paiement de démonstration » dans son historique. Un remboursement de démonstration ne contacte aucun prestataire. |
 
+**Connexion par e-mail (Brevo, offre gratuite)** — dès que `BREVO_API_KEY` (clé API v3, pas la
+clé SMTP) et `SENMARCHE_MAIL_FROM` (expéditeur validé dans Brevo) sont renseignées, la page de
+connexion propose l'onglet **E-mail** : tout compte qui porte déjà une vraie adresse reçoit un code
+à 6 chiffres dans un e-mail aux couleurs de Sen Marché. Le super administrateur saisit l'e-mail en
+créant un compte d'équipe : l'invitation part aussitôt, et la personne n'a besoin d'aucun SMS ni code
+de recette. Aucun compte ne se crée par e-mail : un nouveau client s'inscrit toujours par téléphone.
+
 Les codes de recette se choisissent au hasard (6 chiffres) et se transmettent à la commanditaire de
 vive voix ou par message privé, pas dans un document partagé.
 
@@ -85,18 +92,21 @@ vive voix ou par message privé, pas dans un document partagé.
 migrée :
 
 ```bash
-DATABASE_URL="…base de préproduction…" pnpm admin:premier +221XXXXXXXXX Prénom
+DATABASE_URL="…base de préproduction…" pnpm admin:premier +221XXXXXXXXX Prénom adresse@exemple.com
 ```
 
+L'adresse e-mail est facultative ; avec elle, la commanditaire peut se connecter par code e-mail.
+
 Le numéro reçoit `SUPER_ADMIN` (sans mot de passe) ; elle se connecte ensuite avec son numéro et son
-code de recette, puis crée elle-même les comptes de son équipe dans `/admin/utilisateurs`.
+code de recette (ou par e-mail), puis crée elle-même les comptes de son équipe dans `/admin/utilisateurs`.
 
 ---
 
 ## 3. Mise en ligne sur Vercel — pas à pas
 
 1. **Base PostgreSQL** hébergée (Neon, Supabase ou Vercel Postgres). Créer deux bases : la base
-   principale et une base « shadow » vide (Prisma l'exige dans `prisma.config.ts`).
+   principale. La base « shadow » n'est plus exigée (`SHADOW_DATABASE_URL` facultative depuis le
+   18 déc.) : `migrate deploy` n'en a pas besoin.
 2. **Projet Vercel** relié au dépôt `khalil731/senmarche_front`, branche `main`. Build par défaut
    (`next build`), `postinstall` génère le client Prisma.
 3. **Variables d'environnement** (onglet *Settings → Environment Variables*, environnement
@@ -104,7 +114,8 @@ code de recette, puis crée elle-même les comptes de son équipe dans `/admin/u
 
    | Variable | Valeur |
    |---|---|
-   | `DATABASE_URL`, `SHADOW_DATABASE_URL` | URL des deux bases |
+   | `DATABASE_URL` | URL de la base (`SHADOW_DATABASE_URL` inutile en ligne) |
+   | `BREVO_API_KEY`, `SENMARCHE_MAIL_FROM` | clé API Brevo et expéditeur validé : connexion et invitations par e-mail |
    | `BETTER_AUTH_SECRET` | `openssl rand -base64 32`, différent du local |
    | `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | **l'adresse exacte du site** (`https://…vercel.app` ou le domaine). Si elle diffère, la déconnexion et la connexion répondent 403 |
    | `CRON_SECRET` | `openssl rand -hex 32` |
@@ -180,8 +191,11 @@ passer une vraie commande de 100 FCFA (tâche 4.9), vérifier que « Démo (grat
 - [ ] Choisir les numéros et codes de recette, lancer `pnpm admin:premier` pour la commanditaire
 - [ ] Compte **Sentry** (suivi des erreurs)
 - [ ] Clés **Wave Business** (test puis production) et **PayDunya** (Orange Money) — tâche 0.1
-- [ ] Fournisseur **SMS** (Orange SMS API ou autre) — sans lui, personne en dehors des numéros de
-      recette ne peut se connecter
+- [ ] Compte **Brevo** (gratuit) : valider l'expéditeur, créer une clé API v3, la poser dans
+      les variables de l'hébergeur (jamais dans le dépôt ni dans un chat)
+- [ ] Fournisseur **SMS** (Orange SMS API ou Brevo SMS payant) — sans lui, seuls les numéros de
+      recette et les comptes qui portent un e-mail peuvent se connecter ; aucun nouveau client ne
+      peut s'inscrire
 - [ ] **Nom de domaine**, puis mettre à jour `BETTER_AUTH_URL` et `NEXT_PUBLIC_APP_URL`
 - [ ] Plan Vercel Pro ou cron externe (§ 3, point 5)
 - [ ] Numéro WhatsApp du service client

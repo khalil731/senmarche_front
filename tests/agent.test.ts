@@ -18,7 +18,7 @@ it('ne transmet aucune adresse fictive', async () => {
   expect(send).not.toHaveBeenCalled();
 });
 it('envoie le profil et gère un refus du fournisseur', async () => {
-  vi.stubEnv('RESEND_API_KEY', 'test');
+  vi.stubEnv('BREVO_API_KEY', 'test');
   vi.stubEnv('SENMARCHE_MAIL_FROM', 'test@example.org');
   vi.stubEnv('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
   const send = vi.fn().mockResolvedValueOnce({ ok: true }).mockResolvedValueOnce({ ok: false });

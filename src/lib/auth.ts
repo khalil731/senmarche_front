@@ -1,11 +1,12 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { nextCookies } from 'better-auth/next-js';
-import { phoneNumber, testUtils } from 'better-auth/plugins';
+import { emailOTP, phoneNumber, testUtils } from 'better-auth/plugins';
 
 import { otp, site } from '@/config/site';
 import { telephoneSenegalSchema } from '@/features/auth/phone';
 import { codeRecette } from '@/features/auth/recette';
+import { envoyerCodeEmail } from '@/features/auth/mail-otp';
 import { prisma } from '@/lib/prisma';
 import { envoyerCodeSmsSenMarche } from '@/lib/sms-orange';
 
@@ -19,11 +20,20 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [origine],
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
-  databaseHooks:{session:{create:{before:async(session)=>{
-    const user=await prisma.user.findUnique({where:{id:session.userId},select:{isBlocked:true}})
-    if(!user||user.isBlocked)return false
-    return {data:session}
-  }}}},
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          const user = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: { isBlocked: true },
+          });
+          if (!user || user.isBlocked) return false;
+          return { data: session };
+        },
+      },
+    },
+  },
   emailAndPassword: { enabled: false },
   socialProviders: identifiantsGoogle
     ? {
@@ -46,12 +56,39 @@ export const auth = betterAuth({
     storage: 'database',
     window: 60,
     max: 20,
-    customRules: { '/phone-number/send-otp': { window: 600, max: 3 } },
+    customRules: {
+      '/phone-number/send-otp': { window: 600, max: 3 },
+      '/email-otp/send-verification-otp': { window: 600, max: 3 },
+      '/sign-in/email-otp': { window: 600, max: 10 },
+    },
   },
   plugins: [
     ...(process.env.NODE_ENV === 'development' && process.env.SENMARCHE_DEMO === '1'
       ? [testUtils()]
       : []),
+    emailOTP({
+      otpLength: otp.longueurCode,
+      expiresIn: otp.validiteMinutes * 60,
+      allowedAttempts: 3,
+      storeOTP: 'hashed',
+      rateLimit: { window: 600, max: 3 },
+      // On n'ouvre pas de compte par e-mail : on entre dans Sen Marché par
+      // son téléphone. L'e-mail ne sert qu'aux comptes qui en portent déjà
+      // un (personnel créé par le super administrateur, client qui l'a
+      // déclaré). Une adresse inconnue ne reçoit rien, sans le dire.
+      disableSignUp: true,
+      async sendVerificationOTP({ email, otp: code, type }) {
+        if (type !== 'sign-in') throw new Error('Opération indisponible');
+        // Les comptes bloqués et les adresses techniques ne reçoivent rien.
+        if (email.toLowerCase().endsWith('.invalid')) return;
+        const user = await prisma.user.findUnique({
+          where: { email },
+          select: { isBlocked: true },
+        });
+        if (user?.isBlocked) return;
+        await envoyerCodeEmail(email, code);
+      },
+    }),
     phoneNumber({
       otpLength: otp.longueurCode,
       expiresIn: otp.validiteMinutes * 60,

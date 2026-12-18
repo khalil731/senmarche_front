@@ -11,7 +11,7 @@ export default defineConfig({
     url: env('DATABASE_URL'),
     // Base jetable utilisée par `migrate dev` et `migrate diff --from-migrations`
     // pour rejouer l'historique des migrations sans toucher aux données locales.
-    shadowDatabaseUrl: env('SHADOW_DATABASE_URL'),
+    shadowDatabaseUrl: process.env.SHADOW_DATABASE_URL || undefined,
   },
   migrations: {
     seed: 'tsx prisma/seed.ts',

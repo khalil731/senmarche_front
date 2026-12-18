@@ -1,3 +1,4 @@
+import { mailConfigure } from '@/lib/mail';
 import { Suspense } from 'react';
 
 import { getLocale } from 'next-intl/server';
@@ -43,6 +44,11 @@ export default async function PageConnexion({ searchParams }: PageProps<'/[local
         </Suspense>
         <ConnexionForm
           suite={suite}
+          emailDisponible={mailConfigure()}
+          smsDisponible={
+            Boolean(process.env.SMS_API_CLIENT_ID && process.env.SMS_API_CLIENT_SECRET) ||
+            Boolean(process.env.RECETTE_CODES)
+          }
           googleCallbackUrl={googleConfigure ? getPathname({ locale, href: '/connexion' }) : ''}
         />
       </div>
