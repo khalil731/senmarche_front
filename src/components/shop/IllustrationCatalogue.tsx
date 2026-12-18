@@ -2,25 +2,15 @@ import { MotifWax } from '@/components/motion/MotifWax';
 import { ATTRIBUT_ORIGINE_VOL } from '@/features/panier/vol';
 import { cn } from '@/lib/utils';
 
-/**
- * Vignette illustrée générée par l'app, en attendant les vraies photos.
- *
- * Les photos de produits et de plats sont à produire (docs/07, § 2.3 et § 2.4,
- * saisie du catalogue en tâche 4.8). D'ici là, pointer les chemins de
- * `data/*.json` donnerait 64 images cassées : on dessine donc un carré au
- * motif wax portant l'initiale, ce que le même document prévoit explicitement
- * (« placeholders illustrés générés par l'app »).
- *
- * Les couleurs viennent de `bg-soft` / `text-primary`, donc du thème courant
- * (règle n° 6).
- */
 export function IllustrationCatalogue({
   nom,
+  photoUrl,
   cle,
   origineDuVol,
   className,
 }: {
   nom: string;
+  photoUrl?: string;
   /** Identifiant unique dans la page, pour l'`id` du motif SVG. */
   cle: string;
   /**
@@ -43,10 +33,28 @@ export function IllustrationCatalogue({
         className,
       )}
     >
-      <MotifWax cle={cle} echelle={0.45} dureeSecondes={90} className="text-primary/20" />
-      <span className="relative font-display text-4xl font-extrabold text-primary/60">
-        {initiale}
-      </span>
+      {photoUrl ? (
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              'url(' +
+              JSON.stringify(
+                photoUrl.startsWith('/') || photoUrl.startsWith('https://')
+                  ? photoUrl
+                  : '/' + photoUrl,
+              ) +
+              ')',
+          }}
+        />
+      ) : (
+        <>
+          <MotifWax cle={cle} echelle={0.45} dureeSecondes={90} className="text-primary/20" />
+          <span className="relative font-display text-4xl font-extrabold text-primary/60">
+            {initiale}
+          </span>
+        </>
+      )}
     </div>
   );
 }

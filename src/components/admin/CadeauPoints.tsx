@@ -88,7 +88,7 @@ export function CadeauPoints({ userId }: { userId: string }) {
         placeholder={t('motif')}
         className="touch-48 min-w-40 rounded-pill border border-border bg-background px-3"
       />
-      <button
+      <button data-confirmer=""
         type="button"
         disabled={enCours || motif.trim().length < 3}
         onClick={() => void offrir()}

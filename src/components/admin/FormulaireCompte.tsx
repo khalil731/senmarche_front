@@ -1,4 +1,5 @@
 'use client';
+import { libelles } from '@/features/admin/permissions';
 
 import { useState, type FormEvent } from 'react';
 
@@ -17,7 +18,13 @@ import { normaliserTelephoneSenegal } from '@/features/auth/phone';
  * ouvert avec un numéro, et la personne se connecte elle-même par code SMS.
  * `CLIENT` est coché d'office et n'est pas décochable — tout le monde commande.
  */
-export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] }) {
+export function FormulaireCompte({
+  rolesPossibles,
+  profils,
+}: {
+  profils: import('@/features/admin/profils').Profil[];
+  rolesPossibles: string[];
+}) {
   const t = useTranslations('admin.utilisateurs');
   const router = useRouter();
   const [ouvert, setOuvert] = useState(false);
@@ -25,6 +32,7 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
   const [lastName, setLastName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [profil, setProfil] = useState('');
   const [roles, setRoles] = useState<string[]>(['CLIENT']);
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
@@ -47,14 +55,17 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
         phone: normaliserTelephoneSenegal(phone),
         email: email.trim(),
         roles,
+        profil,
       });
       if (reponse.success) {
-        setMessage(t('compteCree'));
+        setMessage([t('compteCree'), reponse.mail].join(' '));
         setFirstName('');
         setLastName('');
         setPhone('');
         setEmail('');
         setRoles(['CLIENT']);
+        setProfil('');
+        setOuvert(false);
         router.refresh();
         return;
       }
@@ -99,6 +110,7 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
 
   return (
     <form
+      data-confirmer="Enregistrer ces données et appliquer les changements."
       onSubmit={(event) => void envoyer(event)}
       className="mt-5 rounded-card border border-border bg-background p-5"
     >
@@ -160,6 +172,24 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
         </p>
       </div>
 
+      {roles.includes('AGENT') && (
+        <label className="block">
+          Profil agent
+          <select
+            required
+            className="block w-full rounded-xl border p-3"
+            value={profil}
+            onChange={(e) => setProfil(e.target.value)}
+          >
+            <option value="">Choisir un profil</option>
+            {profils.map((p) => (
+              <option key={p.nom} value={p.nom}>
+                {p.nom} · {p.actions.map((a) => libelles[a]).join(', ')}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <fieldset className="mt-5">
         <legend className="text-sm font-semibold">{t('rolesDuCompte')}</legend>
         <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
@@ -168,7 +198,11 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
               <input
                 type="checkbox"
                 checked={roles.includes(role)}
-                disabled={role === 'CLIENT'}
+                disabled={
+                  role === 'CLIENT' ||
+                  (role !== 'AGENT' && roles.includes('AGENT')) ||
+                  (role === 'AGENT' && roles.some((r) => r !== 'CLIENT' && r !== 'AGENT'))
+                }
                 onChange={() => basculerRole(role)}
                 className="size-5 accent-primary"
               />
@@ -183,7 +217,7 @@ export function FormulaireCompte({ rolesPossibles }: { rolesPossibles: string[] 
         <button
           type="submit"
           disabled={enCours || firstName.trim().length < 2 || phone.trim().length < 9}
-          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           {enCours ? t('creation') : t('ouvrirLeCompte')}
         </button>

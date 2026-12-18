@@ -1,6 +1,5 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 
 type Evenement = { status: string; createdAt: string };
@@ -13,17 +12,14 @@ export function TimelineCommande({
   locale: 'fr' | 'en';
 }) {
   const t = useTranslations('suiviCommande');
-  const reduireMouvement = useReducedMotion() !== false;
 
   return (
     <ol aria-label={t('etapes')} className="mt-6 space-y-0">
       {evenements.map((evenement, index) => (
-        <motion.li
+        <li
           key={`${evenement.status}-${evenement.createdAt}`}
-          initial={reduireMouvement ? false : { opacity: 0, x: -8 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.24, delay: reduireMouvement ? 0 : index * 0.06 }}
-          className="relative flex min-h-20 gap-4 pb-5 last:min-h-0 last:pb-0"
+          style={{ animationDelay: `${index * 60}ms` }}
+          className="etape-commande relative flex min-h-20 gap-4 pb-5 last:min-h-0 last:pb-0"
         >
           {index < evenements.length - 1 ? (
             <span aria-hidden="true" className="absolute top-7 left-3 h-full w-px bg-border" />
@@ -44,7 +40,7 @@ export function TimelineCommande({
               }).format(new Date(evenement.createdAt))}
             </time>
           </div>
-        </motion.li>
+        </li>
       ))}
     </ol>
   );

@@ -20,8 +20,8 @@ export const fidelite = {
   bonusPremiereCommande: 50,
   bonusAvis: 10,
   bonusParrainage: 100,
-  /** 100 points = 500 FCFA de réduction. */
-  conversion: { points: 100, reductionFcfa: 500 },
+  /** 100 points = 200 FCFA de réduction. */
+  conversion: { points: 100, reductionFcfa: 200 },
   /** Niveaux sur 12 mois glissants. */
   niveaux: [
     { tier: 'BRONZE', seuil: 0 },

@@ -28,7 +28,7 @@ export async function offrirPoints(input: unknown): Promise<ReponseCadeau> {
   const saisie = schema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN, 'cadeau');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const client = await prisma.user.findUnique({
@@ -77,4 +77,22 @@ export async function offrirPoints(input: unknown): Promise<ReponseCadeau> {
 
   revalidatePath('/[locale]/admin/fidelite', 'page');
   return { success: true };
+}
+
+import { schemaRegles } from './regles';
+export async function modifierBareme(_: string, form: FormData) {
+  const role = await verifierRole(ROLES_ADMIN, 'bareme');
+  if (!role.autorise) return 'Accès refusé';
+  const choix = schemaRegles.safeParse(Object.fromEntries(form));
+  if (!choix.success) return 'Vérifiez les valeurs du barème.';
+  const key = 'fidelite:regles',
+    value = choix.data;
+  await prisma.$transaction([
+    prisma.setting.upsert({ where: { key }, create: { key, value }, update: { value } }),
+    prisma.auditLog.create({
+      data: { action: 'BAREME_MODIFIE', userId: role.acteur.id, entity: 'Fidélité', diff: value },
+    }),
+  ]);
+  revalidatePath('/[locale]/admin/fidelite', 'page');
+  return 'Barème enregistré';
 }

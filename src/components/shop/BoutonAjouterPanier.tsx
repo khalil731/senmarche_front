@@ -73,6 +73,7 @@ export function BoutonAjouterPanier({
 
         ajouter({ produitId, slug, nom, unite, prixUnitaire }, quantite);
 
+        window.dispatchEvent(new CustomEvent('retour',{detail:nom+' · Ajout au panier confirmé'}))
         setConfirme(true);
         window.setTimeout(() => setConfirme(false), DUREE_CONFIRMATION);
 

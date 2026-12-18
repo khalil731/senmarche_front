@@ -35,7 +35,7 @@ export async function changerStatutCommande(input: unknown): Promise<ReponseAdmi
   const saisie = schemaStatut.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN,'statut');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const resultat = await transitionnerCommande(
@@ -71,7 +71,7 @@ export async function affecterLivreur(input: unknown): Promise<ReponseAdminComma
   const saisie = schemaLivreur.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN,'affecter');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const courierId = saisie.data.courierId || null;

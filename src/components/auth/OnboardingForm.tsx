@@ -83,7 +83,7 @@ export function OnboardingForm({
         </span>
       </div>
 
-      <div className="rounded-card border border-border bg-background p-5 sm:p-8">
+      <div key={etape} className="anim-apparition rounded-card border border-border bg-background p-5 sm:p-8 shadow-theme">
         <p className="mb-2 text-sm font-bold text-primary">{t('bienvenue')}</p>
         {etape === 0 ? (
           <div>

@@ -74,7 +74,7 @@ export function AnnulationCommande({
 
       {confirme ? (
         <div className="mt-4 flex flex-wrap gap-3">
-          <button
+          <button data-confirmer=""
             type="button"
             onClick={() => void annuler()}
             disabled={enCours}

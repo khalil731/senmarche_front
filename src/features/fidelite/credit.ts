@@ -1,7 +1,7 @@
 import type { Prisma } from '@/generated/prisma/client';
 
-import { fidelite } from '@/config/site';
-import { niveauPour, pointsGagnes } from '@/features/fidelite/bareme';
+import {regles} from '../admin/regles'
+import { niveauPour } from '@/features/fidelite/bareme';
 
 /**
  * Crédit des points à la livraison (tâche 3.7).
@@ -11,7 +11,7 @@ import { niveauPour, pointsGagnes } from '@/features/fidelite/bareme';
  * construction — une seule ligne `COMMANDE` par commande, vérifiée avant
  * écriture, donc une double transition ne double pas les points.
  *
- * Le barème n'est pas confirmé (question 6.1) : il vient de la configuration,
+ * Le barème vient de la configuration,
  * et le niveau est recalculé à chaque crédit sur douze mois glissants.
  */
 export async function crediterPointsLivraison(
@@ -24,25 +24,28 @@ export async function crediterPointsLivraison(
   });
   if (!commande) return 0;
 
-  const compte = await tx.loyaltyAccount.upsert({
-    where: { userId: commande.customerId },
-    create: { userId: commande.customerId },
-    update: {},
-    select: { id: true },
-  });
-
+  // Sérialise les livraisons simultanées du même client et la saisie du code.
+  await verrouillerClient(tx, commande.customerId);
+  const compte = await comptePour(tx, commande.customerId);
   const deja = await tx.loyaltyTransaction.findFirst({
     where: { accountId: compte.id, orderId, reason: 'COMMANDE' },
     select: { id: true },
   });
   if (deja) return 0;
 
-  const premiere = await tx.order.count({
-    where: { customerId: commande.customerId, status: 'LIVREE' },
+  const premiere = await tx.loyaltyTransaction.count({
+    where: { accountId: compte.id, reason: 'COMMANDE' },
   });
 
-  const points = pointsGagnes(commande.subtotal);
-  const bonus = premiere <= 1 ? fidelite.bonusPremiereCommande : 0;
+  const fidelite=await regles(tx);const points=Math.floor(commande.subtotal/fidelite.fcfaParPoint)
+  const autreLivraison =
+    premiere === 0 &&
+    (await tx.order.findFirst({
+      where: { customerId: commande.customerId, status: 'LIVREE', id: { not: orderId } },
+      select: { id: true },
+    }));
+  const premiereLivraison = premiere === 0 && !autreLivraison;
+  const bonus = premiereLivraison ? fidelite.bonusPremiereCommande : 0;
   const total = points + bonus;
   if (total <= 0) return 0;
 
@@ -55,26 +58,72 @@ export async function crediterPointsLivraison(
     });
   }
 
+  await actualiser(tx, compte.id, total);
+  if (premiereLivraison) {
+    const parrain = await tx.user.findFirst({
+      where: {
+        isBlocked: false,
+        id: { not: commande.customerId },
+        referrals: { some: { id: commande.customerId } },
+      },
+      select: { id: true },
+    });
+    if (parrain) await crediterBonus(tx, parrain.id, 'PARRAINAGE', commande.customerId, orderId);
+  }
+  return total;
+}
+
+export async function verrouillerClient(tx: Prisma.TransactionClient, userId: string) {
+  await tx.$queryRaw`SELECT id FROM "User" WHERE id=${userId} FOR NO KEY UPDATE`;
+}
+
+async function comptePour(tx: Prisma.TransactionClient, userId: string) {
+  const compte = await tx.loyaltyAccount.upsert({
+    where: { userId },
+    create: { userId },
+    update: {},
+    select: { id: true },
+  });
+  await tx.$queryRaw`SELECT id FROM "LoyaltyAccount" WHERE id=${compte.id} FOR UPDATE`;
+  return compte;
+}
+
+// La clé primaire du mouvement protège le bonus même en cas de rejeu.
+export async function crediterBonus(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  reason: 'AVIS' | 'PARRAINAGE',
+  source: string,
+  orderId?: string,
+) {
+  const compte = await comptePour(tx, userId);
+  const fidelite=await regles(tx);const points = reason === 'AVIS' ? fidelite.bonusAvis : fidelite.bonusParrainage;
+  const ajout = await tx.loyaltyTransaction.createMany({
+    data: [{ id: reason + ':' + source, accountId: compte.id, reason, points, orderId }],
+    skipDuplicates: true,
+  });
+  if (ajout.count) await actualiser(tx, compte.id, points);
+}
+
+async function actualiser(tx: Prisma.TransactionClient, accountId: string, total: number) {
   // Niveau sur douze mois glissants : on recompte plutôt que d'incrémenter,
   // pour que les points tombés hors fenêtre cessent de compter.
   const fenetre = new Date();
   fenetre.setUTCMonth(fenetre.getUTCMonth() - 12);
   const sur12Mois = await tx.loyaltyTransaction.aggregate({
-    where: { accountId: compte.id, points: { gt: 0 }, createdAt: { gte: fenetre } },
+    where: { accountId, points: { gt: 0 }, createdAt: { gte: fenetre } },
     _sum: { points: true },
   });
   const points12m = sur12Mois._sum.points ?? 0;
 
   await tx.loyaltyAccount.update({
-    where: { id: compte.id },
+    where: { id: accountId },
     data: {
       balance: { increment: total },
       points12m,
       tier: niveauPour(points12m),
     },
   });
-
-  return total;
 }
 
 /**

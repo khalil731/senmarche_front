@@ -1,4 +1,5 @@
 {
+  "comptesTest": "Local test accounts",
   "commun": {
     "chargement": "Loading…",
     "erreur": "Something went wrong.",
@@ -625,7 +626,8 @@
       "landmark": "Directions must be 200 characters or fewer.",
       "lat": "Place the pin in Senegal and fill in both coordinates.",
       "lng": "Longitude must be between -17.8 and -11.2."
-    }
+    },
+    "aucuneIntro": "Add your home or office: you'll pick it in one tap at checkout."
   },
   "panier": {
     "titre": "My cart",
@@ -668,6 +670,7 @@
       "minimum": "Your order does not meet the minimum for this area.",
       "configuration": "No payment method is configured yet.",
       "indisponible": "Payment is unavailable. Please try again shortly.",
+      "prix-modifie": "Prices have changed. Reload your cart to review the new total before paying.",
       "session-en-cours": "A payment session is already open. Finish it or wait for it to expire before choosing another method.",
       "points": "These points cannot be used on this order.",
       "code-promo": "This promo code is not valid for this order."
@@ -757,7 +760,15 @@
     "emailFacultatif": "Email address (optional)",
     "emailPlaceholder": "name@example.sn",
     "emailExplication": "You always sign in with your phone. The email is only there to receive your receipts, if you want them.",
-    "emailPris": "This address is already used by another account."
+    "emailPris": "This address is already used by another account.",
+    "chiffreCommandes": "Orders",
+    "chiffreAdresses": "Addresses",
+    "chiffrePoints": "Teranga Points",
+    "voirFidelite": "See my points",
+    "historiqueIntro": "Track your orders and reorder what you love in one tap.",
+    "total": "Total",
+    "aucuneCommandeIntro": "Fresh market produce, ingredients for a dish to cook, or cosmetics: your first order starts here.",
+    "jeCuisine": "I'm cooking…"
   },
   "suiviCommande": {
     "titre": "Order tracking",
@@ -823,7 +834,30 @@
       "ruptures": "Published products out of stock",
       "caTrenteJours": "Collected over 30 days",
       "remboursees": "Refunded orders",
-      "courbesAVenir": "Trend charts will come with task 3.2: the charting library is not installed yet."
+      "aide": "Pick the reference date for the day, month or year. For a custom range, enter both dates (inclusive). Stock and ongoing orders are always live.",
+      "periode": "Period",
+      "periodes": {
+        "jour": "Day",
+        "mois": "Month",
+        "an": "Year",
+        "periode": "From… to…",
+        "tout": "All time"
+      },
+      "debut": "Reference or start date",
+      "fin": "End date",
+      "appliquer": "Apply",
+      "aujourdhui": "Today",
+      "depuisLancement": "Since launch",
+      "erreurPeriode": "The end date must come after the start date.",
+      "reinitialiser": "Reset",
+      "surLaPeriode": "For the period",
+      "chiffreAffaires": "Revenue",
+      "commandesPayees": "Paid orders",
+      "clientsDistincts": "Unique customers",
+      "livreesPeriode": "Delivered in the period",
+      "nouveauxClients": "New customers",
+      "paiementsReussis": "Successful payments",
+      "aTraiter": "Needs action"
     },
     "commandes": {
       "compteur": "{nombre} orders",
@@ -869,6 +903,7 @@
       "renoncer": "Cancel",
       "envoi": "Sending…",
       "dejaRembourse": "This order has already been refunded.",
+      "ecart": "Gross item difference of {montant}. Check discounts and arrange the refund with the customer. No automatic partial refund.",
       "remplacementEnAttente": "Replacement suggested: {produit} at {prix} — waiting for the customer’s reply."
     },
     "remboursement": {
@@ -993,7 +1028,11 @@
         "ingredient-double": "A product appears twice in the list.",
         "produit-inconnu": "One of the chosen products no longer exists.",
         "erreur": "Saving failed. Please try again."
-      }
+      },
+      "audioWo": "Wolof audio (HTTPS URL)",
+      "substituts": "Replacement products",
+      "ajouterSubstitut": "Add a replacement product…",
+      "retirerSubstitut": "Remove {nom}"
     },
     "utilisateurs": {
       "titre": "Users",
@@ -1058,7 +1097,7 @@
     "fidelite": {
       "titre": "Loyalty",
       "compteur": "{nombre} loyalty accounts",
-      "baremeProvisoire": "Provisional scale, pending confirmation: 1 point per {fcfa} FCFA spent, {points} points = {reduction} FCFA off. No public page announces this rate.",
+      "baremeActif": "1 point per {fcfa} FCFA excluding delivery. Redeem {points} points for {reduction} FCFA off.",
       "aucun": "No loyalty account yet.",
       "bloque": "blocked account",
       "commandes": "{nombre} orders",
@@ -1121,7 +1160,6 @@
       "ventesFlash": "Flash sales",
       "aucuneVenteFlash": "No flash sale scheduled.",
       "produitsEnVente": "{nombre} products",
-      "ventesFlashLecture": "Flash sales are still created from the seed; editing them will come with the rest of task 3.9.",
       "erreurs": {
         "invalid": "Check the code, the discount and the dates.",
         "forbidden": "Your role does not allow this operation.",
@@ -1221,7 +1259,14 @@
       "ANNIVERSAIRE": "Birthday",
       "UTILISATION": "Points used",
       "CADEAU_ADMIN": "Gift from Sen Marché"
-    }
+    },
+    "gagner": "Earn points",
+    "bareme": "Earn 1 point for every {achat} FCFA spent excluding delivery. Redeem {points} points for {montant} FCFA. Your first review of each delivered product earns {avis} points.",
+    "partager": "Share your code. You earn {bonus} points on each referred customer’s first delivery.",
+    "saisir": "Have a referral code? Enter it before your first delivery. This choice is final.",
+    "valider": "Save referral code",
+    "refus": "Invalid code or referral unavailable. Check the code and try again.",
+    "enregistre": "Referral code registered."
   },
   "livreur": {
     "titre": "Sen Marché · Courier",
@@ -1316,5 +1361,31 @@
       "trop-de-photos": "You have sent many photos today. Please call us.",
       "erreur": "Sending failed. Please try again."
     }
+  },
+  "tarifs": {
+    "lot": "Edit prices on this page",
+    "nouvelle": "New flash sale",
+    "modifier": "Edit sale",
+    "titre": "Title",
+    "debut": "Start in Dakar",
+    "fin": "End in Dakar",
+    "aideLot": "Enter new prices in FCFA. Only changes will be saved.",
+    "aide": "Enter a discounted FCFA price for each included product. Clear a field to remove an item.",
+    "valider": "Save",
+    "ok": "Changes saved.",
+    "erreur": "Check dates, prices and overlapping sales. Refresh if data changed."
+  },
+  "bilan": {
+    "jours": "Revenue over 30 days",
+    "regions": "Regional sales over 30 days",
+    "detail": "Daily details",
+    "nouveaux": "New customers today",
+    "succes": "Successful payments today",
+    "ventesPeriode": "Sales for the period",
+    "regionsPeriode": "Sales by region for the period",
+    "total": "Total collected",
+    "meilleurJour": "Best day: {date}, {montant}",
+    "aucuneVente": "No sales collected in this period.",
+    "aucuneVenteRegion": "No region has sales in this period yet."
   }
 }

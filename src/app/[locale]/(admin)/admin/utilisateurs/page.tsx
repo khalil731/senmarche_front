@@ -1,3 +1,9 @@
+import { Info } from '@/components/admin/Info';
+import { UsersRound as PageIcon } from 'lucide-react';
+import { Profils, Evenement } from '@/components/admin/Profils';
+import { prisma } from '@/lib/prisma';
+import { standard } from '@/features/admin/permissions';
+import { modele, profils } from '@/features/admin/profils';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
@@ -15,7 +21,7 @@ export default async function PageUtilisateursAdmin({
   searchParams,
 }: PageProps<'/[locale]/admin/utilisateurs'>) {
   const [{ locale }, filtres] = await Promise.all([params, searchParams]);
-  const acteur = await requireRole(rolesSection('utilisateurs'), locale);
+  const acteur = await requireRole(rolesSection('utilisateurs'), locale, 'utilisateurs');
 
   const roleBrut = Array.isArray(filtres.role) ? filtres.role[0] : filtres.role;
   const role = (ROLES_ATTRIBUABLES as readonly string[]).includes(String(roleBrut))
@@ -35,14 +41,30 @@ export default async function PageUtilisateursAdmin({
     }),
   ]);
 
-  const modifiables = rolesAttribuables(acteur.roles);
+  const superAdmin = acteur.roles.includes('SUPER_ADMIN');
+  const liste = (await profils()).filter((p) => superAdmin || p.actions.every(standard));
+  const agents = await prisma.setting.findMany({
+    where: { key: { in: resultat.utilisateurs.map((u) => 'agent:' + u.id) } },
+  });
+  const affectations = new Map(agents.map((a) => [a.key, modele.parse(a.value).nom]));
+  const modifiables = acteur.permissions ? ['CLIENT', 'LIVREUR'] : rolesAttribuables(acteur.roles);
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('titre')}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{t('compteur', { nombre: resultat.total })}</p>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('titre')}
+      </h1>
+      <Info texte="Créez un profil, puis choisissez Agent terrain lors de la création du compte. Un livreur se connecte avec le numéro enregistré par l’administrateur. Un blocage révoque les sessions ouvertes." />
+      <p className="mt-1 text-sm text-muted-foreground">
+        {t('compteur', { nombre: resultat.total })}
+      </p>
 
-      <FormulaireCompte rolesPossibles={modifiables} />
+      {(!acteur.permissions || acteur.permissions.includes('evenement')) && <Evenement />}
+      {!acteur.permissions && <Profils liste={liste} superAdmin={superAdmin} />}
+      {(!acteur.permissions || acteur.permissions.includes('creerCompte')) && (
+        <FormulaireCompte profils={liste} rolesPossibles={modifiables} />
+      )}
 
       <form action="" className="mt-5 flex flex-wrap gap-2">
         <label htmlFor="recherche-utilisateur" className="sr-only">
@@ -53,7 +75,7 @@ export default async function PageUtilisateursAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('recherchePlaceholder')}
-          className="touch-48 min-w-56 flex-1 rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
         <label htmlFor="filtre-role" className="sr-only">
           {t('filtreRole')}
@@ -97,6 +119,9 @@ export default async function PageUtilisateursAdmin({
         <ul className="mt-5 space-y-2">
           {resultat.utilisateurs.map((utilisateur) => (
             <LigneUtilisateur
+              permissions={acteur.permissions}
+              actuel={affectations.get('agent:' + utilisateur.id)}
+              profils={liste}
               key={utilisateur.id}
               utilisateur={{
                 id: utilisateur.id,

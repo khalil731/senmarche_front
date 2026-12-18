@@ -9,10 +9,7 @@ import { synchroniserPanier } from '@/features/panier/actions';
 import { creerSessionOrangeMoney, creerSessionWave } from '@/features/paiement/actions';
 import { nombreArticles, totalLignes, type LignePanier } from '@/features/panier/lignes';
 import { usePanier, usePanierPret } from '@/features/panier/store';
-import {
-  pointsMaximumUtilisables,
-  reductionPourPoints,
-} from '@/features/fidelite/bareme';
+import { pointsMaximumUtilisables, reductionPourPoints } from '@/features/fidelite/bareme';
 import { normaliserCodePromo } from '@/features/promos/code';
 import { formatFcfa } from '@/lib/money';
 
@@ -76,10 +73,12 @@ export function PanierClient({
         moyenPaiement === 'WAVE'
           ? await creerSessionWave(adresseId, creneau, {
               points: pointsDemandes,
+              sousTotal: total,
               codePromo: codePromo || undefined,
             })
           : await creerSessionOrangeMoney(adresseId, creneau, {
               points: pointsDemandes,
+              sousTotal: total,
               codePromo: codePromo || undefined,
             });
       if (resultat.ok) {

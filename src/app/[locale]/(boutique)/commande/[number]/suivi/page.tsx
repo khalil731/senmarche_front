@@ -1,3 +1,4 @@
+import {ReceiptText as PageIcon} from 'lucide-react';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -102,7 +103,7 @@ export default async function PageSuiviCommande({
       <p className="text-sm font-semibold text-primary">
         {t('numero', { number: commande.number })}
       </p>
-      <h1 className="mt-1 font-display text-3xl font-extrabold">{t('titre')}</h1>
+      <h1 className="mt-1 font-display text-3xl font-extrabold"><PageIcon className="pageIcon" aria-hidden/>{t('titre')}</h1>
       <p className="mt-2 text-muted-foreground">{t(`statuts.${commande.status}`)}</p>
 
       {commande.status === 'EN_LIVRAISON' ? (

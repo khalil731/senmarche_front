@@ -75,7 +75,7 @@ export function PropositionRemplacementAdmin({
   if (!ouvert) {
     return (
       <p className="mt-2 flex items-center gap-2">
-        <button
+        <button data-confirmer=""
           type="button"
           onClick={() => setOuvert(true)}
           className="touch-48 inline-flex items-center rounded-pill border border-border px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -133,7 +133,7 @@ export function PropositionRemplacementAdmin({
       {refus ? <p className="mt-2 text-xs font-semibold">{t(`erreurs.${refus}`)}</p> : null}
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <button
+        <button data-confirmer=""
           type="button"
           disabled={enCours || refus !== null || name.trim().length < 2 || reason.trim().length < 3}
           onClick={() => void proposer()}
@@ -141,7 +141,7 @@ export function PropositionRemplacementAdmin({
         >
           {enCours ? t('envoi') : t('envoyer')}
         </button>
-        <button
+        <button data-confirmer=""
           type="button"
           onClick={() => setOuvert(false)}
           className="touch-48 inline-flex items-center rounded-pill border border-border px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

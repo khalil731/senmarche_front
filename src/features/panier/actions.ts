@@ -1,5 +1,6 @@
 'use server';
 
+import { offreActive, prixEffectif } from '@/features/catalog/flash';
 import { headers } from 'next/headers';
 
 import { publicProductWhere } from '@/features/catalog/visibility';
@@ -49,7 +50,15 @@ export async function synchroniserPanier(
   const produits = ids.length
     ? await prisma.product.findMany({
         where: { AND: [publicProductWhere(), { id: { in: ids }, stock: { gt: 0 } }] },
-        select: { id: true, slug: true, name: true, saleUnit: true, price: true, stock: true },
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          saleUnit: true,
+          price: true,
+          stock: true,
+          flashSales: offreActive(),
+        },
       })
     : [];
   const lignes = produits.map((produit) => ({
@@ -57,7 +66,7 @@ export async function synchroniserPanier(
     slug: produit.slug,
     nom: produit.name,
     unite: produit.saleUnit,
-    prixUnitaire: produit.price,
+    prixUnitaire: prixEffectif(produit),
     quantite: Math.min(fusion.get(produit.id) ?? 1, produit.stock, QUANTITE_MAX_PAR_LIGNE),
   }));
 

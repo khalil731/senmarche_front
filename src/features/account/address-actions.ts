@@ -12,7 +12,12 @@ const CHEMIN_COMPTE = '/[locale]/compte';
 
 async function utilisateurConnecte() {
   const session = await auth.api.getSession({ headers: await headers() });
-  return session?.user.id ?? null;
+  if (!session) return null;
+  const user = await prisma.user.findFirst({
+    where: { id: session.user.id, isBlocked: false },
+    select: { id: true },
+  });
+  return user?.id ?? null;
 }
 
 export async function enregistrerAdresse(input: unknown) {

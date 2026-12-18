@@ -1,3 +1,5 @@
+import { Info } from '@/components/admin/Info';
+import { CookingPot as PageIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { FormulairePlat } from '@/components/admin/FormulairePlat';
@@ -11,18 +13,20 @@ export default async function PageNouveauPlat({
   params,
 }: PageProps<'/[locale]/admin/plats/nouveau'>) {
   const { locale } = await params;
-  await requireRole(rolesSection('plats'), locale);
+  const acteur = await requireRole(rolesSection('plats'), locale, 'creerPlat');
 
-  const [produits, t] = await Promise.all([
-    produitsIngredients(),
-    getTranslations('admin.plat'),
-  ]);
+  const [produits, t] = await Promise.all([produitsIngredients(), getTranslations('admin.plat')]);
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('nouveau')}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('nouveau')}
+      </h1>
+      <Info texte="Les quantités sont indiquées pour une personne. Un produit ne peut être ajouté qu’une fois. Les substituts sont les références de remplacement séparées par des virgules." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitreCreation')}</p>
       <FormulairePlat
+        permissions={acteur.permissions}
         produits={produits}
         valeurs={{
           name: '',
@@ -31,6 +35,7 @@ export default async function PageNouveauPlat({
           description: '',
           prepMinutes: 45,
           budgetLevel: 'economique',
+          audioWo: '',
           image: '',
           tags: [],
           isActive: true,

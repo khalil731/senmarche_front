@@ -98,7 +98,7 @@ export async function rechercher(
               id: true,
               slug: true,
               name: true,
-              prepMinutes: true,
+              image:true,prepMinutes: true,
               budgetLevel: true,
             },
           })

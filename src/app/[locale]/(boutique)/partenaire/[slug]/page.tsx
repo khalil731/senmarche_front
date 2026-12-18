@@ -1,3 +1,4 @@
+import {Store as PageIcon} from 'lucide-react';
 import Image from 'next/image';
 
 import { notFound } from 'next/navigation';
@@ -46,7 +47,7 @@ export default async function PagePartenaire({
               {tPartenaires(partenaire.type)}
               {partenaire.market ? ` · ${partenaire.market}` : ''}
             </p>
-            <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl">
+            <h1 className="mt-1 font-display text-3xl font-extrabold sm:text-4xl"><PageIcon className="pageIcon" aria-hidden/>
               {partenaire.name}
             </h1>
             {partenaire.story ? (

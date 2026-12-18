@@ -1,3 +1,5 @@
+import { Info } from '@/components/admin/Info';
+import { PackageOpen as PageIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { FormulaireProduit } from '@/components/admin/FormulaireProduit';
@@ -11,7 +13,7 @@ export default async function PageNouveauProduit({
   params,
 }: PageProps<'/[locale]/admin/produits/nouveau'>) {
   const { locale } = await params;
-  const acteur = await requireRole(rolesSection('produits'), locale);
+  const acteur = await requireRole(rolesSection('produits'), locale, 'creerProduit');
 
   const [references, t] = await Promise.all([
     referencesProduit(),
@@ -20,9 +22,14 @@ export default async function PageNouveauProduit({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('nouveau')}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('nouveau')}
+      </h1>
+      <Info texte="Recherchez une référence, vérifiez les stocks et ouvrez son nom pour modifier la fiche. Retirer un produit le masque de la boutique et conserve les anciennes commandes." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitreCreation')}</p>
       <FormulaireProduit
+        permissions={acteur.permissions}
         roles={acteur.roles}
         categories={references.categories}
         partenaires={references.partenaires}

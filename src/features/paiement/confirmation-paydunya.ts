@@ -16,39 +16,42 @@ export async function verifierEtAppliquerFacturePayDunya(token: string, orderId?
     },
   });
 
-  // L'IPN peut arriver juste avant que la réponse de création ne soit écrite.
-  // Le hash signé par PayDunya et la confirmation API lient alors le token à
-  // la commande indiquée dans custom_data.
-  if (!paiement && orderId && orderId.length <= 40) {
-    const candidat = await prisma.payment.findFirst({
-      where: { orderId, provider: 'AGREGATEUR', providerRef: null, status: PaymentStatus.INITIE },
-      select: { id: true },
-    });
-    if (candidat) {
-      await prisma.payment.updateMany({
-        where: { id: candidat.id, providerRef: null, status: PaymentStatus.INITIE },
-        data: { providerRef: token },
-      });
-      paiement = await prisma.payment.findFirst({
-        where: { provider: 'AGREGATEUR', providerRef: token },
-        select: {
-          id: true,
-          orderId: true,
-          amount: true,
-          status: true,
-          order: { select: { total: true, status: true, customerId: true } },
-        },
-      });
-    }
-  }
-  if (!paiement) return 'introuvable' as const;
-
+  if (!paiement && (!orderId || orderId.length > 40)) return 'introuvable' as const;
   const facture = await confirmerFacturePayDunya(token);
   if (!facture) return 'indisponible' as const;
+
+  // Si le callback devance la création locale, seule la référence de commande
+  // relue auprès du prestataire permet de rattacher la facture.
+  if (!paiement && orderId) {
+    if (facture.orderId !== orderId) return 'incoherent' as const;
+    await prisma.payment.updateMany({
+      where: {
+        orderId,
+        provider: 'AGREGATEUR',
+        providerRef: null,
+        status: PaymentStatus.INITIE,
+        amount: facture.total,
+        order: { total: facture.total, status: 'EN_ATTENTE_PAIEMENT' },
+      },
+      data: { providerRef: token },
+    });
+    paiement = await prisma.payment.findFirst({
+      where: { provider: 'AGREGATEUR', providerRef: token },
+      select: {
+        id: true,
+        orderId: true,
+        amount: true,
+        status: true,
+        order: { select: { total: true, status: true, customerId: true } },
+      },
+    });
+  }
+  if (!paiement) return 'introuvable' as const;
   if (
     facture.token !== token ||
     facture.total !== paiement.amount ||
     paiement.amount !== paiement.order.total ||
+    (facture.orderId && facture.orderId !== paiement.orderId) ||
     (orderId && orderId !== paiement.orderId)
   )
     return 'incoherent' as const;

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { RotateCcw } from 'lucide-react';
 
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -20,19 +21,20 @@ export function RecommanderCommande({
   if (!articles.length) return null;
 
   return (
-    <div className="mt-4">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={() => {
           for (const { article, quantite } of articles) ajouter(article, quantite);
           setAjoute(true);
         }}
-        className="touch-48 rounded-pill border border-primary px-4 font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="touch-48 inline-flex items-center gap-2 rounded-pill border border-primary bg-background px-4 text-sm font-semibold text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
+        <RotateCcw size={16} aria-hidden />
         {t('recommander')}
       </button>
       {ajoute ? (
-        <p role="status" className="mt-2 text-sm font-semibold">
+        <p role="status" className="w-full text-sm font-semibold">
           {t('ajoute')}{' '}
           <Link href="/panier" className="underline underline-offset-2">
             {t('voirPanier')}

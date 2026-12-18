@@ -1,4 +1,5 @@
 {
+  "comptesTest": "Comptes de test locaux",
   "commun": {
     "chargement": "Chargement…",
     "erreur": "Une erreur est survenue.",
@@ -625,7 +626,8 @@
       "landmark": "Le repère ne peut pas dépasser 200 caractères.",
       "lat": "L’épingle doit être posée au Sénégal, et les deux champs remplis.",
       "lng": "La longitude doit être comprise entre -17,8 et -11,2."
-    }
+    },
+    "aucuneIntro": "Ajoute ton domicile ou ton bureau : tu le choisiras en un geste au moment de payer."
   },
   "panier": {
     "titre": "Mon panier",
@@ -668,6 +670,7 @@
       "minimum": "Le minimum de commande de cette zone n’est pas atteint.",
       "configuration": "Ce moyen de paiement n’est pas encore configuré.",
       "indisponible": "Le paiement est momentanément indisponible. Réessaie dans quelques instants.",
+      "prix-modifie": "Les prix ont changé. Recharge le panier pour vérifier le nouveau total avant de payer.",
       "session-en-cours": "Une session de paiement est déjà ouverte. Termine-la ou attends son expiration avant de choisir un autre moyen de paiement.",
       "points": "Ces points ne peuvent pas être utilisés sur cette commande.",
       "code-promo": "Ce code promo n’est pas valable pour cette commande."
@@ -757,7 +760,15 @@
     "emailFacultatif": "Adresse e-mail (facultatif)",
     "emailPlaceholder": "nom@exemple.sn",
     "emailExplication": "Vous vous connectez toujours avec votre téléphone. L’e-mail sert seulement à recevoir vos reçus, si vous en voulez.",
-    "emailPris": "Cette adresse est déjà utilisée par un autre compte."
+    "emailPris": "Cette adresse est déjà utilisée par un autre compte.",
+    "chiffreCommandes": "Commandes",
+    "chiffreAdresses": "Adresses",
+    "chiffrePoints": "Teranga Points",
+    "voirFidelite": "Voir mes points",
+    "historiqueIntro": "Suis tes commandes et recommande en un geste ce que tu aimes.",
+    "total": "Total",
+    "aucuneCommandeIntro": "Produits frais du marché, ingrédients d’un plat à cuisiner ou cosmétiques : ta première commande commence ici.",
+    "jeCuisine": "Je cuisine…"
   },
   "suiviCommande": {
     "titre": "Suivi de commande",
@@ -823,7 +834,30 @@
       "ruptures": "Produits publiés en rupture",
       "caTrenteJours": "Encaissé sur 30 jours",
       "remboursees": "Commandes remboursées",
-      "courbesAVenir": "Les courbes d’évolution arriveront avec la tâche 3.2 : la bibliothèque de graphiques n’est pas encore installée."
+      "aide": "Choisissez la date de référence du jour, du mois ou de l’année. Pour une période libre, indiquez les deux dates incluses. Stock et commandes en cours restent en temps réel.",
+      "periode": "Période",
+      "periodes": {
+        "jour": "Jour",
+        "mois": "Mois",
+        "an": "Année",
+        "periode": "Du… au…",
+        "tout": "Tout"
+      },
+      "debut": "Date de référence ou début",
+      "fin": "Fin de période",
+      "appliquer": "Appliquer",
+      "aujourdhui": "Aujourd’hui",
+      "depuisLancement": "Depuis le lancement",
+      "erreurPeriode": "La fin doit suivre la date de début.",
+      "reinitialiser": "Réinitialiser",
+      "surLaPeriode": "Sur la période",
+      "chiffreAffaires": "Chiffre d’affaires",
+      "commandesPayees": "Commandes payées",
+      "clientsDistincts": "Clients distincts",
+      "livreesPeriode": "Livrées sur la période",
+      "nouveauxClients": "Nouveaux clients",
+      "paiementsReussis": "Paiements réussis",
+      "aTraiter": "À traiter"
     },
     "commandes": {
       "compteur": "{nombre} commandes",
@@ -869,6 +903,7 @@
       "renoncer": "Renoncer",
       "envoi": "Envoi…",
       "dejaRembourse": "Cette commande a déjà été remboursée.",
+      "ecart": "Écart brut de {montant} sur les articles. Vérifiez les remises et traitez le remboursement avec le client. Aucun remboursement partiel automatique.",
       "remplacementEnAttente": "Remplacement proposé : {produit} à {prix} — en attente de la réponse du client."
     },
     "remboursement": {
@@ -993,7 +1028,11 @@
         "ingredient-double": "Un produit apparaît deux fois dans la liste.",
         "produit-inconnu": "Un des produits choisis n’existe plus.",
         "erreur": "L’enregistrement a échoué. Réessayez."
-      }
+      },
+      "audioWo": "Audio wolof (URL HTTPS)",
+      "substituts": "Produits de remplacement",
+      "ajouterSubstitut": "Ajouter un produit de remplacement…",
+      "retirerSubstitut": "Retirer {nom}"
     },
     "utilisateurs": {
       "titre": "Utilisateurs",
@@ -1058,7 +1097,7 @@
     "fidelite": {
       "titre": "Fidélité",
       "compteur": "{nombre} comptes de fidélité",
-      "baremeProvisoire": "Barème provisoire, en attente de confirmation : 1 point par {fcfa} FCFA dépensés, {points} points = {reduction} FCFA de réduction. Aucune page publique n’annonce ce taux.",
+      "baremeActif": "1 point par tranche de {fcfa} FCFA hors livraison. {points} points donnent {reduction} FCFA de réduction.",
       "aucun": "Aucun compte de fidélité pour l’instant.",
       "bloque": "compte bloqué",
       "commandes": "{nombre} commandes",
@@ -1121,7 +1160,6 @@
       "ventesFlash": "Ventes flash",
       "aucuneVenteFlash": "Aucune vente flash programmée.",
       "produitsEnVente": "{nombre} produits",
-      "ventesFlashLecture": "Les ventes flash se créent encore depuis le seed ; leur édition viendra avec la suite de la tâche 3.9.",
       "erreurs": {
         "invalid": "Vérifiez le code, la réduction et les dates.",
         "forbidden": "Votre rôle ne permet pas cette opération.",
@@ -1221,7 +1259,14 @@
       "ANNIVERSAIRE": "Anniversaire",
       "UTILISATION": "Points utilisés",
       "CADEAU_ADMIN": "Geste de Sen Marché"
-    }
+    },
+    "gagner": "Gagner des points",
+    "bareme": "Chaque tranche de {achat} FCFA d’achats hors livraison rapporte 1 point. Échangez {points} points contre {montant} FCFA. Votre premier avis sur chaque produit livré rapporte {avis} points.",
+    "partager": "Partagez votre code. Vous recevrez {bonus} points à la première livraison de chaque filleul.",
+    "saisir": "Vous avez reçu un code ? Saisissez-le avant votre première livraison. Ce choix est définitif.",
+    "valider": "Enregistrer mon parrain",
+    "refus": "Code incorrect ou parrainage indisponible. Vérifiez le code et réessayez.",
+    "enregistre": "Votre parrain est enregistré."
   },
   "livreur": {
     "titre": "Sen Marché · Livreur",
@@ -1316,5 +1361,31 @@
       "trop-de-photos": "Vous avez envoyé beaucoup de photos aujourd’hui. Appelez-nous.",
       "erreur": "L’envoi a échoué. Réessayez."
     }
+  },
+  "tarifs": {
+    "lot": "Modifier les prix de cette page",
+    "nouvelle": "Créer une vente flash",
+    "modifier": "Modifier la vente",
+    "titre": "Titre",
+    "debut": "Début à Dakar",
+    "fin": "Fin à Dakar",
+    "aideLot": "Saisis les nouveaux prix en FCFA. Seules les valeurs modifiées seront enregistrées.",
+    "aide": "Saisis un prix réduit en FCFA pour chaque article inclus. Vide le champ pour retirer un article.",
+    "valider": "Enregistrer",
+    "ok": "Modifications enregistrées.",
+    "erreur": "Vérifie les dates, les prix et les promotions qui se chevauchent. Actualise si les données ont changé."
+  },
+  "bilan": {
+    "jours": "Chiffre d’affaires sur 30 jours",
+    "regions": "Ventes par région sur 30 jours",
+    "detail": "Détail quotidien",
+    "nouveaux": "Nouveaux clients aujourd’hui",
+    "succes": "Paiements réussis aujourd’hui",
+    "ventesPeriode": "Ventes sur la période",
+    "regionsPeriode": "Ventes par région sur la période",
+    "total": "Total encaissé",
+    "meilleurJour": "Meilleur jour : {date}, {montant}",
+    "aucuneVente": "Aucune vente encaissée sur cette période.",
+    "aucuneVenteRegion": "Aucune région n’a encore de vente sur cette période."
   }
 }

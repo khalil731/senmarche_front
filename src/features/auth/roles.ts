@@ -27,7 +27,11 @@ export const ROLES_SUPERVISION = ['ADMIN', 'SUPER_ADMIN'] as const satisfies Rol
 /** Tournées et preuves de livraison. */
 export const ROLES_LIVRAISON = ['LIVREUR'] as const satisfies Role[];
 
-export type Acteur = { id: string; roles: Role[] };
+export type Acteur = {
+  permissions?: import('../admin/permissions').ActionAgent[];
+  id: string;
+  roles: Role[];
+};
 
 export type ResultatRole =
   | { autorise: true; acteur: Acteur }

@@ -31,7 +31,11 @@ export async function chargerEtatAvisProduit(productId: string): Promise<EtatAvi
 
     const [ligneLivree, monAvis] = await Promise.all([
       prisma.orderItem.findFirst({
-        where: { productId, order: { customerId: session.user.id, status: 'LIVREE' } },
+        where: {
+          productId,
+          removedAt: null,
+          order: { customerId: session.user.id, status: 'LIVREE' },
+        },
         select: { id: true },
       }),
       prisma.review.findUnique({

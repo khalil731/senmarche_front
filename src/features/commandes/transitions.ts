@@ -1,4 +1,5 @@
-import type { OrderStatus } from '@/generated/prisma/client';
+import { affectation } from '../admin/profils';
+import type { OrderStatus, Prisma } from '@/generated/prisma/client';
 
 import { ROLES_ADMIN, aLeRole } from '@/features/auth/roles';
 import { crediterPointsLivraison } from '@/features/fidelite/credit';
@@ -21,11 +22,7 @@ export const TRANSITIONS_COMMANDE: Partial<Record<OrderStatus, readonly OrderSta
 };
 
 export type ResultatTransition =
-  | 'ok'
-  | 'introuvable'
-  | 'interdit'
-  | 'transition-invalide'
-  | 'paiement-non-rembourse';
+  'ok' | 'introuvable' | 'interdit' | 'transition-invalide' | 'paiement-non-rembourse';
 
 /** Transitions opérationnelles réservées à l'équipe, avec vérification optimiste d'état. */
 export async function transitionnerCommande(
@@ -40,7 +37,12 @@ export async function transitionnerCommande(
   });
   // L'acteur est passé en paramètre (une tâche planifiée n'a pas de session) :
   // les rôles sont donc relus ici, mais la liste vient de `roles.ts` (règle n° 4).
-  if (!acteur || acteur.isBlocked || !aLeRole(acteur.roles, ROLES_ADMIN)) return 'interdit';
+  if (!acteur || acteur.isBlocked) return 'interdit';
+  if (
+    !aLeRole(acteur.roles, ROLES_ADMIN) &&
+    !(acteur.roles.includes('AGENT') && (await affectation(actorId))?.actions.includes('statut'))
+  )
+    return 'interdit';
 
   return appliquerTransitionCommande(orderId, nextStatus, { byUserId: actorId, note });
 }
@@ -60,69 +62,86 @@ export async function appliquerTransitionCommande(
   nextStatus: OrderStatus,
   options: { byUserId?: string | null; note?: string } = {},
 ): Promise<ResultatTransition> {
+  return prisma.$transaction((tx) => transitionDansTransaction(tx, orderId, nextStatus, options));
+}
+
+export async function transitionDansTransaction(
+  tx: Prisma.TransactionClient,
+  orderId: string,
+  nextStatus: OrderStatus,
+  options: { byUserId?: string | null; note?: string },
+): Promise<ResultatTransition> {
   const actorId = options.byUserId ?? null;
   const note = options.note;
-
-  return prisma.$transaction(async (tx) => {
-    const commande = await tx.order.findUnique({
-      where: { id: orderId },
-      select: {
-        status: true,
-        payments: { select: { status: true } },
-        items: { select: { productId: true, quantity: true } },
-      },
+  await tx.$queryRaw`SELECT id FROM "Order" WHERE id=${orderId} FOR UPDATE`;
+  if (nextStatus === 'EN_LIVRAISON') {
+    const attente = await tx.orderItemReplacement.findFirst({
+      where: { status: 'PROPOSE', orderItem: { orderId } },
     });
-    if (!commande) return 'introuvable';
-    if (!TRANSITIONS_COMMANDE[commande.status]?.includes(nextStatus)) return 'transition-invalide';
-    if (
-      nextStatus === 'ANNULEE' &&
-      commande.payments.some((paiement) => paiement.status === 'SUCCES')
-    ) {
-      return 'paiement-non-rembourse';
-    }
-    if (
-      nextStatus === 'REMBOURSEE' &&
-      (!commande.payments.length ||
-        commande.payments.some((paiement) => paiement.status !== 'REMBOURSE'))
-    )
-      return 'paiement-non-rembourse';
+    const article = await tx.orderItem.findFirst({ where: { orderId, removedAt: null } });
+    if (attente || !article) return 'transition-invalide';
+  }
+  const commande = await tx.order.findUnique({
+    where: { id: orderId },
+    select: {
+      status: true,
+      payments: { select: { status: true } },
+      items: { where: { removedAt: null }, select: { productId: true, quantity: true } },
+    },
+  });
+  if (!commande) return 'introuvable';
+  if (!TRANSITIONS_COMMANDE[commande.status]?.includes(nextStatus)) return 'transition-invalide';
+  if (
+    nextStatus === 'ANNULEE' &&
+    commande.payments.some((paiement) => paiement.status === 'SUCCES')
+  ) {
+    return 'paiement-non-rembourse';
+  }
+  if (
+    nextStatus === 'REMBOURSEE' &&
+    (!commande.payments.some((paiement) => paiement.status === 'REMBOURSE') ||
+      commande.payments.some((paiement) => paiement.status === 'SUCCES'))
+  )
+    return 'paiement-non-rembourse';
 
-    if (nextStatus === 'ANNULEE') {
-      await tx.payment.updateMany({
-        where: { orderId, status: 'INITIE' },
-        data: { status: 'EXPIRE' },
+  if (nextStatus === 'ANNULEE') {
+    await tx.payment.updateMany({
+      where: { orderId, status: 'INITIE' },
+      data: { status: 'EXPIRE' },
+    });
+  }
+  const maj = await tx.order.updateMany({
+    where: { id: orderId, status: commande.status },
+    data: { status: nextStatus },
+  });
+  if (!maj.count) return 'transition-invalide';
+  // La marchandise revient en stock quand elle n'est jamais partie : commande
+  // annulée, ou remboursée avant l'expédition (annulation sous 10 minutes,
+  // rupture constatée en préparation). Après EN_LIVRAISON, elle est dehors :
+  // un remboursement ne la fait pas réapparaître.
+  if (
+    nextStatus === 'ANNULEE' ||
+    (nextStatus === 'REMBOURSEE' && doitReapprovisionner(commande.status))
+  ) {
+    for (const item of commande.items) {
+      await tx.product.update({
+        where: { id: item.productId },
+        data: { stock: { increment: item.quantity } },
       });
     }
-    const maj = await tx.order.updateMany({
-      where: { id: orderId, status: commande.status },
-      data: { status: nextStatus },
-    });
-    if (!maj.count) return 'transition-invalide';
-    // La marchandise revient en stock quand elle n'est jamais partie : commande
-    // annulée, ou remboursée avant l'expédition (annulation sous 10 minutes,
-    // rupture constatée en préparation). Après EN_LIVRAISON, elle est dehors :
-    // un remboursement ne la fait pas réapparaître.
-    if (nextStatus === 'ANNULEE' || (nextStatus === 'REMBOURSEE' && doitReapprovisionner(commande.status))) {
-      for (const item of commande.items) {
-        await tx.product.update({
-          where: { id: item.productId },
-          data: { stock: { increment: item.quantity } },
-        });
-      }
-    }
-    // Teranga Points : crédités dans la même transaction que la livraison
-    // (tâche 3.7). Si l'écriture des points échoue, la commande ne passe pas
-    // `LIVREE` — mieux vaut rejouer que devoir les recréditer à la main.
-    if (nextStatus === 'LIVREE') await crediterPointsLivraison(tx, orderId);
+  }
+  // Teranga Points : crédités dans la même transaction que la livraison
+  // (tâche 3.7). Si l'écriture des points échoue, la commande ne passe pas
+  // `LIVREE` — mieux vaut rejouer que devoir les recréditer à la main.
+  if (nextStatus === 'LIVREE') await crediterPointsLivraison(tx, orderId);
 
-    await tx.orderStatusEvent.create({
-      data: {
-        orderId,
-        status: nextStatus,
-        byUserId: actorId,
-        note: note?.trim().slice(0, 500) || null,
-      },
-    });
-    return 'ok';
+  await tx.orderStatusEvent.create({
+    data: {
+      orderId,
+      status: nextStatus,
+      byUserId: actorId,
+      note: note?.trim().slice(0, 500) || null,
+    },
   });
+  return 'ok';
 }

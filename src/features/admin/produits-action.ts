@@ -4,16 +4,10 @@ import { revalidatePath } from 'next/cache';
 
 import { ROLES_ADMIN, ROLES_CATALOGUE } from '@/features/auth/roles';
 import { verifierRole } from '@/features/auth/roles-serveur';
-import {
-  filtrerSelonDroits,
-  produitSchema,
-  publicationPossible,
-} from '@/features/admin/produit';
+import { filtrerSelonDroits, produitSchema, publicationPossible } from '@/features/admin/produit';
 import { prisma } from '@/lib/prisma';
 
-export type ReponseProduit =
-  | { success: true; id: string }
-  | { success: false; reason: string };
+export type ReponseProduit = { success: true; id: string } | { success: false; reason: string };
 
 /**
  * Crée ou met à jour une fiche produit (tâche 3.4).
@@ -27,7 +21,10 @@ export async function enregistrerProduit(input: unknown): Promise<ReponseProduit
   const saisie = produitSchema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_CATALOGUE);
+  const role = await verifierRole(
+    ROLES_CATALOGUE,
+    saisie.data.id ? 'modifierProduit' : 'creerProduit',
+  );
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const existant = saisie.data.id
@@ -39,6 +36,9 @@ export async function enregistrerProduit(input: unknown): Promise<ReponseProduit
   if (saisie.data.id && !existant) return { success: false, reason: 'introuvable' };
 
   const donnees = filtrerSelonDroits(saisie.data, role.acteur.roles, existant ?? undefined);
+  if (role.acteur.permissions?.includes('prix')) donnees.price = saisie.data.price;
+  if (role.acteur.permissions?.includes('publier')) donnees.status = saisie.data.status;
+  const restreint = role.acteur.permissions && !role.acteur.permissions.includes('publier');
   if (!publicationPossible(donnees.status, donnees.price)) {
     return { success: false, reason: 'prix-manquant' };
   }
@@ -56,13 +56,21 @@ export async function enregistrerProduit(input: unknown): Promise<ReponseProduit
     compareAt: donnees.compareAt ?? null,
     saleUnit: donnees.saleUnit,
     unitWeightG: donnees.unitWeightG ?? null,
-    stock: donnees.stock,
+    stock:
+      role.acteur.permissions && !role.acteur.permissions.includes('stock')
+        ? existant
+          ? undefined
+          : 0
+        : donnees.stock,
     isLocal: donnees.isLocal,
     isFeatured: donnees.isFeatured,
-    isActive: donnees.isActive,
+    isActive: restreint && existant ? undefined : donnees.isActive,
     status: donnees.status,
     seasonMonths: donnees.seasonMonths,
-    images: donnees.images,
+    images:
+      role.acteur.permissions && !role.acteur.permissions.includes('media')
+        ? undefined
+        : donnees.images,
     genderTarget: donnees.genderTarget ?? null,
   };
 
@@ -108,7 +116,7 @@ export async function basculerPublicationProduit(input: unknown): Promise<Repons
   const id = typeof input === 'object' && input !== null ? (input as { id?: unknown }).id : null;
   if (typeof id !== 'string' || id.length > 64) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN, 'publier');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const produit = await prisma.product.findUnique({
@@ -156,7 +164,7 @@ export async function ajusterStock(input: unknown): Promise<ReponseProduit> {
     return { success: false, reason: 'invalid' };
   }
 
-  const role = await verifierRole(ROLES_CATALOGUE);
+  const role = await verifierRole(ROLES_CATALOGUE, 'stock');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const produit = await prisma.product.update({

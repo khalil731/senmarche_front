@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { useRouter } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 
 import { ArrowLeft, Phone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -12,7 +12,7 @@ import { normaliserTelephoneSenegal, telephoneSenegalSchema } from '@/features/a
 
 export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string }) {
   const t = useTranslations('connexion');
-  const router = useRouter();
+  const locale = useLocale();
   const [telephone, setTelephone] = useState('');
   const [code, setCode] = useState('');
   const [etape, setEtape] = useState<'telephone' | 'code'>('telephone');
@@ -54,8 +54,10 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
         setErreur(t('codeInvalide'));
         return;
       }
-      router.push(resultat.data?.user.firstName ? '/compte' : '/bienvenue');
-      router.refresh();
+      sessionStorage.setItem('flash', 'Connexion réussie');
+      window.location.replace(
+        '/' + locale + (resultat.data?.user.firstName ? '/compte' : '/bienvenue'),
+      );
     } catch {
       setErreur(t('codeInvalide'));
     } finally {
@@ -86,9 +88,15 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
         <h1 className="mt-1 font-display text-3xl font-extrabold">{t('titre')}</h1>
         <p className="mt-2 leading-relaxed text-muted-foreground">{t('intro')}</p>
         <ol className="mt-5 grid gap-2 rounded-card bg-soft p-4 text-sm leading-relaxed">
-          <li><strong>1.</strong> {t('etapeTelephone')}</li>
-          <li><strong>2.</strong> {t('etapeCode')}</li>
-          <li><strong>3.</strong> {t('etapeCompte')}</li>
+          <li>
+            <strong>1.</strong> {t('etapeTelephone')}
+          </li>
+          <li>
+            <strong>2.</strong> {t('etapeCode')}
+          </li>
+          <li>
+            <strong>3.</strong> {t('etapeCompte')}
+          </li>
         </ol>
 
         {etape === 'telephone' ? (
@@ -112,14 +120,18 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
             <button
               type="submit"
               disabled={enCours}
-              className="touch-48 w-full rounded-pill bg-primary px-5 font-bold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="touch-48 w-full rounded-pill bg-primary px-5 font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
             >
               {enCours ? t('envoi') : t('envoyerCode')}
             </button>
           </form>
         ) : (
           <form onSubmit={verifierCode} className="mt-6 space-y-4">
-            <p className="rounded-card bg-soft p-4 text-sm leading-relaxed text-foreground">{t('codeEnvoye', { telephone })}<br />{t('codeExplication')}</p>
+            <p className="rounded-card bg-soft p-4 text-sm leading-relaxed text-foreground">
+              {t('codeEnvoye', { telephone })}
+              <br />
+              {t('codeExplication')}
+            </p>
             <label className="block">
               <span className="mb-1 block text-sm font-semibold">{t('codeLabel')}</span>
               <input
@@ -140,7 +152,7 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
             <button
               type="submit"
               disabled={enCours || code.length !== 6}
-              className="touch-48 w-full rounded-pill bg-primary px-5 font-bold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="touch-48 w-full rounded-pill bg-primary px-5 font-bold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
             >
               {enCours ? t('verification') : t('verifierCode')}
             </button>
@@ -161,7 +173,7 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
                 type="button"
                 disabled={enCours}
                 onClick={() => void envoyerCode()}
-                className="touch-48 rounded-pill px-2 font-semibold text-primary underline-offset-2 hover:underline disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-primary"
+                className="touch-48 rounded-pill px-2 font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
               >
                 {t('renvoyerCode')}
               </button>
@@ -170,7 +182,10 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
         )}
 
         {erreur ? (
-          <p role="alert" className="mt-4 rounded-card bg-soft p-3 text-sm font-semibold text-piment">
+          <p
+            role="alert"
+            className="mt-4 rounded-card bg-soft p-3 text-sm font-semibold text-piment"
+          >
             {erreur}
           </p>
         ) : null}
@@ -188,9 +203,11 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
               type="button"
               disabled={enCours}
               onClick={() => void connecterAvecGoogle()}
-              className="touch-48 flex w-full items-center justify-center gap-3 rounded-pill border border-border bg-background px-5 font-semibold disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="touch-48 flex w-full items-center justify-center gap-3 rounded-pill border border-border bg-background px-5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
             >
-              <span aria-hidden className="font-extrabold text-primary">G</span>
+              <span aria-hidden className="font-extrabold text-primary">
+                G
+              </span>
               {t('google')}
             </button>
           </>

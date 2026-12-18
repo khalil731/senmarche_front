@@ -23,7 +23,7 @@ export async function rembourserCommande(input: unknown): Promise<ReponseRembour
   const saisie = demandeRemboursementSchema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN,'rembourser');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   try {

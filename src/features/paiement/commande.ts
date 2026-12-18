@@ -1,3 +1,4 @@
+import { offreActive, prixEffectif } from '@/features/catalog/flash';
 import { randomInt } from 'node:crypto';
 
 import { publicProductWhere, estProduitPublic } from '@/features/catalog/visibility';
@@ -7,6 +8,7 @@ import {
   reductionPourPoints,
   utilisationPointsValide,
 } from '@/features/fidelite/bareme';
+import {montantEligible} from '../promos/selection'
 import { evaluerCodePromo, normaliserCodePromo } from '@/features/promos/code';
 import { margeSenMarche, partPartenaire } from '@/lib/money';
 import { prisma } from '@/lib/prisma';
@@ -17,6 +19,7 @@ export type ErreurPaiement =
   | 'non-connecte'
   | 'adresse'
   | 'panier'
+  | 'prix-modifie'
   | 'stock'
   | 'minimum'
   | 'points'
@@ -47,13 +50,14 @@ export async function preparerCommandePaiement(
   pointsUtilises = 0,
   /** Code promo saisi au panier (tâche 3.9). */
   codePromo?: string,
+  sousTotalAffiche?: number,
 ): Promise<CommandePrete | ErreurPaiement> {
   if (!['matin', 'midi', 'soir'].includes(slot)) return 'panier';
   if (!Number.isInteger(pointsUtilises) || pointsUtilises < 0) return 'points';
 
   try {
     return await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))`;
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))::text`;
       const paiementOuvert = await tx.order.findFirst({
         where: {
           customerId: userId,
@@ -89,7 +93,11 @@ export async function preparerCommandePaiement(
         }),
         tx.cart.findUnique({
           where: { userId },
-          include: { items: { include: { product: { include: { partner: true } } } } },
+          include: {
+            items: {
+              include: { product: { include: { partner: true, flashSales: offreActive() } } },
+            },
+          },
         }),
       ]);
       if (
@@ -109,16 +117,21 @@ export async function preparerCommandePaiement(
           throw new ErreurCommande('stock');
         if (
           product.partnerId &&
-          (product.costPrice === null || product.costPrice > product.price)
+          (product.costPrice === null || product.costPrice > prixEffectif(product))
         ) {
           throw new ErreurCommande('indisponible');
         }
-        return { product, quantity };
+        return {
+          product: { ...product, prixCatalogue: product.price, price: prixEffectif(product) },
+          quantity,
+        };
       });
       const subtotal = lignes.reduce(
         (sum, { product, quantity }) => sum + product.price * quantity,
         0,
       );
+      if (sousTotalAffiche !== undefined && subtotal !== sousTotalAffiche)
+        throw new ErreurCommande('prix-modifie');
       // Plus de minimum de commande au lancement (cadrage 1.2) : `minOrder` vaut
       // 0 partout, donc ce garde-fou ne bloque personne. On le garde malgré
       // tout — c'est la seule place où un seuil se vérifie, le jour où une zone
@@ -172,8 +185,11 @@ export async function preparerCommandePaiement(
             active: true,
           },
         });
+        const cible=promo?await tx.setting.findUnique({where:{key:'promo:'+promo.id}}):null
+        const eligible=montantEligible(lignes,cible?.value??[])
+        if(!eligible)throw new ErreurCommande('code-promo')
         const verdict = evaluerCodePromo(promo, {
-          subtotal,
+          subtotal:eligible,
           userId,
           niveau: compteFidelite?.tier ?? 'BRONZE',
         });
@@ -209,7 +225,7 @@ export async function preparerCommandePaiement(
         const reserve = await tx.product.updateMany({
           where: {
             id: product.id,
-            price: product.price,
+            price: product.prixCatalogue,
             stock: { gte: quantity },
             ...publicProductWhere(),
           },

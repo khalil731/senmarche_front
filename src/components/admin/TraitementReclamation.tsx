@@ -64,7 +64,7 @@ export function TraitementReclamation({ claimId }: { claimId: string }) {
           placeholder={t('resolution')}
           className="touch-48 min-w-48 flex-1 rounded-pill border border-border bg-background px-4"
         />
-        <button
+        <button data-confirmer=""
           type="button"
           disabled={enCours || resolution.trim().length < 3}
           onClick={() => void enregistrer()}

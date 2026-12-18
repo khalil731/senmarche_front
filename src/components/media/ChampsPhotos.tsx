@@ -1,4 +1,5 @@
 'use client';
+import {Photo} from './Photo'
 
 import { useRef, useState } from 'react';
 
@@ -90,15 +91,10 @@ export function ChampsPhotos({
             <li key={url} className="w-28">
               {/* Volontairement une balise native : l'URL vient d'être créée
                   et n'a pas besoin de l'optimiseur d'images. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={url}
-                alt={t('apercu', { rang: index + 1 })}
-                className="h-28 w-28 rounded-card border border-border object-cover"
-              />
+              <Photo url={url} alt={t("apercu",{rang:index+1})}/>
               <div className="mt-1 flex flex-wrap gap-1">
                 {catalogue && index > 0 ? (
-                  <button
+                  <button data-confirmer=""
                     type="button"
                     onClick={() =>
                       onChange([url, ...valeurs.filter((autre) => autre !== url)])
@@ -113,7 +109,7 @@ export function ChampsPhotos({
                     {t('vignette')}
                   </span>
                 ) : null}
-                <button
+                <button data-confirmer=""
                   type="button"
                   onClick={() => onChange(valeurs.filter((autre) => autre !== url))}
                   className="touch-48 inline-flex items-center gap-1 rounded-pill border border-border px-2 text-xs font-semibold"

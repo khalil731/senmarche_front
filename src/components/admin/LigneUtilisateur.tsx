@@ -1,4 +1,5 @@
 'use client';
+import { libelles } from '@/features/admin/permissions';
 
 import { useState } from 'react';
 
@@ -19,7 +20,10 @@ import { basculerBlocage, changerRoles } from '@/features/admin/utilisateurs-act
 export function LigneUtilisateur({
   utilisateur,
   modifiables,
+  profils,
+  actuel,
   estMoi,
+  permissions,
 }: {
   utilisateur: {
     id: string;
@@ -30,8 +34,11 @@ export function LigneUtilisateur({
     isBlocked: boolean;
     commandes: number;
   };
+  actuel?: string;
+  profils: import('@/features/admin/profils').Profil[];
   modifiables: string[];
   estMoi: boolean;
+  permissions?: string[];
 }) {
   const t = useTranslations('admin.utilisateurs');
   const router = useRouter();
@@ -39,17 +46,21 @@ export function LigneUtilisateur({
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
 
+  const [profil, setProfil] = useState('');
   const inchange =
+    !profil &&
     roles.length === utilisateur.roles.length &&
     roles.every((role) => utilisateur.roles.includes(role));
 
-  async function executer(action: () => Promise<{ success: boolean; reason?: string }>) {
+  async function executer(
+    action: () => Promise<{ success: boolean; mail?: string; reason?: string }>,
+  ) {
     setEnCours(true);
     setMessage('');
     try {
       const reponse = await action();
       if (reponse.success) {
-        setMessage(t('fait'));
+        setMessage([t('fait'), reponse.mail].join(' '));
         router.refresh();
         return;
       }
@@ -87,7 +98,7 @@ export function LigneUtilisateur({
         </p>
       </div>
 
-      <fieldset className="mt-3">
+      <fieldset disabled={!!permissions || estMoi} className="mt-3">
         <legend className="sr-only">{t('rolesDe', { nom: utilisateur.nom })}</legend>
         <div className="flex flex-wrap gap-2">
           {utilisateur.roles
@@ -122,25 +133,52 @@ export function LigneUtilisateur({
           ))}
         </div>
       </fieldset>
+      {!permissions && !estMoi && roles.includes('AGENT') && (
+        <select
+          aria-label="Affectation agent"
+          className="my-2 max-w-full rounded-xl border p-2"
+          value={profil}
+          onChange={(e) => setProfil(e.target.value)}
+        >
+          <option value="">{actuel ? 'Profil · ' + actuel : 'Attribuer un profil'}</option>
+          {profils.map((p) => (
+            <option key={p.nom} value={p.nom}>
+              {p.nom} · {p.actions.map((a) => libelles[a]).join(', ')}
+            </option>
+          ))}
+        </select>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
+          data-confirmer=""
           type="button"
-          disabled={enCours || inchange}
-          onClick={() => void executer(() => changerRoles({ userId: utilisateur.id, roles }))}
-          className="touch-48 inline-flex items-center rounded-pill bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          disabled={!!permissions || estMoi || enCours || inchange}
+          onClick={() =>
+            void executer(() =>
+              changerRoles({ userId: utilisateur.id, roles, profil: profil || actuel }),
+            )
+          }
+          className="touch-48 inline-flex items-center rounded-pill bg-primary px-5 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
         >
           {t('enregistrerRoles')}
         </button>
         <button
+          data-confirmer=""
           type="button"
-          disabled={enCours || (estMoi && !utilisateur.isBlocked)}
+          disabled={
+            (!!permissions &&
+              (!permissions.includes('bloquer') ||
+                utilisateur.roles.some((r) => !['CLIENT', 'LIVREUR'].includes(r)))) ||
+            enCours ||
+            estMoi
+          }
           onClick={() =>
             void executer(() =>
               basculerBlocage({ userId: utilisateur.id, bloquer: !utilisateur.isBlocked }),
             )
           }
-          className="touch-48 inline-flex items-center rounded-pill border border-border px-5 text-sm font-semibold disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill border border-border px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
         >
           {utilisateur.isBlocked ? t('debloquer') : t('bloquer')}
         </button>

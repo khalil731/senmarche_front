@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { crediterBonus } from '@/features/fidelite/credit';
 import { headers } from 'next/headers';
 
 import {
@@ -28,7 +29,7 @@ export type ResultatAvis =
  * compte a bien reçu ce produit**. Le client n'envoie que l'identifiant du
  * produit, jamais son droit d'écrire.
  *
- * `upsert` sur la clé `(userId, productId)` : un client a un avis par produit,
+ * Insertion unique sur la clé `(userId, productId)` : un client a un avis par produit,
  * qu'il peut corriger. La moyenne et le compteur de la fiche sont recalculés
  * dans la même transaction, à partir des avis publiés — sinon l'étoile affichée
  * et les avis listés racontent deux histoires différentes.
@@ -59,7 +60,11 @@ export async function deposerAvis(input: unknown): Promise<ResultatAvis> {
 
     const [ligneLivree, avisExistant] = await Promise.all([
       prisma.orderItem.findFirst({
-        where: { productId, order: { customerId: utilisateur.id, status: 'LIVREE' } },
+        where: {
+          productId,
+          removedAt: null,
+          order: { customerId: utilisateur.id, status: 'LIVREE' },
+        },
         select: { id: true },
       }),
       prisma.review.findUnique({
@@ -76,11 +81,21 @@ export async function deposerAvis(input: unknown): Promise<ResultatAvis> {
     if (!depotAutorise(etat)) return { success: false, reason: 'non-achete' };
 
     await prisma.$transaction(async (tx) => {
-      await tx.review.upsert({
-        where: { userId_productId: { userId: utilisateur.id, productId } },
-        create: { userId: utilisateur.id, productId, rating, comment },
-        update: { rating, comment },
+      const cle = { userId: utilisateur.id, productId };
+      const ajout = await tx.review.createMany({
+        data: [{ ...cle, rating, comment }],
+        skipDuplicates: true,
       });
+      if (ajout.count) {
+        await crediterBonus(
+          tx,
+          utilisateur.id,
+          'AVIS',
+          JSON.stringify([utilisateur.id, productId]),
+        );
+      } else {
+        await tx.review.update({ where: { userId_productId: cle }, data: { rating, comment } });
+      }
 
       const resume = await tx.review.aggregate({
         where: { productId, approved: true },
@@ -101,6 +116,7 @@ export async function deposerAvis(input: unknown): Promise<ResultatAvis> {
     return { success: false, reason: 'indisponible' };
   }
 
+  revalidatePath('/[locale]/compte/fidelite', 'page');
   revalidatePath(CHEMIN_FICHE, 'page');
   return { success: true };
 }

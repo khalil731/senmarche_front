@@ -8,6 +8,10 @@ import { PreferencesMouvement } from '@/components/motion/PreferencesMouvement';
 import { locales, site } from '@/config/site';
 
 import '../globals.css';
+import { Suspense } from 'react';
+import { espace } from '@/features/auth/espace';
+import {Confirmations} from '@/components/layout/Confirmations'
+import { Retour } from '@/components/layout/Retour';
 
 // Polices servies depuis le repo (et non next/font/google) : le build ne doit
 // dépendre d'aucun accès réseau à fonts.googleapis.com. Ce sont les fichiers
@@ -67,15 +71,22 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
       <body className="flex min-h-full flex-col">
         {/* Économie de données → data-motion="reduced" sur <html>, d'où toutes
             les animations se taisent (règle n° 8). */}
-        <PreferencesMouvement />
+        <PreferencesMouvement /><Confirmations/>
 
         {/* Les composants clients (barre basse, recherche) lisent leurs textes
             via `useTranslations` : sans ce fournisseur, ils n'ont pas de
             contexte et toute la page tombe. */}
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <Suspense fallback={null}>
+            <Session />
+          </Suspense>
           {children}
         </NextIntlClientProvider>
       </body>
     </html>
   );
+}
+
+async function Session() {
+  return <Retour user={await espace()} />;
 }

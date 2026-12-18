@@ -25,6 +25,7 @@ export function GrilleProduits({
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {produits.map((produit, rang) => (
         <li
+          data-public={produit.genderTarget}
           key={produit.id}
           className="anim-apparition"
           style={{ '--rang': Math.min(rang, RANG_MAX_CASCADE) } as React.CSSProperties}

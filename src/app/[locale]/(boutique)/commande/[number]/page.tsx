@@ -1,3 +1,4 @@
+import {ReceiptText as PageIcon} from 'lucide-react';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -55,7 +56,7 @@ export default async function PageRetourCommande({
       <p className="text-sm font-semibold text-primary">
         {t('numero', { number: commande.number })}
       </p>
-      <h1 className="mt-2 font-display text-3xl font-extrabold">{t(`${cleEtat}.titre`)}</h1>
+      <h1 className="mt-2 font-display text-3xl font-extrabold"><PageIcon className="pageIcon" aria-hidden/>{t(`${cleEtat}.titre`)}</h1>
       <p className="mt-3 text-muted-foreground">{t(`${cleEtat}.texte`)}</p>
       {etatFinal.status === 'EN_ATTENTE_PAIEMENT' ? (
         <p className="mt-4 rounded-card bg-soft p-4 text-sm">{t('attente.conseil')}</p>

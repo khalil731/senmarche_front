@@ -24,13 +24,17 @@ export async function appliquerCallbackDeboursement(
   if (!statut.ok) return 'indisponible';
 
   if (statut.etat === 'success') {
-    await finaliserRemboursement({ refundId: remboursement.id, reference: jeton, brut: statut.brut });
+    await finaliserRemboursement({
+      refundId: remboursement.id,
+      reference: jeton,
+      brut: statut.brut,
+    });
     return 'traite';
   }
 
   if (statut.etat === 'failed') {
-    await prisma.refund.update({
-      where: { id: remboursement.id },
+    await prisma.refund.updateMany({
+      where: { id: remboursement.id, providerRef: jeton, status: { not: 'REUSSI' } },
       data: {
         status: 'ECHEC',
         lastError: 'deboursement-echoue',
@@ -41,8 +45,8 @@ export async function appliquerCallbackDeboursement(
   }
 
   // created / pending / inconnu : rien ne change, et surtout aucun délai promis.
-  await prisma.refund.update({
-    where: { id: remboursement.id },
+  await prisma.refund.updateMany({
+    where: { id: remboursement.id, providerRef: jeton, status: { not: 'REUSSI' } },
     data: { status: 'EN_COURS', rawPayload: JSON.parse(JSON.stringify(statut.brut)) },
   });
   return 'en-cours';

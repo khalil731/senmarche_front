@@ -46,9 +46,9 @@ describe('niveaux', () => {
 
 describe('conversion en réduction', () => {
   it('convertit par tranches entières', () => {
-    expect(reductionPourPoints(100)).toBe(500);
-    expect(reductionPourPoints(150)).toBe(500);
-    expect(reductionPourPoints(250)).toBe(1_000);
+    expect(reductionPourPoints(100)).toBe(200);
+    expect(reductionPourPoints(150)).toBe(200);
+    expect(reductionPourPoints(250)).toBe(400);
     expect(reductionPourPoints(99)).toBe(0);
   });
 
@@ -64,8 +64,8 @@ describe('pointsMaximumUtilisables', () => {
   });
 
   it('se borne au panier et laisse au moins 1 FCFA à payer', () => {
-    expect(pointsMaximumUtilisables(10_000, 1_000, 0)).toBe(100);
-    expect(pointsMaximumUtilisables(10_000, 400, 0)).toBe(0);
+    expect(pointsMaximumUtilisables(10_000, 1_000, 0)).toBe(400);
+    expect(pointsMaximumUtilisables(10_000, 400, 0)).toBe(100);
   });
 
   it('ne rend rien sans solde ni panier', () => {

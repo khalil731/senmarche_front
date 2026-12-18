@@ -1,3 +1,6 @@
+import { Info } from '@/components/admin/Info';
+import { Tags as PageIcon } from 'lucide-react';
+import { Tarifs } from '@/components/admin/Tarifs';
 import { getTranslations } from 'next-intl/server';
 
 import { FormulairePromo } from '@/components/admin/FormulairePromo';
@@ -13,19 +16,25 @@ export default async function PagePromotionsAdmin({
   params,
 }: PageProps<'/[locale]/admin/promotions'>) {
   const { locale } = await params;
-  await requireRole(rolesSection('promotions'), locale);
+  const acteur = await requireRole(rolesSection('promotions'), locale, 'promotions');
 
-  const [t, { codes, ventesFlash }] = await Promise.all([
+  const [t, { codes, ventesFlash, produits }] = await Promise.all([
     getTranslations('admin.promotions'),
     listerPromotions(),
   ]);
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('titre')}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('titre')}
+      </h1>
+      <Info texte="Un code est saisi au paiement. Une vente flash applique automatiquement le nouveau prix entre les dates indiquées. Deux ventes flash ne peuvent pas se chevaucher pour un même article." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitre')}</p>
 
-      <FormulairePromo />
+      {(!acteur.permissions || acteur.permissions.includes('codePromo')) && (
+        <FormulairePromo produits={produits} />
+      )}
 
       <h2 className="mt-8 font-display text-lg font-bold">{t('codesExistants')}</h2>
       {codes.length === 0 ? (
@@ -45,7 +54,9 @@ export default async function PagePromotionsAdmin({
                   {code.percentOff !== null
                     ? t('pourcentage', { valeur: code.percentOff })
                     : t('montant', { valeur: formatFcfa(code.amountOff ?? 0) })}
-                  {code.minOrder > 0 ? ` · ${t('minimum', { valeur: formatFcfa(code.minOrder) })}` : ''}
+                  {code.minOrder > 0
+                    ? ` · ${t('minimum', { valeur: formatFcfa(code.minOrder) })}`
+                    : ''}
                   {code.tierOnly ? ` · ${t('niveau', { niveau: code.tierOnly })}` : ''}
                   {code.userId ? ` · ${t('cible')}` : ''}
                 </span>
@@ -61,13 +72,26 @@ export default async function PagePromotionsAdmin({
               <span className="text-sm font-semibold">
                 {code.active ? t('actif') : t('inactif')}
               </span>
-              <BasculePromo id={code.id} actif={code.active} />
+              <p className="text-sm">
+                {code.ids.length
+                  ? produits
+                      .filter((p) => code.ids.includes(p.id))
+                      .map((p) => p.name)
+                      .join(', ')
+                  : 'Tout le catalogue'}
+              </p>
+              {(!acteur.permissions || acteur.permissions.includes('activerPromo')) && (
+                <BasculePromo id={code.id} actif={code.active} />
+              )}
             </li>
           ))}
         </ul>
       )}
 
       <h2 className="mt-8 font-display text-lg font-bold">{t('ventesFlash')}</h2>
+      {(!acteur.permissions || acteur.permissions.includes('flash')) && (
+        <Tarifs produits={produits} />
+      )}
       {ventesFlash.length === 0 ? (
         <p className="mt-3 rounded-card border border-border bg-background p-5 text-muted-foreground">
           {t('aucuneVenteFlash')}
@@ -82,11 +106,18 @@ export default async function PagePromotionsAdmin({
                 {vente.endsAt.toISOString().slice(0, 16).replace('T', ' ')} ·{' '}
                 {t('produitsEnVente', { nombre: vente._count.items })}
               </span>
+              <p>
+                {vente.items
+                  .map((i) => produits.find((p) => p.id === i.productId)?.name)
+                  .join(', ')}
+              </p>
+              {(!acteur.permissions || acteur.permissions.includes('flash')) && (
+                <Tarifs produits={produits} vente={vente} />
+              )}
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-sm text-muted-foreground">{t('ventesFlashLecture')}</p>
     </div>
   );
 }

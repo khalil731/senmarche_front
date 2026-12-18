@@ -1,3 +1,4 @@
+import { expirerRemplacements } from '@/features/commandes/expiration-remplacements';
 import { timingSafeEqual } from 'node:crypto';
 
 import { expirerCommandesNonPayees } from '@/features/commandes/expiration';
@@ -16,7 +17,11 @@ export async function GET(request: Request) {
 
   try {
     const resultat = await expirerCommandesNonPayees();
-    return Response.json({ ok: true, ...resultat });
+    return Response.json({
+      ok: true,
+      ...resultat,
+      remplacementsExpires: await expirerRemplacements(),
+    });
   } catch {
     return new Response('Could not expire pending orders', { status: 500 });
   }

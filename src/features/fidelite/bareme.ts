@@ -3,11 +3,6 @@ import { fidelite } from '@/config/site';
 /**
  * Barème des Teranga Points (tâche 3.7).
  *
- * ⚠️ **Barème provisoire.** La commanditaire n'a pas confirmé la question 6.1 :
- * les valeurs viennent de `src/config/site.ts` et peuvent changer. D'où deux
- * précautions tenues partout : aucun écran public ne promet un taux, et aucune
- * valeur n'est recopiée en dur ailleurs que dans la configuration.
- *
  * Les calculs restent entiers : un point est un entier, un FCFA aussi
  * (règle n° 1).
  */
@@ -50,8 +45,8 @@ export function prochainNiveau(
 /**
  * Réduction obtenue par des points, en FCFA.
  *
- * Conversion par tranches : 100 points donnent 500 FCFA, 150 points donnent
- * toujours 500 FCFA. Les points qui ne font pas une tranche restent au compte
+ * Conversion par tranches : 100 points donnent 200 FCFA, 150 points donnent
+ * toujours 200 FCFA. Les points qui ne font pas une tranche restent au compte
  * plutôt que de disparaître — `pointsConsommes` dit lesquels sont débités.
  */
 export function reductionPourPoints(points: number): number {
