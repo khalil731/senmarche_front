@@ -1,14 +1,13 @@
 import { z } from 'zod';
 
 /**
- * E-mail du compte : facultatif, et **jamais** un moyen de connexion.
+ * E-mail du compte : facultatif, utilisable pour la connexion par code Brevo.
  *
  * Un compte créé par OTP reçoit un e-mail technique
  * (`221771234567@phone.senmarche.invalid`) parce que Better Auth en exige un.
  * Ce n'est pas une adresse : elle ne s'affiche pas au client et ne reçoit
  * rien. Le client peut en déclarer une vraie s'il le souhaite — pour un reçu,
- * plus tard — ou n'en déclarer aucune. On entre dans Sen Marché par son
- * téléphone, point.
+ * plus tard — ou n'en déclarer aucune. La connexion par e-mail permet la recette sans SMS.
  *
  * Module pur : utilisable côté client comme côté serveur.
  */

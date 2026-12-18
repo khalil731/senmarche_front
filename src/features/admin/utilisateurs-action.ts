@@ -207,7 +207,8 @@ export async function creerCompte(input: unknown): Promise<ReponseCreation> {
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
   const role = await verifierRole(ROLES_SUPERVISION, 'creerCompte');
-  if (!role.autorise) return { success: false, reason: 'forbidden' };
+  if (!role.autorise || !role.acteur.roles.includes('SUPER_ADMIN'))
+    return { success: false, reason: 'forbidden' };
 
   const verdict = changementRolesAutorise({
     rolesActeur: role.acteur.roles,
@@ -266,7 +267,13 @@ export async function creerCompte(input: unknown): Promise<ReponseCreation> {
     revalidatePath('/[locale]/admin/utilisateurs', 'page');
     return {
       success: true,
-      mail: profil ? await notifierAgent(saisie.data.email, profil) : undefined,
+      mail: await notifierAgent(
+        saisie.data.email,
+        profil ?? {
+          nom: verdict.roles.filter((r) => r !== 'CLIENT').join(' / ') || 'Client',
+          actions: [],
+        },
+      ),
       id: compte.id,
     };
   } catch (erreur) {

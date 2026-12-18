@@ -18,14 +18,20 @@ import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 import { PrismaClient } from '../src/generated/prisma/client';
-import { emailTechniquePour } from '../src/features/auth/email';
+import { emailFacultatifSchema, emailTechniquePour } from '../src/features/auth/email';
 
-const [telephone, prenom] = process.argv.slice(2);
+const [telephone, prenom, email] = process.argv.slice(2);
 
 if (!telephone || !/^\+221\d{9}$/.test(telephone)) {
-  console.error('Usage : pnpm admin:premier +221XXXXXXXXX [Prénom]');
+  console.error('Usage : pnpm admin:premier +221XXXXXXXXX [Prénom] [email]');
   process.exit(1);
 }
+
+if (email && !emailFacultatifSchema.safeParse(email).success) {
+  console.error('Adresse e-mail invalide');
+  process.exit(1);
+}
+const adresse = email?.trim().toLowerCase();
 
 const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
@@ -44,14 +50,17 @@ async function principal(numero: string) {
   const compte = existant
     ? await prisma.user.update({
         where: { id: existant.id },
-        data: { roles: [...new Set([...existant.roles, 'CLIENT', 'SUPER_ADMIN'] as const)] },
+        data: {
+          roles: [...new Set([...existant.roles, 'CLIENT', 'SUPER_ADMIN'] as const)],
+          ...(adresse ? { email: adresse, emailVerified: false } : {}),
+        },
         select: { id: true, roles: true },
       })
     : await prisma.user.create({
         data: {
           phone: numero,
           phoneVerified: false,
-          email: emailTechniquePour(numero),
+          email: adresse || emailTechniquePour(numero),
           emailVerified: false,
           firstName: prenom?.trim() || null,
           name: prenom?.trim() || '',

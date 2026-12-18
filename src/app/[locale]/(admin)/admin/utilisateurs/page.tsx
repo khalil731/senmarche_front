@@ -62,9 +62,7 @@ export default async function PageUtilisateursAdmin({
 
       {(!acteur.permissions || acteur.permissions.includes('evenement')) && <Evenement />}
       {!acteur.permissions && <Profils liste={liste} superAdmin={superAdmin} />}
-      {(!acteur.permissions || acteur.permissions.includes('creerCompte')) && (
-        <FormulaireCompte profils={liste} rolesPossibles={modifiables} />
-      )}
+      {superAdmin && <FormulaireCompte profils={liste} rolesPossibles={modifiables} />}
 
       <form action="" className="mt-5 flex flex-wrap gap-2">
         <label htmlFor="recherche-utilisateur" className="sr-only">
@@ -75,7 +73,7 @@ export default async function PageUtilisateursAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('recherchePlaceholder')}
-          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-[1_1_14rem]"
         />
         <label htmlFor="filtre-role" className="sr-only">
           {t('filtreRole')}
