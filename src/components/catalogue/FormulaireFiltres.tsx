@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useTransition } from 'react';
+import { useEffect, useRef, useTransition } from 'react';
 
 import { usePathname, useRouter } from '@/i18n/navigation';
 
@@ -38,6 +38,12 @@ export function FormulaireFiltres({
   const chemin = usePathname();
   const formulaire = useRef<HTMLFormElement>(null);
   const [enCours, demarrer] = useTransition();
+
+  // Tablette et plus : le volet « Prix et filtres » est toujours ouvert.
+  useEffect(() => {
+    const volet = formulaire.current?.querySelector<HTMLDetailsElement>('[data-filtres-plus]');
+    if (volet && window.matchMedia('(min-width: 768px)').matches) volet.open = true;
+  }, []);
 
   function soumettre(evenement: React.FormEvent<HTMLFormElement>) {
     evenement.preventDefault();

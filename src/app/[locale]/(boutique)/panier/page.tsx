@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 
 import { PanierClient } from '@/components/shop/PanierClient';
+import { paiementDemoActif } from '@/features/paiement/demo-regle';
 import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
@@ -35,6 +36,7 @@ export default async function PagePanier() {
     <PanierClient
       compteId={session?.user.id ?? null}
       soldePoints={fidelite?.balance ?? 0}
+      paiementDemo={paiementDemoActif()}
       adresses={adresses.map((adresse) => ({
         id: adresse.id,
         label: adresse.label,

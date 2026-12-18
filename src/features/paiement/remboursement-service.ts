@@ -69,7 +69,7 @@ export async function executerRemboursement(entree: {
   // le numéro du client, qui doit être vérifié — on ne vire pas sur un numéro
   // que personne n'a confirmé.
   let destination: string | null = null;
-  if (paiement.provider !== 'WAVE') {
+  if (paiement.provider !== 'WAVE' && paiement.provider !== 'DEMO') {
     if (!commande.customer.phoneVerified) return { ok: false, raison: 'destination-inconnue' };
     destination = aliasPaydunya(commande.customer.phone);
     if (!destination) return { ok: false, raison: 'destination-inconnue' };
@@ -88,8 +88,11 @@ export async function executerRemboursement(entree: {
 
   if (remboursement === 'en-cours') return { ok: true, etat: 'en-cours' };
 
+  // Paiement de démonstration : rien n'a été encaissé, rien ne repart.
   const envoi =
-    paiement.provider === 'WAVE'
+    paiement.provider === 'DEMO'
+      ? ({ ok: true, etat: 'fait', reference: `DEMO-${remboursement.id}`, brut: { demonstration: true } } satisfies Envoi)
+      : paiement.provider === 'WAVE'
       ? await envoyerChezWave(paiement.providerRef)
       : await envoyerChezPaydunya({
           refundId: remboursement.id,

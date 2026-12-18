@@ -58,6 +58,14 @@ Premier passage réel de `pnpm lint && pnpm typecheck && pnpm test` + `pnpm buil
 - **`SHADOW_DATABASE_URL` doit exister** : `prisma.config.ts` la lit avec `env()`, sans valeur par défaut, donc si elle manque **toutes** les commandes prisma échouent au chargement du fichier de config — y compris celles qui n'ont aucun besoin d'une base jetable.
 - **`--skip-seed` n'existe plus** sur Prisma 7 : `pnpm db:reset` était cassé, il est redevenu `prisma migrate reset --force` (le seed est déclaré dans `prisma.config.ts`, il part tout seul).
 
+## Recette et préproduction (18 déc. 2026)
+Voir `docs/11_RECETTE_ET_DEPLOIEMENT.md` (bilan des sprints 0 à 3, mise en ligne, ce qui reste à fournir).
+- **`RECETTE_CODES`** (`features/auth/recette.ts`) : numéros qui se connectent avec un code fixe, sans SMS ; **`PAIEMENT_DEMO=1`** (`features/paiement/demo.ts`) : paiement fictif, prestataire `DEMO`, aucun argent. Les deux vivent dans les variables de l'hébergeur et **se retirent avant l'ouverture au public**. Un paiement `DEMO` ne contacte jamais Wave ni PayDunya, remboursement compris.
+- **`pnpm admin:premier +221XXXXXXXXX Prénom`** donne `SUPER_ADMIN` sur une base neuve (aucun mot de passe).
+- **Retours à l'utilisateur** : `components/layout/Retour.tsx` transforme tout `role="status"` / `role="alert"` apparu dans la page en toast. Une erreur se pose en `role="alert"` (ou en `text-piment`) ; un texte « en cours… » (terminé par `…`) ou marqué `data-sans-toast` n'en produit pas. Pour un toast explicite : `notifier()` ; pour un toast après rechargement : `annoncer()` (`components/layout/annonces.ts`).
+- **Confirmations** : `data-confirmer` sur un bouton ou un formulaire ouvre `Confirmations.tsx` ; `data-confirmer-titre`, `data-confirmer-bouton`, `data-danger` en option. Pas de `data-confirmer` sur un bouton qui est déjà lui-même la confirmation.
+- **Ton** : le parcours client tutoie ; pages légales et tableau de bord vouvoient.
+
 ## Commandes
 ```
 pnpm dev            # lancer

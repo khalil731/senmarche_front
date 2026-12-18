@@ -14,6 +14,14 @@
   /* Rose bissap de la charte. Réservé aux grands aplats (dégradés, illustrations) :
      en blanc dessus il ne fait que 3,96:1, donc jamais pour du texte courant. */
   --bissap: #e0457b;
+  /* Accueil : vert vif des lueurs, fond profond du héros, dégradé fidélité */
+  --vert-vif: #18a15f;
+  --foret: #06372d;
+  --gradient-hero-accueil:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 197 61 / 0.28), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(24 161 95 / 0.45), transparent 60%),
+    linear-gradient(150deg, #06372d 0%, #0b6e4f 55%, #0d5a43 100%);
+  --gradient-teranga: linear-gradient(135deg, #b45309 0%, #ff8a00 45%, #ffc53d 100%);
 
   /* Texte & surfaces */
   --background: var(--teranga);
@@ -149,6 +157,8 @@
   --color-nuit: var(--nuit);
   --color-teranga: var(--teranga);
   --color-bissap: var(--bissap);
+  --color-vert-vif: var(--vert-vif);
+  --color-foret: var(--foret);
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);

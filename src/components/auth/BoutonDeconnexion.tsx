@@ -4,10 +4,12 @@ import { LogOut } from 'lucide-react';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useTranslations } from 'next-intl';
+import { annoncer } from '@/components/layout/annonces';
 import { authClient } from '@/lib/auth-client';
 
 export function BoutonDeconnexion() {
   const t = useTranslations('profil');
+  const tc = useTranslations('confirmation');
   const locale = useLocale();
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState(false);
@@ -22,8 +24,8 @@ export function BoutonDeconnexion() {
         return;
       }
       window.localStorage.removeItem('senmarche:genre');
-      sessionStorage.setItem('flash', 'Déconnexion réussie');
-      window.location.replace('/' + locale + '/connexion');
+      annoncer({ cle: 'deconnexion' });
+      window.location.replace('/' + locale);
     } catch {
       setErreur(true);
     } finally {
@@ -33,7 +35,11 @@ export function BoutonDeconnexion() {
 
   return (
     <div>
-      <button data-confirmer=""
+      <button
+        data-confirmer={tc('deconnexion')}
+        data-confirmer-titre={tc('deconnexionTitre')}
+        data-confirmer-bouton={tc('deconnexionBouton')}
+        data-danger=""
         type="button"
         onClick={() => void deconnecter()}
         disabled={enCours}

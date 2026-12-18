@@ -7,10 +7,18 @@ import { useLocale } from 'next-intl';
 import { ArrowLeft, Phone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { annoncer } from '@/components/layout/annonces';
 import { authClient } from '@/lib/auth-client';
 import { normaliserTelephoneSenegal, telephoneSenegalSchema } from '@/features/auth/phone';
 
-export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string }) {
+export function ConnexionForm({
+  googleCallbackUrl,
+  suite = null,
+}: {
+  googleCallbackUrl: string;
+  /** Page demandée avant la connexion, déjà validée par le serveur. */
+  suite?: string | null;
+}) {
   const t = useTranslations('connexion');
   const locale = useLocale();
   const [telephone, setTelephone] = useState('');
@@ -54,9 +62,11 @@ export function ConnexionForm({ googleCallbackUrl }: { googleCallbackUrl: string
         setErreur(t('codeInvalide'));
         return;
       }
-      sessionStorage.setItem('flash', 'Connexion réussie');
+      annoncer({ cle: 'connexion', nom: resultat.data?.user.firstName ?? '' });
+      // Retour par la page de connexion : c'est le serveur, qui relit les
+      // rôles en base, qui choisit l'espace (compte, tableau de bord, tournée).
       window.location.replace(
-        '/' + locale + (resultat.data?.user.firstName ? '/compte' : '/bienvenue'),
+        '/' + locale + '/connexion' + (suite ? '?suite=' + encodeURIComponent(suite) : ''),
       );
     } catch {
       setErreur(t('codeInvalide'));

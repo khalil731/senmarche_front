@@ -83,7 +83,114 @@
     "reboursHeures": "h",
     "reboursMinutes": "min",
     "reboursSecondes": "sec",
-    "mascotteAlt": "Lëk, a hare from Senegalese folktales carrying a market basket."
+    "mascotteAlt": "Lëk, a hare from Senegalese folktales carrying a market basket.",
+    "hero": {
+      "badge": "Beta · delivery in Dakar",
+      "avantMots": "From the market to your door:",
+      "mots": {
+        "m1": "fragrant rice",
+        "m2": "fresh fish",
+        "m3": "today's vegetables",
+        "m4": "spices",
+        "m5": "bissap"
+      },
+      "phraseComplete": "From the market to your door: rice, fish, vegetables, spices and bissap.",
+      "preuvePaiement": "Wave · Orange Money",
+      "preuveLivraison": "Delivered in Dakar",
+      "preuveLocal": "From our local markets",
+      "pastilleCuisine": "Your shopping list in one tap",
+      "pastillePaiement": "Payment checked before we prepare",
+      "visuelAlt": "A market vendor holding a basket of fruit and vegetables."
+    },
+    "defile": {
+      "titre": "What Sen Marché brings you",
+      "local": "Products from our markets",
+      "dakar": "Delivery in Dakar",
+      "paiement": "Pay with Wave or Orange Money",
+      "minimum": "No minimum order",
+      "annulation": "Cancel within 10 min of paying",
+      "reclamation": "Photo claim within 30 min",
+      "teranga": "Teranga Points on every delivery",
+      "cuisine": "I'm cooking…: the ingredient list in one tap"
+    },
+    "chiffres": {
+      "titre": "Sen Marché in numbers",
+      "produits": "products at the market",
+      "plats": "Senegalese dishes",
+      "regions": "regions on the map",
+      "minimum": "FCFA minimum order"
+    },
+    "rayons": {
+      "titre": "Aisles",
+      "description": "Everything you need for home cooking, and a little more.",
+      "nombre": "{n, plural, =0 {Coming soon} one {# product} other {# products}}"
+    },
+    "cuisine": {
+      "surtitre": "Our speciality",
+      "titre": "Tell us what you're cooking, we'll write the list.",
+      "texte": "Pick a dish and the number of people: Sen Marché works out the quantities, you tick what you already have, and the rest goes to your basket.",
+      "ingredients": "Ingredients for {plat}",
+      "duree": "Ready in {minutes} min",
+      "action": "Cook this dish",
+      "tousLesPlats": "See all dishes",
+      "ajoute": "added"
+    },
+    "etapes": {
+      "titre": "How does it work?",
+      "description": "Four steps, from your phone to your kitchen.",
+      "e1t": "Choose your products",
+      "e1d": "Browse the market, or start from a dish with \"I'm cooking…\".",
+      "e2t": "Pay safely",
+      "e2d": "Wave or Orange Money. Your order is confirmed as soon as the payment is checked.",
+      "e3t": "We prepare and deliver",
+      "e3d": "Follow your order step by step, right to your door in Dakar.",
+      "e4t": "Collect Teranga Points",
+      "e4d": "Every delivery earns you points to swap for a discount."
+    },
+    "engagements": {
+      "titre": "Our commitments",
+      "description": "What is guaranteed, in black and white.",
+      "a1t": "10 minutes to change your mind",
+      "a1d": "You can cancel your order within 10 minutes of paying.",
+      "a2t": "No substitution without your consent",
+      "a2d": "If a product is missing, we ask you before replacing it.",
+      "a3t": "Claim with a photo",
+      "a3d": "Damaged product? Report it with a photo within 30 minutes of delivery.",
+      "a4t": "Refunded to your payment method",
+      "a4d": "A refund always goes back to the original payment method, for the amount paid.",
+      "lien": "Read the refund terms"
+    },
+    "teranga": {
+      "badge": "Loyalty",
+      "titre": "Teranga Points",
+      "texte": "Every delivery earns you points. Swap them for a discount on your next basket, and invite your friends and family.",
+      "action": "See my points"
+    },
+    "livraison": {
+      "titre": "Starting with Dakar",
+      "texte": "The beta delivers in Dakar. Other regions are on their way: they show as \"Coming soon\".",
+      "disponible": "Available",
+      "bientot": "Soon",
+      "action": "Delivery areas and fees"
+    },
+    "faq": {
+      "titre": "Frequently asked questions",
+      "q1": "How do I pay?",
+      "r1": "With Wave or Orange Money, right in the app. There is no cash on delivery.",
+      "q2": "Where do you deliver?",
+      "r2": "During the beta, in Dakar only. Other regions are coming soon.",
+      "q3": "Is there a minimum order?",
+      "r3": "No, there is no minimum order.",
+      "q4": "Can I cancel my order?",
+      "r4": "Yes, within 10 minutes of paying, from your order tracking page. You are refunded to your original payment method.",
+      "q5": "What if a product arrives damaged?",
+      "r5": "Send a claim with a photo within 30 minutes of delivery, from your order tracking page.",
+      "lien": "All help topics"
+    },
+    "final": {
+      "titre": "Your market is waiting.",
+      "texte": "Open the market, or tell us what you're cooking tonight."
+    }
   },
   "recherche": {
     "titreVide": "Search Sen Marché",
@@ -131,7 +238,8 @@
     "aucunResultat": "No products match these filters. Increase the price range or remove a filter.",
     "catalogueAVenir": "Products are being added to this section. Please check back soon.",
     "indisponible": "The catalogue could not be loaded. Check your connection.",
-    "gieLabel": "GIE products"
+    "gieLabel": "GIE products",
+    "plusDeFiltres": "Price and filters"
   },
   "produit": {
     "marche": "Market",
@@ -627,7 +735,9 @@
       "lat": "Place the pin in Senegal and fill in both coordinates.",
       "lng": "Longitude must be between -17.8 and -11.2."
     },
-    "aucuneIntro": "Add your home or office: you'll pick it in one tap at checkout."
+    "aucuneIntro": "Add your home or office: you'll pick it in one tap at checkout.",
+    "enregistree": "Address saved.",
+    "regionBientot": "{nom} · coming soon"
   },
   "panier": {
     "titre": "My cart",
@@ -678,13 +788,15 @@
     "moyenPaiement": "Choose a payment method",
     "moyens": {
       "WAVE": "Wave",
-      "ORANGE_MONEY": "Orange Money"
+      "ORANGE_MONEY": "Orange Money",
+      "DEMO": "Demo (free)"
     },
     "payerAvec": "Pay with {moyen}",
     "utiliserPoints": "Use {points} Teranga Points ({reduction} off)",
     "reductionPoints": "Loyalty discount",
     "codePromo": "Promo code",
-    "codePromoPlaceholder": "If you have one"
+    "codePromoPlaceholder": "If you have one",
+    "demoInfo": "Pre-production demo mode: the order is marked as paid without any charge, so tracking, cancellation and claims can be tested."
   },
   "commande": {
     "numero": "Order {number}",
@@ -703,6 +815,14 @@
     "annulee": {
       "titre": "Order cancelled",
       "texte": "The payment session failed or expired. Reserved items have been returned to stock."
+    },
+    "continuer": "Keep shopping",
+    "suite": {
+      "titre": "What happens now?",
+      "preparation": "We pick your items at the market.",
+      "livraison": "A courier brings your order during the slot you chose.",
+      "code": "Give the courier the 4-digit code shown in tracking: it confirms the handover.",
+      "annulation": "You can still cancel within ten minutes of payment, from the tracking page."
     }
   },
   "profil": {
@@ -1297,7 +1417,7 @@
     "titre": "One product is missing",
     "indisponible": "{quantite} × {produit} is not available.",
     "propose": "Instead, we suggest {produit} at {prix} (instead of {prixOrigine}).",
-    "tempsRestant": "You have {minutes} min {secondes} left to reply.",
+    "tempsRestant": "You have {minutes} min {secondes} s left to reply.",
     "sansReponse": "Without your reply, the item will simply be removed from your order.",
     "accepter": "I accept the replacement",
     "refuser": "No thanks, remove the item",
@@ -1314,7 +1434,7 @@
   "reclamation": {
     "titre": "A problem with this delivery?",
     "introduction": "You can report an issue within thirty minutes of delivery.",
-    "tempsRestant": "You have {minutes} min {secondes} left.",
+    "tempsRestant": "You have {minutes} min {secondes} s left.",
     "motif": "What happened?",
     "motifs": {
       "MANQUANT": "An item is missing from the bag",
@@ -1387,5 +1507,41 @@
     "meilleurJour": "Best day: {date}, {montant}",
     "aucuneVente": "No sales collected in this period.",
     "aucuneVenteRegion": "No region has sales in this period yet."
+  },
+  "session": {
+    "monCompte": "My account",
+    "monEspace": "My workspace",
+    "notifications": "News and events",
+    "fermer": "Close",
+    "bienvenue": "Welcome {nom}",
+    "bienvenueSansNom": "Welcome",
+    "titreProfil": "Assigned profile · {profil}",
+    "titreAdmin": "Order control",
+    "titreLivreur": "Your round",
+    "titreCatalogue": "Your catalogue",
+    "titreClient": "Today's market",
+    "droits": "Your permissions · {droits}",
+    "texteClient": "Find seasonal products and fill your basket.",
+    "texteEquipe": "Find your tasks and tools in your workspace.",
+    "continuer": "Continue",
+    "evenements": "All my events",
+    "connexionTitre": "Signed in",
+    "connexionTexte": "Welcome {nom}, good to see you again on Sen Marché.",
+    "connexionTexteSansNom": "Welcome to Sen Marché.",
+    "deconnexionTitre": "Signed out",
+    "deconnexionTexte": "See you soon on Sen Marché!",
+    "erreurTitre": "Heads up",
+    "infoTitre": "Information",
+    "succesTitre": "Done"
+  },
+  "confirmation": {
+    "titre": "Confirm this action?",
+    "defaut": "Check before you confirm: the change applies right away.",
+    "annuler": "Cancel",
+    "confirmer": "Confirm",
+    "deconnexionTitre": "Sign out?",
+    "deconnexion": "You will need to enter your number and a code again to get back to your account.",
+    "deconnexionBouton": "Sign me out",
+    "titreAction": "\"{action}\"?"
   }
 }

@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 import { synchroniserPanier } from '@/features/panier/actions';
 import { creerSessionOrangeMoney, creerSessionWave } from '@/features/paiement/actions';
+import { payerEnDemo } from '@/features/paiement/demo';
 import { nombreArticles, totalLignes, type LignePanier } from '@/features/panier/lignes';
 import { usePanier, usePanierPret } from '@/features/panier/store';
 import { pointsMaximumUtilisables, reductionPourPoints } from '@/features/fidelite/bareme';
@@ -27,13 +28,17 @@ export function PanierClient({
   adresses,
   compteId,
   soldePoints = 0,
+  paiementDemo = false,
 }: {
   adresses: AdresseLivraison[];
   compteId: string | null;
+  /** Préproduction : propose le paiement de démonstration (PAIEMENT_DEMO=1). */
+  paiementDemo?: boolean;
   /** Solde Teranga Points du compte, lu côté serveur (tâche 3.7). */
   soldePoints?: number;
 }) {
   const t = useTranslations('panier');
+  const router = useRouter();
   const lignes = usePanier((etat) => etat.lignes);
   const definirQuantite = usePanier((etat) => etat.definirQuantite);
   const retirer = usePanier((etat) => etat.retirer);
@@ -43,7 +48,12 @@ export function PanierClient({
   const [indisponible, setIndisponible] = useState(false);
   const [adresseId, setAdresseId] = useState(adresses[0]?.id ?? '');
   const [creneau, setCreneau] = useState('midi');
-  const [moyenPaiement, setMoyenPaiement] = useState<'WAVE' | 'ORANGE_MONEY'>('WAVE');
+  const [moyenPaiement, setMoyenPaiement] = useState<'WAVE' | 'ORANGE_MONEY' | 'DEMO'>(
+    paiementDemo ? 'DEMO' : 'WAVE',
+  );
+  const moyens = paiementDemo
+    ? (['DEMO', 'WAVE', 'ORANGE_MONEY'] as const)
+    : (['WAVE', 'ORANGE_MONEY'] as const);
   const [utiliserPoints, setUtiliserPoints] = useState(false);
   const [codePromo, setCodePromo] = useState('');
   const [paiementEnCours, setPaiementEnCours] = useState(false);
@@ -69,6 +79,20 @@ export function PanierClient({
     setPaiementEnCours(true);
     setErreurPaiement(null);
     try {
+      if (moyenPaiement === 'DEMO') {
+        const demo = await payerEnDemo(adresseId, creneau, {
+          points: pointsDemandes,
+          sousTotal: total,
+          codePromo: codePromo || undefined,
+        });
+        if (demo.ok) {
+          vider();
+          router.push(`/commande/${encodeURIComponent(demo.numero)}`);
+          return;
+        }
+        setErreurPaiement(demo.reason);
+        return;
+      }
       const resultat =
         moyenPaiement === 'WAVE'
           ? await creerSessionWave(adresseId, creneau, {
@@ -220,7 +244,7 @@ export function PanierClient({
               ) : (
                 <p className="mt-4 text-sm">
                   {t('aucuneAdresse')}{' '}
-                  <Link href="/compte" className="underline">
+                  <Link href="/compte?suite=panier#adresses" className="font-semibold text-primary underline">
                     {t('gererAdresses')}
                   </Link>
                 </p>
@@ -228,7 +252,7 @@ export function PanierClient({
             ) : (
               <p className="mt-4 text-sm">
                 {t('connexionAdresse')}{' '}
-                <Link href="/connexion" className="underline">
+                <Link href="/connexion?suite=/panier" className="font-semibold text-primary underline">
                   {t('seConnecter')}
                 </Link>
               </p>
@@ -305,7 +329,7 @@ export function PanierClient({
             <fieldset className="mt-5">
               <legend className="mb-2 text-sm font-semibold">{t('moyenPaiement')}</legend>
               <div className="grid gap-2 sm:grid-cols-2">
-                {(['WAVE', 'ORANGE_MONEY'] as const).map((moyen) => (
+                {moyens.map((moyen) => (
                   <label
                     key={moyen}
                     className="flex min-h-12 cursor-pointer items-center gap-3 rounded-card border border-border px-3 text-sm font-semibold focus-within:outline-2 focus-within:outline-primary"
@@ -323,6 +347,11 @@ export function PanierClient({
                 ))}
               </div>
             </fieldset>
+            {moyenPaiement === 'DEMO' ? (
+              <p className="mt-3 rounded-card border border-dashed border-secondary bg-soft p-3 text-sm">
+                {t('demoInfo')}
+              </p>
+            ) : null}
             <p className="mt-5 flex justify-between border-t border-border pt-4 text-lg">
               <span>{t('totalIndicatif')}</span>
               <strong>{formatFcfa(total + (frais ?? 0))}</strong>

@@ -25,7 +25,7 @@ export async function EnteteSite() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-[1360px] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-4 sm:px-6">
         <Link
           href="/"
           className="touch-48 flex items-center gap-2 rounded-pill pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -40,9 +40,11 @@ export async function EnteteSite() {
             téléphone c'est la barre basse qui les porte. */}
         <LiensUnivers />
 
-        <ChampRecherche className="min-w-0 flex-1" />
+        {/* Tablette et petit portable : la recherche passe sur sa propre ligne,
+            sinon les sections, la langue et le panier l'écrasent. */}
+        <ChampRecherche className="min-w-0 flex-1 md:order-last md:basis-full xl:order-none xl:basis-0" />
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 md:ml-auto">
           <SelecteurLangue locale={locale as Locale} />
           <ActionEntete href={liensEntete.panier} libelle={t('panier')}>
             {/* `relative` : la pastille du compteur se place sur l'icône, et

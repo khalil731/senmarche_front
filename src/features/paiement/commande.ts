@@ -14,7 +14,8 @@ import { margeSenMarche, partPartenaire } from '@/lib/money';
 import { prisma } from '@/lib/prisma';
 import { numeroCommande } from '@/features/paiement/wave';
 
-export type PrestatairePaiement = 'WAVE' | 'AGREGATEUR';
+/** `DEMO` : préproduction uniquement, voir `features/paiement/demo.ts`. */
+export type PrestatairePaiement = 'WAVE' | 'AGREGATEUR' | 'DEMO';
 export type ErreurPaiement =
   | 'non-connecte'
   | 'adresse'

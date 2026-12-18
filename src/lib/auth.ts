@@ -5,6 +5,7 @@ import { phoneNumber, testUtils } from 'better-auth/plugins';
 
 import { otp, site } from '@/config/site';
 import { telephoneSenegalSchema } from '@/features/auth/phone';
+import { codeRecette } from '@/features/auth/recette';
 import { prisma } from '@/lib/prisma';
 import { envoyerCodeSmsSenMarche } from '@/lib/sms-orange';
 
@@ -83,6 +84,17 @@ export const auth = betterAuth({
             windowStart: { lt: new Date(windowStart.getTime() - fenetreMs) },
           },
         });
+        // Numéro de recette (RECETTE_CODES) : pas de SMS, le code attendu
+        // devient le code fixe. Expiration et nombre d'essais restent ceux
+        // de Better Auth. Voir features/auth/recette.ts.
+        const fixe = codeRecette(numero);
+        if (fixe) {
+          await prisma.verification.updateMany({
+            where: { identifier: `phone-number-otp-${numero}` },
+            data: { value: `${fixe}:0` },
+          });
+          return;
+        }
         await envoyerCodeSmsSenMarche(numero, code);
       },
     }),

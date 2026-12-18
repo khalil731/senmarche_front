@@ -276,7 +276,14 @@ export default async function PageCompte({ params }: PageProps<'/[locale]/compte
         <section id="adresses" className="scroll-mt-28">
           <GestionAdresses
             regions={regions}
-            regionInitiale={utilisateur.preferredRegionId ?? regions[0]?.id ?? ''}
+            regionInitiale={
+              regions.find(
+                (region) => region.id === utilisateur.preferredRegionId && region.availability === 'AVAILABLE',
+              )?.id ??
+              regions.find((region) => region.availability === 'AVAILABLE')?.id ??
+              regions[0]?.id ??
+              ''
+            }
             adresses={adresses.map((adresse) => ({
               id: adresse.id,
               label: adresse.label,

@@ -1,4 +1,4 @@
-import { ArrowUpDown, Check, Leaf, Tag } from 'lucide-react';
+import { ArrowUpDown, Check, Leaf, SlidersHorizontal, Tag } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { FormulaireFiltres } from '@/components/catalogue/FormulaireFiltres';
@@ -19,10 +19,11 @@ import { PLUS_PETITE_PIECE_FCFA } from '@/lib/money';
  * les valeurs affichées viennent de l'URL, et il n'y a donc rien à
  * resynchroniser au retour arrière (voir `FormulaireFiltres`).
  *
- * Elle s'enroule plutôt que de se cacher derrière un bouton « Filtres » : à
- * 360 px ça prend deux rangées, mais le client voit tout de suite qu'il peut
- * trier par prix et ne garder que le local — un tiroir fermé, personne ne
- * l'ouvre.
+ * Le tri reste toujours visible. Sur téléphone, le prix et les cases sont
+ * repliés derrière « Prix et filtres » (18 déc.) : dépliés, ils occupaient
+ * tout le premier écran et cachaient les produits. Le nombre de filtres
+ * actifs est affiché sur le bouton, pour qu'un filtre posé ne soit jamais
+ * invisible.
  */
 export async function BarreFiltres({
   filtres,
@@ -35,6 +36,13 @@ export async function BarreFiltres({
   chemin: string;
 }) {
   const t = await getTranslations('catalogue');
+  const nombreFiltres = [
+    filtres.prixMin !== undefined,
+    filtres.prixMax !== undefined,
+    filtres.local,
+    filtres.promo,
+    filtres.gie,
+  ].filter(Boolean).length;
 
   return (
     <FormulaireFiltres libelleRegion={t('filtresLabel')}>
@@ -52,6 +60,20 @@ export async function BarreFiltres({
         </select>
       </Champ>
 
+      {/* Téléphone : prix et cases passent dans un volet, pour que les
+          produits restent visibles sans défiler. À partir de la tablette, le
+          volet est toujours ouvert et son en-tête masqué (voir globals.css). */}
+      <details className="filtres-plus w-full md:w-auto md:flex-1" data-filtres-plus>
+        <summary className="touch-48 inline-flex cursor-pointer items-center gap-2 rounded-pill border border-border px-4 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <SlidersHorizontal aria-hidden className="size-4" />
+          {t('plusDeFiltres')}
+          {nombreFiltres > 0 ? (
+            <span className="flex size-6 items-center justify-center rounded-pill bg-primary text-xs font-bold text-primary-foreground">
+              {nombreFiltres}
+            </span>
+          ) : null}
+        </summary>
+        <div className="mt-3 flex flex-wrap items-end gap-3 md:mt-0">
       {/* `fieldset` : les deux bornes forment un seul réglage, et un lecteur
           d'écran annonce « Prix » avant « minimum » / « maximum ». */}
       <fieldset className="min-w-[14rem] flex-1">
@@ -103,6 +125,8 @@ export async function BarreFiltres({
         <Check aria-hidden className="size-5" />
         {t('appliquer')}
       </button>
+        </div>
+      </details>
 
       {aMoinsUnFiltre(filtres) ? (
         <LienEffacer href={versUrl(chemin, { tri: filtres.tri })} libelle={t('effacer')} />

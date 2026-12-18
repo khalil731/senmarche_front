@@ -7,6 +7,8 @@ import { useRouter } from '@/i18n/navigation';
 
 import { useTranslations } from 'next-intl';
 
+import { notifier } from '@/components/layout/annonces';
+
 import { CarteAdresse } from '@/components/map/CarteAdresse';
 import {
   adresseSchema,
@@ -199,6 +201,12 @@ export function GestionAdresses({
         return;
       }
       setBrouillon(null);
+      notifier({ texte: t('enregistree') });
+      // Arrivée depuis le panier sans adresse : on y retourne directement.
+      if (new URLSearchParams(window.location.search).get('suite') === 'panier') {
+        router.push('/panier');
+        return;
+      }
       router.refresh();
     } catch {
       setErreur(true);
@@ -286,8 +294,17 @@ export function GestionAdresses({
                 {...etatChamp('regionId')}
               >
                 {regions.map((region) => (
-                  <option key={region.id} value={region.id}>
-                    {region.name}
+                  // Bêta à Dakar : une région pas encore livrée reste visible
+                  // (on sait qu'elle arrive) mais ne peut pas être choisie,
+                  // sinon le client ne découvrirait le refus qu'au paiement.
+                  <option
+                    key={region.id}
+                    value={region.id}
+                    disabled={region.availability !== 'AVAILABLE' && region.id !== brouillon.regionId}
+                  >
+                    {region.availability === 'AVAILABLE'
+                      ? region.name
+                      : t('regionBientot', { nom: region.name })}
                   </option>
                 ))}
               </select>
@@ -363,7 +380,7 @@ export function GestionAdresses({
               </button>
             </div>
             {gps === 'error' ? (
-              <p role="status" className="mb-2 text-sm text-piment">
+              <p role="alert" className="mb-2 text-sm text-piment">
                 {t('gpsErreur')}
               </p>
             ) : null}

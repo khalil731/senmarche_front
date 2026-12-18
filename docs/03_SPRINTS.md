@@ -105,6 +105,10 @@ Pour le rejouer sur la base locale après avoir ouvert le compte administrateur 
 
 La recette de bout en bout reste ouverte. Les clés sandbox Wave et PayDunya manquent. Le modèle Refund limite chaque paiement à un remboursement et la finalisation clôture la commande entière. Ne pas utiliser ce parcours pour un écart partiel. Le nuancier attend le cadrage beauté et les parcours partenaires sont suspendus. La préproduction et les tests Android restent à valider.
 
+### Recette du 18 décembre 2026
+
+Parcours complet rejoué dans le navigateur avec chaque rôle, en mobile et sur ordinateur : commande, paiement de démonstration, préparation, livraison au code, annulation sous 10 minutes, réclamation avec photo, traitement par le gestionnaire. Accueil refait, toasts et confirmations, mode recette (`RECETTE_CODES`, `PAIEMENT_DEMO`) et script du premier super administrateur. Bilan, mise en ligne et reste à fournir : `docs/11_RECETTE_ET_DEPLOIEMENT.md`. Tâche 4.3 entamée : confettis sur l'écran « Paiement confirmé ».
+
 ## Sprint 4 — Finitions, accessibilité, lancement (31 déc. → 6 janv.)
 
 | # | Tâche | Prio | Pts | Remarque |

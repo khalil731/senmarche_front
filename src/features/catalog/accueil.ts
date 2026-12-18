@@ -146,3 +146,135 @@ export async function venteFlashEnCours(limiteArticles = 8): Promise<VenteFlashE
     };
   }, null);
 }
+
+/** Adresse affichable d'une image du catalogue (fichier public, média stocké ou https). */
+export function adresseImage(url: string | null | undefined): string | null {
+  if (!url) return null;
+  return url.startsWith('https://') || url.startsWith('/') ? url : `/${url}`;
+}
+
+export type ChiffresAccueil = { produits: number; plats: number; regions: number };
+
+/**
+ * Chiffres de l'accueil. Comptés en base à chaque visite : un chiffre
+ * recopié à la main serait faux dès la prochaine saisie du catalogue.
+ */
+export async function chiffresAccueil(): Promise<ChiffresAccueil | null> {
+  await io();
+  return tenter(async () => {
+    const [produits, plats, regions] = await Promise.all([
+      prisma.product.count({ where: publicProductWhere() }),
+      prisma.dish.count({ where: { isActive: true } }),
+      prisma.region.count(),
+    ]);
+    return { produits, plats, regions };
+  }, null);
+}
+
+export type RayonAccueil = {
+  slug: string;
+  nom: string;
+  univers: 'MARCHE' | 'BEAUTE';
+  nombre: number;
+  image: string | null;
+};
+
+/**
+ * Rayons de premier niveau, avec le nombre de produits publics et la photo
+ * d'un de leurs produits : une catégorie n'a pas d'image à elle aujourd'hui.
+ */
+export async function rayonsAccueil(): Promise<RayonAccueil[]> {
+  await io();
+  return tenter(async () => {
+    const categories = await prisma.category.findMany({
+      where: { parentId: null },
+      orderBy: [{ universe: 'asc' }, { sortOrder: 'asc' }, { name: 'asc' }],
+      select: {
+        slug: true,
+        name: true,
+        universe: true,
+        image: true,
+        products: {
+          where: publicProductWhere(),
+          select: { images: true },
+          orderBy: [{ isFeatured: 'desc' }, { name: 'asc' }],
+          take: 1,
+        },
+        _count: { select: { products: { where: publicProductWhere() } } },
+      },
+    });
+    return categories.map((categorie) => ({
+      slug: categorie.slug,
+      nom: categorie.name,
+      univers: categorie.universe,
+      nombre: categorie._count.products,
+      image: adresseImage(categorie.image ?? categorie.products[0]?.images[0]),
+    }));
+  }, []);
+}
+
+export type PlatVedette = {
+  slug: string;
+  nom: string;
+  image: string | null;
+  minutes: number;
+  ingredients: { nom: string; image: string | null }[];
+};
+
+/**
+ * Le plat mis en avant dans le bloc « Je cuisine… » : le plus commandé, et
+ * à défaut le ceebu jën. Seuls les ingrédients publics sont montrés.
+ */
+export async function platVedette(): Promise<PlatVedette | null> {
+  await io();
+  return tenter(async () => {
+    const select = {
+      slug: true,
+      name: true,
+      image: true,
+      prepMinutes: true,
+      ingredients: {
+        where: { optional: false, product: publicProductWhere() },
+        select: { product: { select: { name: true, images: true } } },
+        take: 8,
+      },
+    } as const satisfies Prisma.DishSelect;
+    const plat =
+      (await prisma.dish.findFirst({ where: { slug: 'ceebu-jen', isActive: true }, select })) ??
+      (await prisma.dish.findFirst({
+        where: { isActive: true },
+        orderBy: [{ orders: { _count: 'desc' } }, { name: 'asc' }],
+        select,
+      }));
+    if (!plat || plat.ingredients.length === 0) return null;
+    return {
+      slug: plat.slug,
+      nom: plat.name,
+      image: adresseImage(plat.image),
+      minutes: plat.prepMinutes,
+      ingredients: plat.ingredients.map(({ product }) => ({
+        nom: product.name,
+        image: adresseImage(product.images[0]),
+      })),
+    };
+  }, null);
+}
+
+export type RegionLivraison = { id: string; nom: string; etat: 'AVAILABLE' | 'SOON' };
+
+/** Régions déjà livrées ou annoncées : le reste de la carte n'a rien à promettre. */
+export async function regionsLivraison(): Promise<RegionLivraison[]> {
+  await io();
+  return tenter(async () => {
+    const regions = await prisma.region.findMany({
+      where: { availability: { in: ['AVAILABLE', 'SOON'] } },
+      orderBy: [{ availability: 'asc' }, { name: 'asc' }],
+      select: { id: true, name: true, availability: true },
+    });
+    return regions.map((region) => ({
+      id: region.id,
+      nom: region.name,
+      etat: region.availability as 'AVAILABLE' | 'SOON',
+    }));
+  }, []);
+}
