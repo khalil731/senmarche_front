@@ -20,7 +20,7 @@ export async function enregistrerPromo(input: unknown): Promise<ReponsePromo> {
   const saisie = promoSchema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN, 'codePromo');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const debut = new Date(saisie.data.startsAt);
@@ -51,24 +51,38 @@ export async function enregistrerPromo(input: unknown): Promise<ReponsePromo> {
   };
 
   try {
-    const promo = saisie.data.id
-      ? await prisma.promoCode.update({
-          where: { id: saisie.data.id },
-          data: champs,
-          select: { id: true },
-        })
-      : await prisma.promoCode.create({ data: champs, select: { id: true } });
+    const promo = await prisma.$transaction(async (tx) => {
+      const ids = [...new Set(saisie.data.productIds ?? [])];
+      if (ids.length && (await tx.product.count({ where: { id: { in: ids } } })) !== ids.length)
+        throw Error('Produit inconnu');
+      const promo = saisie.data.id
+        ? await tx.promoCode.update({
+            where: { id: saisie.data.id },
+            data: champs,
+            select: { id: true },
+          })
+        : await tx.promoCode.create({ data: champs, select: { id: true } });
 
-    await prisma.auditLog.create({
-      data: {
-        userId: role.acteur.id,
-        action: saisie.data.id ? 'PROMO_MODIFIEE' : 'PROMO_CREEE',
-        entity: 'PromoCode',
-        entityId: promo.id,
-        diff: { code: champs.code, active: champs.active },
-      },
+      if (saisie.data.productIds) {
+        const key = 'promo:' + promo.id;
+        await tx.setting.upsert({
+          where: { key },
+          create: { key, value: ids },
+          update: { value: ids },
+        });
+      }
+      await tx.auditLog.create({
+        data: {
+          userId: role.acteur.id,
+          action: saisie.data.id ? 'PROMO_MODIFIEE' : 'PROMO_CREEE',
+          entity: 'PromoCode',
+          entityId: promo.id,
+          diff: { code: champs.code, active: champs.active },
+        },
+      });
+
+      return promo;
     });
-
     revalidatePath('/[locale]/admin/promotions', 'page');
     return { success: true, id: promo.id };
   } catch (erreur) {
@@ -84,7 +98,7 @@ export async function basculerPromo(input: unknown): Promise<ReponsePromo> {
   const id = typeof input === 'object' && input !== null ? (input as { id?: unknown }).id : null;
   if (typeof id !== 'string' || id.length > 64) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN, 'activerPromo');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const promo = await prisma.promoCode.findUnique({ where: { id }, select: { active: true } });

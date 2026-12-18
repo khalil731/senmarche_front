@@ -19,12 +19,23 @@ export const ingredientSchema = z.object({
   productId: z.string().min(1).max(64),
   qtyPerPerson: z.number().positive().max(100_000),
   unit: z.enum(UNITES_INGREDIENT),
+  substituteSlugs: z
+    .array(
+      z
+        .string()
+        .regex(/^[a-z0-9-]+$/)
+        .max(120),
+    )
+    .max(10)
+    .optional(),
   optional: z.boolean(),
 });
 
 export const platSchema = z.object({
   id: z.string().max(64).optional(),
   name: z.string().trim().min(2).max(120),
+  audioWo: z.union([z.url({protocol:/^https$/}).max(2048),z.string().regex(/^audio\/wo\/[a-z0-9-]+\.mp3$/)])
+    .optional(),
   nameWo: z.string().trim().max(120).optional(),
   slug: z
     .string()

@@ -109,7 +109,7 @@ function Puce({
   secondaire?: boolean;
 }) {
   return (
-    <li className="shrink-0">
+    <li data-categorie={libelle} className="shrink-0">
       <Link
         href={href}
         // `aria-current` et non la seule couleur : la catégorie ouverte doit

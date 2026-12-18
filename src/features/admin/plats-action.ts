@@ -24,9 +24,16 @@ export async function enregistrerPlat(input: unknown): Promise<ReponsePlat> {
     return { success: false, reason: 'ingredient-double' };
   }
 
-  const role = await verifierRole(ROLES_CATALOGUE);
+  const role = await verifierRole(ROLES_CATALOGUE, saisie.data.id ? 'modifierPlat' : 'creerPlat');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
+  const slugs = [...new Set(saisie.data.ingredients.flatMap((i) => i.substituteSlugs ?? []))];
+  if (
+    slugs.length &&
+    (await prisma.product.count({ where: { slug: { in: slugs }, universe: 'MARCHE' } })) !==
+      slugs.length
+  )
+    return { success: false, reason: 'produit-inconnu' };
   const identifiants = saisie.data.ingredients.map((ingredient) => ingredient.productId);
   const existants = await prisma.product.count({
     where: { id: { in: identifiants }, universe: 'MARCHE' },
@@ -40,7 +47,11 @@ export async function enregistrerPlat(input: unknown): Promise<ReponsePlat> {
     description: saisie.data.description || null,
     prepMinutes: saisie.data.prepMinutes,
     budgetLevel: saisie.data.budgetLevel,
-    image: saisie.data.image || null,
+    audioWo: saisie.data.audioWo || null,
+    image:
+      role.acteur.permissions && !role.acteur.permissions.includes('media')
+        ? undefined
+        : saisie.data.image || null,
     tags: saisie.data.tags,
     isActive: saisie.data.isActive,
   };
@@ -62,6 +73,7 @@ export async function enregistrerPlat(input: unknown): Promise<ReponsePlat> {
           productId: ingredient.productId,
           qtyPerPerson: ingredient.qtyPerPerson,
           unit: ingredient.unit,
+          substituteSlugs: ingredient.substituteSlugs ?? [],
           optional: ingredient.optional,
         })),
       });

@@ -24,6 +24,7 @@ export const promoSchema = z
     startsAt: z.string().min(10).max(40),
     endsAt: z.string().min(10).max(40),
     active: z.boolean(),
+    productIds: z.array(z.string().min(1).max(100)).max(500).optional(),
   })
   // Un code doit réduire quelque chose, et d'une seule façon : un pourcentage
   // *et* un montant fixe sur le même code, personne ne sait l'expliquer au
@@ -39,7 +40,7 @@ export type SaisiePromo = z.output<typeof promoSchema>;
 
 export async function listerPromotions() {
   await io();
-  const [codes, ventesFlash] = await Promise.all([
+  const [codes, ventesFlash, produits] = await Promise.all([
     prisma.promoCode.findMany({
       select: {
         id: true,
@@ -65,11 +66,26 @@ export async function listerPromotions() {
         title: true,
         startsAt: true,
         endsAt: true,
+        items: { select: { productId: true, salePrice: true } },
         _count: { select: { items: true } },
       },
       orderBy: { startsAt: 'desc' },
       take: 20,
     }),
+    prisma.product.findMany({
+      select: { id: true, name: true, price: true },
+      orderBy: { name: 'asc' },
+    }),
   ]);
-  return { codes, ventesFlash };
+  const selections = await prisma.setting.findMany({
+    where: { key: { in: codes.map((c) => 'promo:' + c.id) } },
+  });
+  return {
+    codes: codes.map((c) => ({
+      ...c,
+      ids: (selections.find((s) => s.key === 'promo:' + c.id)?.value ?? []) as string[],
+    })),
+    ventesFlash,
+    produits,
+  };
 }

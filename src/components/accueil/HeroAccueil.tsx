@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { MotifWax } from '@/components/motion/MotifWax';
 import { TitreAnime } from '@/components/motion/TitreAnime';
-import { MascotteMarche } from '@/components/accueil/MascotteMarche';
+
 import { navigationPrincipale } from '@/features/navigation/liens';
 
 const LIEN_MARCHE = navigationPrincipale.find((lien) => lien.icone === 'marche')!.href;
@@ -26,7 +26,7 @@ export async function HeroAccueil() {
   return (
     <section
       className="shadow-theme relative isolate overflow-hidden rounded-card px-6 py-12 text-white sm:px-10 sm:py-16"
-      style={{ background: 'var(--hero-gradient)' }}
+      data-hero
     >
       <MotifWax cle="hero-fond" echelle={1.6} dureeSecondes={90} className="text-white/15" />
       <MotifWax cle="hero-avant" echelle={0.7} dureeSecondes={45} className="text-white/10" />
@@ -44,7 +44,7 @@ export async function HeroAccueil() {
       />
 
       <div className="relative flex items-center justify-between gap-3">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl md:w-1/2">
           <p className="anim-apparition text-sm font-semibold tracking-wide uppercase opacity-90">
             {t('salutation')}
           </p>
@@ -66,7 +66,7 @@ export async function HeroAccueil() {
             {t('accroche')}
           </p>
 
-        {/* Règle n° 7 : chaque action porte un pictogramme **et** son mot,
+          {/* Règle n° 7 : chaque action porte un pictogramme **et** son mot,
             sur une cible d'au moins 48 px. */}
           <div
             className="anim-apparition mt-7 flex flex-wrap gap-3"
@@ -88,12 +88,6 @@ export async function HeroAccueil() {
               {t('actionMarche')}
             </Link>
           </div>
-          <div className="mt-3 flex justify-end md:hidden">
-            <MascotteMarche libelle={t('mascotteAlt')} className="size-16 sm:size-20" />
-          </div>
-        </div>
-        <div className="hidden md:block">
-          <MascotteMarche libelle={t('mascotteAlt')} />
         </div>
       </div>
     </section>

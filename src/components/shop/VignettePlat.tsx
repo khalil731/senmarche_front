@@ -34,8 +34,7 @@ export async function VignettePlat({
       href={`/je-cuisine/${plat.slug}`}
       className="group flex h-full flex-col rounded-card border border-border bg-background p-3 transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-1"
     >
-      <IllustrationCatalogue nom={plat.name} cle={cle} />
-
+      <IllustrationCatalogue nom={plat.name} cle={cle} photoUrl={plat.image ?? undefined} />
       <h3 className="mt-3 font-display text-base leading-tight font-bold">{plat.name}</h3>
 
       <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-xs text-muted-foreground">

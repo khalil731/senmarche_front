@@ -15,7 +15,7 @@ export function BasculePromo({ id, actif }: { id: string; actif: boolean }) {
   const [enCours, setEnCours] = useState(false);
 
   return (
-    <button
+    <button data-confirmer=""
       type="button"
       disabled={enCours}
       onClick={() => {

@@ -20,11 +20,13 @@ export function ActionsProduit({
   stock,
   publie,
   peutPublier,
+  peutStock = true,
 }: {
   id: string;
   stock: number;
   publie: boolean;
   peutPublier: boolean;
+  peutStock?: boolean;
 }) {
   const t = useTranslations('admin.produit');
   const router = useRouter();
@@ -48,32 +50,40 @@ export function ActionsProduit({
 
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <label htmlFor={`stock-${id}`} className="sr-only">
-        {t('stock')}
-      </label>
-      <input
-        id={`stock-${id}`}
-        type="number"
-        min={0}
-        step={1}
-        value={valeur}
-        onChange={(event) => setValeur(Math.max(0, Math.trunc(Number(event.target.value) || 0)))}
-        className="touch-48 w-24 rounded-pill border border-border bg-background px-3 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      />
-      <button
-        type="button"
-        disabled={enCours || valeur === stock}
-        onClick={() => void executer(() => ajusterStock({ id, stock: valeur }))}
-        className="touch-48 inline-flex items-center rounded-pill border border-border px-4 text-sm font-semibold disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        {t('majStock')}
-      </button>
+      {peutStock && (
+        <>
+          <label htmlFor={`stock-${id}`} className="sr-only">
+            {t('stock')}
+          </label>
+          <input
+            id={`stock-${id}`}
+            type="number"
+            min={0}
+            step={1}
+            value={valeur}
+            onChange={(event) =>
+              setValeur(Math.max(0, Math.trunc(Number(event.target.value) || 0)))
+            }
+            className="touch-48 w-24 rounded-pill border border-border bg-background px-3 tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+          <button
+            data-confirmer=""
+            type="button"
+            disabled={enCours || valeur === stock}
+            onClick={() => void executer(() => ajusterStock({ id, stock: valeur }))}
+            className="touch-48 inline-flex items-center rounded-pill border border-border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
+          >
+            {t('majStock')}
+          </button>
+        </>
+      )}{' '}
       {peutPublier ? (
         <button
+          data-confirmer=""
           type="button"
           disabled={enCours}
           onClick={() => void executer(() => basculerPublicationProduit({ id }))}
-          className="touch-48 inline-flex items-center rounded-pill border border-border px-4 text-sm font-semibold disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill border border-border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
         >
           {publie ? t('depublier') : t('publier')}
         </button>

@@ -1,7 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { nextCookies } from 'better-auth/next-js';
-import { phoneNumber } from 'better-auth/plugins';
+import { phoneNumber, testUtils } from 'better-auth/plugins';
 
 import { otp, site } from '@/config/site';
 import { telephoneSenegalSchema } from '@/features/auth/phone';
@@ -18,6 +18,11 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [origine],
   database: prismaAdapter(prisma, { provider: 'postgresql' }),
+  databaseHooks:{session:{create:{before:async(session)=>{
+    const user=await prisma.user.findUnique({where:{id:session.userId},select:{isBlocked:true}})
+    if(!user||user.isBlocked)return false
+    return {data:session}
+  }}}},
   emailAndPassword: { enabled: false },
   socialProviders: identifiantsGoogle
     ? {
@@ -43,6 +48,9 @@ export const auth = betterAuth({
     customRules: { '/phone-number/send-otp': { window: 600, max: 3 } },
   },
   plugins: [
+    ...(process.env.NODE_ENV === 'development' && process.env.SENMARCHE_DEMO === '1'
+      ? [testUtils()]
+      : []),
     phoneNumber({
       otpLength: otp.longueurCode,
       expiresIn: otp.validiteMinutes * 60,
@@ -70,7 +78,10 @@ export const auth = betterAuth({
           throw new Error('Limite de demandes de code atteinte. Réessaie plus tard.');
         }
         await prisma.phoneOtpRateLimit.deleteMany({
-          where: { phone: numero, windowStart: { lt: new Date(windowStart.getTime() - fenetreMs) } },
+          where: {
+            phone: numero,
+            windowStart: { lt: new Date(windowStart.getTime() - fenetreMs) },
+          },
         });
         await envoyerCodeSmsSenMarche(numero, code);
       },

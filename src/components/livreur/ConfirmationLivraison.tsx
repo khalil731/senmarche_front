@@ -54,7 +54,7 @@ export function ConfirmationLivraison({ orderId }: { orderId: string }) {
           onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 4))}
           className="touch-48 w-28 rounded-pill border border-border bg-background px-4 text-center font-display text-xl tracking-[0.3em] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
-        <button
+        <button data-confirmer=""
           type="button"
           disabled={enCours || code.length !== 4}
           onClick={() => void confirmer()}

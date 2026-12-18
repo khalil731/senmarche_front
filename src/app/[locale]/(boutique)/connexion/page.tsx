@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+import { ComptesTest } from '@/components/auth/ComptesTest';
 import { getLocale } from 'next-intl/server';
 
 import { ConnexionForm } from '@/components/auth/ConnexionForm';
@@ -8,10 +10,13 @@ export default async function PageConnexion() {
   const googleConfigure = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
   return (
-    <ConnexionForm
-      googleCallbackUrl={
-        googleConfigure ? getPathname({ locale, href: '/bienvenue' }) : ''
-      }
-    />
+    <div className="login"><div className="loginPhoto"/><div>
+      <Suspense fallback={null}>
+        <ComptesTest />
+      </Suspense>
+      <ConnexionForm
+        googleCallbackUrl={googleConfigure ? getPathname({ locale, href: '/bienvenue' }) : ''}
+      />
+    </div></div>
   );
 }

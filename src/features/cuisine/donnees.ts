@@ -1,3 +1,4 @@
+import { offreActive, prixEffectif } from '@/features/catalog/flash';
 import { io } from 'next/cache';
 
 import type { Prisma } from '@/generated/prisma/client';
@@ -16,6 +17,7 @@ const CHAMPS_PLAT = {
   description: true,
   prepMinutes: true,
   budgetLevel: true,
+  audioWo: true,
   image: true,
   tags: true,
   ingredients: {
@@ -49,6 +51,7 @@ export async function platsDisponibles() {
       select: {
         id: true,
         slug: true,
+        image:true,
         name: true,
         description: true,
         prepMinutes: true,
@@ -80,10 +83,15 @@ export async function chargerPlat(slug: string): Promise<DonneesPlat> {
     const produitsVisibles = slugsProduits.length
       ? await prisma.product.findMany({
           where: { AND: [publicProductWhere(), { slug: { in: slugsProduits } }] },
-          select: CHAMPS_PRODUIT_CUISINE,
+          select: { ...CHAMPS_PRODUIT_CUISINE, flashSales: offreActive() },
         })
       : [];
-    const parSlug = Object.fromEntries(produitsVisibles.map((produit) => [produit.slug, produit]));
+    const parSlug = Object.fromEntries(
+      produitsVisibles.map((produit) => [
+        produit.slug,
+        { ...produit, price: prixEffectif(produit) },
+      ]),
+    );
     const platPublic: PlatCuisine = {
       ...plat,
       ingredients: plat.ingredients.map(({ product, ...ingredient }) => ({

@@ -28,7 +28,7 @@ export default async function PageJeCuisine() {
                 href={`/je-cuisine/${plat.slug}`}
                 className="group flex h-full min-h-80 flex-col rounded-card border border-border bg-background p-4 transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-1"
               >
-                <IllustrationCatalogue nom={plat.name} cle={`plats-${index}`} className="w-full" />
+                <IllustrationCatalogue photoUrl={plat.image??undefined} nom={plat.name} cle={`plats-${index}`} className="w-full" />
                 <h2 className="mt-4 font-display text-xl leading-tight font-bold">{plat.name}</h2>
                 {plat.description ? (
                   <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">

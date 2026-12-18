@@ -19,7 +19,7 @@
  */
 
 const racineDisburse =
-  process.env.PAYDUNYA_DISBURSE_URL ??
+  process.env.PAYDUNYA_DISBURSE_URL?.trim() ||
   (process.env.PAYDUNYA_MODE === 'sandbox'
     ? 'https://app.paydunya.com/sandbox-api/v2/disburse'
     : 'https://app.paydunya.com/api/v2/disburse');
@@ -49,7 +49,9 @@ export type ResultatDeboursement =
 async function appeler(
   chemin: string,
   corps: Record<string, unknown>,
-): Promise<{ ok: true; donnees: Record<string, unknown> } | { ok: false; definitif: boolean; erreur: string }> {
+): Promise<
+  { ok: true; donnees: Record<string, unknown> } | { ok: false; definitif: boolean; erreur: string }
+> {
   const headers = entetes();
   if (!headers) return { ok: false, definitif: true, erreur: 'cles-paydunya-absentes' };
   try {
@@ -61,8 +63,12 @@ async function appeler(
       signal: AbortSignal.timeout(20_000),
     });
     const brut: unknown = await reponse.json().catch(() => null);
-    if (typeof brut !== 'object' || brut === null) {
-      return { ok: false, definitif: reponse.status >= 400 && reponse.status < 500, erreur: `http-${reponse.status}` };
+    if (!reponse.ok || typeof brut !== 'object' || brut === null) {
+      return {
+        ok: false,
+        definitif: reponse.status >= 400 && reponse.status < 500,
+        erreur: `http-${reponse.status}`,
+      };
     }
     return { ok: true, donnees: brut as Record<string, unknown> };
   } catch (erreur) {
@@ -130,11 +136,10 @@ export async function soumettreDeboursement(
 
   const { response_code, status, response_text } = reponse.donnees;
   const etat = texte(status).toLowerCase();
-  if (response_code === '00' && (etat === 'success' || etat === '')) {
-    // Plusieurs portefeuilles répondent 00 sans champ `status` quand c'est fait.
+  if (response_code === '00' && etat === 'success') {
     return { ok: true, etat: 'success', jeton, brut: reponse.donnees };
   }
-  if (etat === 'pending' || response_code === '00') {
+  if (response_code === '00' && etat === 'pending') {
     return { ok: true, etat: 'pending', jeton, brut: reponse.donnees };
   }
   return {

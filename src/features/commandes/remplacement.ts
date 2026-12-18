@@ -68,3 +68,14 @@ export const STATUTS_PROPOSABLES = ['PAYEE', 'EN_PREPARATION'] as const;
 export function propositionPossible(statut: string): boolean {
   return (STATUTS_PROPOSABLES as readonly string[]).includes(statut);
 }
+
+/** Écart brut avant ventilation éventuelle d'une remise sur le panier. */
+export function ecartPreparation(
+  subtotal: number,
+  items: { unitPrice: number; quantity: number; removedAt: Date | null }[],
+) {
+  return Math.max(
+    0,
+    subtotal - items.reduce((s, i) => s + (i.removedAt ? 0 : i.unitPrice * i.quantity), 0),
+  );
+}

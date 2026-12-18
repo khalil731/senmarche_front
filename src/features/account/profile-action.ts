@@ -32,7 +32,7 @@ export async function enregistrerProfil(input: unknown) {
 
   const utilisateur = await prisma.user.findFirst({
     where: { id: session.user.id, isBlocked: false },
-    select: { id: true },
+    select: { id: true, email: true },
   });
   if (!utilisateur) return { success: false as const, reason: 'unauthorized' as const };
 
@@ -45,7 +45,7 @@ export async function enregistrerProfil(input: unknown) {
   // L'e-mail n'est touché que s'il figure dans la saisie : une sauvegarde de
   // profil qui ne parle pas d'e-mail ne doit pas en effacer un.
   const email =
-    donnees.data.email === undefined
+    donnees.data.email === undefined || donnees.data.email === utilisateur.email
       ? {}
       : { email: donnees.data.email, emailVerified: false };
 

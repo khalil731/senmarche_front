@@ -55,3 +55,16 @@ export async function prixFlashParProduit(
 
   return Object.fromEntries(articles.map((article) => [article.productId, article.salePrice]));
 }
+
+export function offreActive() {
+  return {
+    where: { flashSale: venteFlashActiveWhere() },
+    select: { salePrice: true },
+    orderBy: { salePrice: 'asc' as const },
+    take: 1,
+  };
+}
+
+export function prixEffectif(produit: { price: number; flashSales: { salePrice: number }[] }) {
+  return Math.min(produit.price, produit.flashSales[0]?.salePrice ?? produit.price);
+}

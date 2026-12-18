@@ -3,24 +3,12 @@ import { io } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 
 /**
- * Chiffres du tableau de bord (tâche 3.2, partie sans graphiques).
- *
- * Les courbes Recharts attendent l'installation de la dépendance (voir
- * `docs/03_SPRINTS.md`) ; les nombres, eux, ne l'attendent pas. Tous les
- * montants sont des entiers FCFA (règle n° 1) et aucun n'est calculé en
- * JavaScript sur des listes chargées : c'est la base qui agrège.
- *
  * Le Sénégal vit à l'heure UTC : « aujourd'hui » commence donc à minuit UTC,
  * sans conversion de fuseau à faire.
  */
 
 /** Une commande encaissée, quel que soit son avancement de livraison. */
-export const STATUTS_ENCAISSES = [
-  'PAYEE',
-  'EN_PREPARATION',
-  'EN_LIVRAISON',
-  'LIVREE',
-] as const;
+export const STATUTS_ENCAISSES = ['PAYEE', 'EN_PREPARATION', 'EN_LIVRAISON', 'LIVREE'] as const;
 
 export type ChiffresTableauDeBord = {
   commandesDuJour: number;
@@ -42,7 +30,10 @@ function minuitUtc(decalageJours = 0) {
   return date;
 }
 
-export async function chargerChiffresTableauDeBord(): Promise<ChiffresTableauDeBord> {
+export async function chargerChiffresTableauDeBord(plage?: {
+  gte: Date;
+  lt: Date;
+}): Promise<ChiffresTableauDeBord> {
   await io();
 
   const debutDuJour = minuitUtc();
@@ -52,7 +43,7 @@ export async function chargerChiffresTableauDeBord(): Promise<ChiffresTableauDeB
   const [jour, trenteJours, aPreparer, enLivraison, livreesDuJour, remboursees, ruptures, clients] =
     await Promise.all([
       prisma.order.aggregate({
-        where: { status: encaissees, createdAt: { gte: debutDuJour } },
+        where: { status: encaissees, createdAt: plage ?? { gte: debutDuJour } },
         _count: { _all: true },
         _sum: { total: true },
       }),
@@ -62,13 +53,13 @@ export async function chargerChiffresTableauDeBord(): Promise<ChiffresTableauDeB
       }),
       prisma.order.count({ where: { status: 'PAYEE' } }),
       prisma.order.count({ where: { status: 'EN_LIVRAISON' } }),
-      prisma.order.count({ where: { status: 'LIVREE', updatedAt: { gte: debutDuJour } } }),
+      prisma.order.count({ where: { status: 'LIVREE', updatedAt: plage ?? { gte: debutDuJour } } }),
       prisma.order.count({
         where: { status: 'REMBOURSEE', updatedAt: { gte: debutTrenteJours } },
       }),
       prisma.product.count({ where: { status: 'PUBLIE', stock: { lte: 0 } } }),
       prisma.order.findMany({
-        where: { status: encaissees, createdAt: { gte: debutDuJour } },
+        where: { status: encaissees, createdAt: plage ?? { gte: debutDuJour } },
         select: { customerId: true },
         distinct: ['customerId'],
       }),
@@ -90,4 +81,38 @@ export async function chargerChiffresTableauDeBord(): Promise<ChiffresTableauDeB
     rupturesPubliees: ruptures,
     clientsDuJour: clients.length,
   };
+}
+
+export async function bilanVentes(plage?: { gte: Date; lt: Date }) {
+  await io();
+  const debut = plage?.gte ?? minuitUtc(29);
+  const fin = plage?.lt ?? new Date();
+  const pas = Math.max(1, Math.ceil((+fin - +debut) / 86400000 / 90));
+  const nombre = Math.ceil((+fin - +debut) / 86400000 / pas);
+  const [ventes, regions, nouveaux, succes] = await Promise.all([
+    prisma.$queryRaw<{ jour: Date; region: string; ca: bigint }[]>`
+ SELECT date_trunc('day',o."createdAt") AS jour,a."regionId" AS region,sum(o.total) AS ca
+ FROM "Order" o JOIN "Address" a ON a.id=o."addressId"
+ WHERE o."createdAt">=${debut} AND o."createdAt"<${fin} AND o.status::text=ANY(${[...STATUTS_ENCAISSES]}::text[])
+ GROUP BY 1,2`,
+    prisma.region.findMany({ select: { id: true, name: true } }),
+    prisma.user.count({
+      where: { createdAt: plage ?? { gte: minuitUtc() }, roles: { has: 'CLIENT' } },
+    }),
+    prisma.payment.count({
+      where: { status: 'SUCCES', verifiedAt: plage ?? { gte: minuitUtc() } },
+    }),
+  ]);
+  const jours = Array.from({ length: nombre }, (_, i) => ({
+    date: new Date(debut.getTime() + i * pas * 86400000),
+    ca: 0,
+  }));
+  const carte = regions.map((r) => ({ ...r, ca: 0 }));
+  for (const v of ventes) {
+    const jour = jours[Math.floor((v.jour.getTime() - debut.getTime()) / 86400000 / pas)];
+    const region = carte.find((r) => r.id === v.region);
+    if (jour) jour.ca += Number(v.ca);
+    if (region) region.ca += Number(v.ca);
+  }
+  return { jours, carte: carte.sort((a, b) => b.ca - a.ca), nouveaux, succes };
 }

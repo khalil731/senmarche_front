@@ -17,7 +17,7 @@ import type { Prisma } from '@/generated/prisma/client';
  */
 export const CHAMPS_VIGNETTE_PRODUIT = {
   id: true,
-  slug: true,
+  images:true,slug: true, genderTarget:true,
   name: true,
   price: true,
   compareAt: true,

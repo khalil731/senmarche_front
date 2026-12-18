@@ -1,5 +1,5 @@
 import { site } from '@/config/site';
-import { appliquerTransitionCommande } from '@/features/commandes/transitions';
+import { transitionDansTransaction } from '@/features/commandes/transitions';
 import {
   aliasPaydunya,
   doitReapprovisionner,
@@ -35,7 +35,8 @@ export type ResultatRemboursement =
   | { ok: true; etat: 'rembourse' | 'en-cours' | 'deja-rembourse' }
   | { ok: false; raison: MotifRefus | 'prestataire' | 'interdit'; detail?: string };
 
-const STATUTS_REPRISE = ['DEMANDE', 'ENVOYE', 'EN_COURS', 'ECHEC'] as const;
+// Au-delà des délais HTTP cumulés, une tentative interrompue peut être reprise.
+const DELAI_REPRISE_MS = 120_000;
 
 export async function executerRemboursement(entree: {
   orderId: string;
@@ -85,27 +86,29 @@ export async function executerRemboursement(entree: {
   });
   if (remboursement === 'deja-rembourse') return { ok: true, etat: 'deja-rembourse' };
 
+  if (remboursement === 'en-cours') return { ok: true, etat: 'en-cours' };
+
   const envoi =
     paiement.provider === 'WAVE'
       ? await envoyerChezWave(paiement.providerRef)
       : await envoyerChezPaydunya({
           refundId: remboursement.id,
           jeton: remboursement.providerRef,
-          alias: destination!,
-          montant: montant.montant,
+          alias: remboursement.destination!,
+          montant: remboursement.amount,
         });
 
   if (!envoi.ok) {
-    await prisma.refund.update({
-      where: { id: remboursement.id },
+    await prisma.refund.updateMany({
+      where: { id: remboursement.id, status: { not: 'REUSSI' } },
       data: { status: 'ECHEC', lastError: envoi.erreur.slice(0, 500) },
     });
     return { ok: false, raison: 'prestataire', detail: envoi.erreur };
   }
 
   if (envoi.etat === 'en-cours') {
-    await prisma.refund.update({
-      where: { id: remboursement.id },
+    await prisma.refund.updateMany({
+      where: { id: remboursement.id, status: { not: 'REUSSI' } },
       data: {
         status: 'EN_COURS',
         providerRef: envoi.reference ?? remboursement.providerRef,
@@ -140,39 +143,48 @@ async function reserverRemboursement(entree: {
   motif: string;
   destination: string | null;
   acteurId: string;
-}): Promise<{ id: string; providerRef: string | null } | 'deja-rembourse'> {
-  const existant = await prisma.refund.findUnique({
-    where: { paymentId: entree.paymentId },
-    select: { id: true, status: true, providerRef: true },
-  });
-
-  if (existant) {
-    if (existant.status === 'REUSSI') return 'deja-rembourse';
-    if (!(STATUTS_REPRISE as readonly string[]).includes(existant.status)) {
-      return 'deja-rembourse';
-    }
-    await prisma.refund.update({
-      where: { id: existant.id },
-      data: { status: 'ENVOYE', attempts: { increment: 1 }, requestedById: entree.acteurId },
+}): Promise<
+  | { id: string; providerRef: string | null; amount: number; destination: string | null }
+  | 'deja-rembourse'
+  | 'en-cours'
+> {
+  return prisma.$transaction(async (tx) => {
+    // Le paiement existe avant la première demande et peut donc être verrouillé
+    // même lorsque la ligne Refund n'a pas encore été créée.
+    await tx.$queryRaw`SELECT id FROM "Payment" WHERE id = ${entree.paymentId} FOR UPDATE`;
+    const select = { id: true, providerRef: true, amount: true, destination: true } as const;
+    const existant = await tx.refund.findUnique({
+      where: { paymentId: entree.paymentId },
+      select: { ...select, status: true, updatedAt: true },
     });
-    return { id: existant.id, providerRef: existant.providerRef };
-  }
-
-  const cree = await prisma.refund.create({
-    data: {
-      orderId: entree.orderId,
-      paymentId: entree.paymentId,
-      provider: entree.provider as 'WAVE' | 'ORANGE_MONEY' | 'AGREGATEUR',
-      amount: entree.montant,
-      reason: entree.motif.trim().slice(0, 300),
-      destination: entree.destination,
-      status: 'ENVOYE',
-      attempts: 1,
-      requestedById: entree.acteurId,
-    },
-    select: { id: true, providerRef: true },
+    if (existant) {
+      if (existant.status === 'REUSSI') return 'deja-rembourse';
+      if (
+        existant.status === 'ENVOYE' &&
+        Date.now() - existant.updatedAt.getTime() < DELAI_REPRISE_MS
+      )
+        return 'en-cours';
+      return tx.refund.update({
+        where: { id: existant.id },
+        data: { status: 'ENVOYE', attempts: { increment: 1 }, requestedById: entree.acteurId },
+        select,
+      });
+    }
+    return tx.refund.create({
+      data: {
+        orderId: entree.orderId,
+        paymentId: entree.paymentId,
+        provider: entree.provider as 'WAVE' | 'ORANGE_MONEY' | 'AGREGATEUR',
+        amount: entree.montant,
+        reason: entree.motif.trim().slice(0, 300),
+        destination: entree.destination,
+        status: 'ENVOYE',
+        attempts: 1,
+        requestedById: entree.acteurId,
+      },
+      select,
+    });
   });
-  return cree;
 }
 
 type Envoi =
@@ -207,7 +219,9 @@ async function envoyerChezPaydunya(entree: {
     if (statut.ok && statut.etat === 'pending') {
       return { ok: true, etat: 'en-cours', reference: jeton, brut: statut.brut };
     }
-    if (statut.ok && statut.etat === 'failed') jeton = null; // reprise propre
+    if (!statut.ok || statut.etat === 'inconnu')
+      return { ok: true, etat: 'en-cours', reference: jeton, brut: null };
+    if (statut.etat === 'failed') jeton = null; // reprise propre
   }
 
   if (!jeton) {
@@ -218,6 +232,8 @@ async function envoyerChezPaydunya(entree: {
     });
     if (!creation.ok) return { ok: false, erreur: creation.erreur };
     jeton = creation.jeton;
+    // Le callback peut arriver avant la réponse à la soumission.
+    await prisma.refund.update({ where: { id: entree.refundId }, data: { providerRef: jeton } });
   }
 
   const soumission = await soumettreDeboursement(jeton, entree.refundId);
@@ -231,6 +247,8 @@ async function envoyerChezPaydunya(entree: {
     if (statut.ok && (statut.etat === 'pending' || statut.etat === 'created')) {
       return { ok: true, etat: 'en-cours', reference: jeton, brut: statut.brut };
     }
+    if (!statut.ok || statut.etat === 'inconnu')
+      return { ok: true, etat: 'en-cours', reference: jeton, brut: null };
     return { ok: false, erreur: soumission.erreur };
   }
 
@@ -261,26 +279,27 @@ export async function finaliserRemboursement(entree: {
   brut: unknown;
   acteurId?: string;
 }): Promise<'ok' | 'deja-fait' | 'sans-demandeur'> {
-  const remboursement = await prisma.refund.findUnique({
-    where: { id: entree.refundId },
-    select: {
-      status: true,
-      orderId: true,
-      paymentId: true,
-      reason: true,
-      requestedById: true,
-      order: { select: { status: true } },
-    },
-  });
-  if (!remboursement) return 'deja-fait';
-  if (remboursement.status === 'REUSSI' && remboursement.order.status === 'REMBOURSEE') {
-    return 'deja-fait';
-  }
+  return prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Refund" WHERE id = ${entree.refundId} FOR UPDATE`;
+    const remboursement = await tx.refund.findUnique({
+      where: { id: entree.refundId },
+      select: {
+        status: true,
+        orderId: true,
+        paymentId: true,
+        reason: true,
+        requestedById: true,
+        order: { select: { status: true } },
+      },
+    });
+    if (!remboursement) return 'deja-fait';
+    if (remboursement.status === 'REUSSI' && remboursement.order.status === 'REMBOURSEE') {
+      return 'deja-fait';
+    }
 
-  const acteurId = entree.acteurId ?? remboursement.requestedById;
-  const statutAvant = remboursement.order.status;
+    const acteurId = entree.acteurId ?? remboursement.requestedById;
+    const statutAvant = remboursement.order.status;
 
-  await prisma.$transaction(async (tx) => {
     await tx.refund.update({
       where: { id: entree.refundId },
       data: {
@@ -310,19 +329,14 @@ export async function finaliserRemboursement(entree: {
         },
       });
     }
+    if (!acteurId) return 'sans-demandeur';
+    const resultat = await transitionDansTransaction(tx, remboursement.orderId, 'REMBOURSEE', {
+      byUserId: acteurId,
+      note: `Remboursement ${entree.reference ?? 'sans référence'} — ${remboursement.reason.slice(0, 200)}`,
+    });
+    if (resultat !== 'ok') throw new Error('Transition de remboursement impossible');
+    return 'ok';
   });
-
-  if (!acteurId) return 'sans-demandeur';
-
-  // Hors transaction : la machine à états refait ses propres contrôles d'état et
-  // remet la marchandise en stock si elle n'a pas quitté l'entrepôt
-  // (`doitReapprovisionner`). Le contrôle de rôle, lui, a déjà eu lieu en amont
-  // — l'appelant est soit une action d'équipe, soit le client propriétaire.
-  await appliquerTransitionCommande(remboursement.orderId, 'REMBOURSEE', {
-    byUserId: acteurId,
-    note: `Remboursement ${entree.reference ?? 'sans référence'} — ${remboursement.reason.slice(0, 200)}`,
-  });
-  return 'ok';
 }
 
 /** Rappel utile aux écrans : un remboursement en cours doit-il rendre le stock ? */

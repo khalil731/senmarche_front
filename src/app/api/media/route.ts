@@ -87,7 +87,7 @@ type Autorisation =
 /** Qui envoie, et à quel titre. */
 async function autoriser(formulaire: FormData): Promise<Autorisation> {
   if (formulaire.get('usage') !== 'reclamation') {
-    const role = await verifierRole(ROLES_CATALOGUE);
+    const role = await verifierRole(ROLES_CATALOGUE,'media');
     if (!role.autorise) return { ok: false, erreur: 'forbidden', statut: 403 };
     return { ok: true, scope: 'PUBLIC', auteurId: role.acteur.id };
   }

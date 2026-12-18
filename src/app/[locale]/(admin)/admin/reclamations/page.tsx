@@ -1,3 +1,5 @@
+import { Info } from '@/components/admin/Info';
+import { MessagesSquare as PageIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
@@ -14,7 +16,7 @@ export default async function PageReclamationsAdmin({
   searchParams,
 }: PageProps<'/[locale]/admin/reclamations'>) {
   const [{ locale }, filtres] = await Promise.all([params, searchParams]);
-  await requireRole(rolesSection('reclamations'), locale);
+  const acteur = await requireRole(rolesSection('reclamations'), locale, 'reclamations');
 
   const toutes = filtres.toutes === '1';
   const [t, reclamations] = await Promise.all([
@@ -24,7 +26,11 @@ export default async function PageReclamationsAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('titre')}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('titre')}
+      </h1>
+      <Info texte="Consultez les pièces jointes et la commande avant de rendre une décision." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitre')}</p>
 
       <p className="mt-4">
@@ -43,7 +49,10 @@ export default async function PageReclamationsAdmin({
       ) : (
         <ul className="mt-5 space-y-3">
           {reclamations.map((reclamation) => (
-            <li key={reclamation.id} className="rounded-card border border-border bg-background p-4">
+            <li
+              key={reclamation.id}
+              className="rounded-card border border-border bg-background p-4"
+            >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-display font-bold">
                   {reclamation.order.number} · {t(`motifs.${reclamation.kind}`)}
@@ -93,9 +102,11 @@ export default async function PageReclamationsAdmin({
                   {t('voirCommande')}
                 </Link>
               </p>
-              {reclamation.status === 'DEPOSEE' || reclamation.status === 'EN_EXAMEN' ? (
-                <TraitementReclamation claimId={reclamation.id} />
-              ) : null}
+              {reclamation.status === 'DEPOSEE' || reclamation.status === 'EN_EXAMEN'
+                ? (!acteur.permissions || acteur.permissions.includes('traiter')) && (
+                    <TraitementReclamation claimId={reclamation.id} />
+                  )
+                : null}
             </li>
           ))}
         </ul>

@@ -16,9 +16,11 @@ import { normaliserCodePromo } from '@/features/promos/code';
  * fixe, et inversement. Le serveur refuserait les deux ensemble ; autant que le
  * formulaire le dise avant.
  */
-export function FormulairePromo() {
+export function FormulairePromo({ produits }: { produits: { id: string; name: string }[] }) {
   const t = useTranslations('admin.promotions');
   const router = useRouter();
+  const [ids, setIds] = useState<string[]>([]);
+  const [q, setQ] = useState('');
   const [type, setType] = useState<'pourcentage' | 'montant'>('pourcentage');
   const [code, setCode] = useState('');
   const [valeur, setValeur] = useState(10);
@@ -36,6 +38,7 @@ export function FormulairePromo() {
     try {
       const reponse = await enregistrerPromo({
         code,
+        productIds: ids,
         percentOff: type === 'pourcentage' ? valeur : null,
         amountOff: type === 'montant' ? valeur : null,
         minOrder,
@@ -49,16 +52,12 @@ export function FormulairePromo() {
       if (reponse.success) {
         setMessage(t('cree'));
         setCode('');
+        setIds([]);
+        setQ('');
         router.refresh();
         return;
       }
-      const connus = [
-        'invalid',
-        'forbidden',
-        'code-pris',
-        'dates-incoherentes',
-        'client-inconnu',
-      ];
+      const connus = ['invalid', 'forbidden', 'code-pris', 'dates-incoherentes', 'client-inconnu'];
       setMessage(t(`erreurs.${connus.includes(reponse.reason) ? reponse.reason : 'erreur'}`));
     } catch {
       setMessage(t('erreurs.erreur'));
@@ -72,9 +71,45 @@ export function FormulairePromo() {
 
   return (
     <form
+      data-confirmer="Enregistrer ces données et appliquer les changements."
       onSubmit={(event) => void envoyer(event)}
       className="mt-6 max-w-3xl rounded-card border border-border bg-background p-5"
     >
+      <fieldset className="mb-5">
+        <legend className="font-bold">
+          Produits concernés · {ids.length || 'Tout le catalogue'}
+        </legend>
+        <p className="text-sm">
+          Sans sélection, le code s’applique à tout le panier. Le minimum et la remise portent sur
+          les articles sélectionnés.
+        </p>
+        <input
+          className={classeTexte}
+          type="search"
+          placeholder="Rechercher un produit"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <div className="mt-3 grid max-h-52 gap-2 overflow-auto sm:grid-cols-2">
+          {produits
+            .filter((p) => p.name.toLowerCase().includes(q.toLowerCase()))
+            .map((p) => (
+              <label className="p-2 text-sm" key={p.id}>
+                <input
+                  type="checkbox"
+                  checked={ids.includes(p.id)}
+                  onChange={(e) =>
+                    setIds(e.target.checked ? [...ids, p.id] : ids.filter((id) => id !== p.id))
+                  }
+                />{' '}
+                {p.name}
+              </label>
+            ))}
+        </div>
+        <button type="button" className="text-sm underline" onClick={() => setIds([])}>
+          Effacer la sélection
+        </button>
+      </fieldset>
       <h2 className="font-display text-lg font-bold">{t('nouveau')}</h2>
       <div className="mt-3 grid gap-4 sm:grid-cols-2">
         <p>
@@ -130,7 +165,9 @@ export function FormulairePromo() {
             min={0}
             step={1}
             value={minOrder}
-            onChange={(event) => setMinOrder(Math.max(0, Math.trunc(Number(event.target.value) || 0)))}
+            onChange={(event) =>
+              setMinOrder(Math.max(0, Math.trunc(Number(event.target.value) || 0)))
+            }
             className={classeTexte}
           />
         </p>
@@ -145,7 +182,9 @@ export function FormulairePromo() {
             step={1}
             value={maxUses ?? ''}
             onChange={(event) =>
-              setMaxUses(event.target.value === '' ? null : Math.trunc(Number(event.target.value) || 1))
+              setMaxUses(
+                event.target.value === '' ? null : Math.trunc(Number(event.target.value) || 1),
+              )
             }
             placeholder={t('sansLimite')}
             className={classeTexte}
@@ -183,7 +222,7 @@ export function FormulairePromo() {
         <button
           type="submit"
           disabled={enCours}
-          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           {enCours ? t('creation') : t('creer')}
         </button>

@@ -48,11 +48,13 @@ export type ValeursProduit = {
  * tâche 3.4 attend sa dépendance (voir `docs/03_SPRINTS.md`).
  */
 export function FormulaireProduit({
+  permissions,
   valeurs,
   categories,
   partenaires,
   roles,
 }: {
+  permissions?: import('@/features/admin/permissions').ActionAgent[];
   valeurs: ValeursProduit;
   categories: { id: string; name: string; universe: string }[];
   partenaires: { id: string; name: string; status: string }[];
@@ -60,9 +62,12 @@ export function FormulaireProduit({
 }) {
   const t = useTranslations('admin.produit');
   const router = useRouter();
-  const droits = droitsProduit(roles);
+  const droits = permissions
+    ? { peutFixerPrix: permissions.includes('prix'), peutPublier: permissions.includes('publier') }
+    : droitsProduit(roles);
 
   const [etat, setEtat] = useState(valeurs);
+  const [slugPersonnalise, setSlugPersonnalise] = useState(Boolean(valeurs.slug));
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -118,7 +123,11 @@ export function FormulaireProduit({
     'touch-48 mt-1 w-full rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
   return (
-    <form onSubmit={(event) => void envoyer(event)} className="mt-6 max-w-3xl">
+    <form
+      data-confirmer="Enregistrer cette fiche ?"
+      onSubmit={(event) => void envoyer(event)}
+      className="mt-6 max-w-3xl"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <p>
           <label htmlFor="p-nom" className="text-sm font-semibold">
@@ -130,7 +139,7 @@ export function FormulaireProduit({
             onChange={(event) => {
               const nom = event.target.value;
               champ('name', nom);
-              if (!etat.id && !etat.slug) champ('slug', slugifier(nom, 'produit'));
+              if (!etat.id && !slugPersonnalise) champ('slug', slugifier(nom, ''));
             }}
             required
             maxLength={120}
@@ -144,7 +153,10 @@ export function FormulaireProduit({
           <input
             id="p-slug"
             value={etat.slug}
-            onChange={(event) => champ('slug', event.target.value)}
+            onChange={(event) => {
+              setSlugPersonnalise(Boolean(event.target.value));
+              champ('slug', event.target.value);
+            }}
             required
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
             maxLength={80}
@@ -240,6 +252,7 @@ export function FormulaireProduit({
           </label>
           <input
             id="p-stock"
+            disabled={!!permissions && !permissions.includes('stock')}
             type="number"
             min={0}
             step={1}
@@ -286,7 +299,7 @@ export function FormulaireProduit({
             </p>
           </>
         ) : (
-          <p className="sm:col-span-2 rounded-card bg-soft p-3 text-sm text-muted-foreground">
+          <p className="rounded-card bg-soft p-3 text-sm text-muted-foreground sm:col-span-2">
             {t('prixReserve')}
           </p>
         )}
@@ -346,11 +359,13 @@ export function FormulaireProduit({
 
       <fieldset className="mt-4">
         <legend className="sr-only">{t('images')}</legend>
-        <ChampsPhotos
-          valeurs={etat.images.filter((url) => url.trim().length > 0)}
-          onChange={(urls) => champ('images', urls)}
-          max={IMAGES_MAX}
-        />
+        {(!permissions || permissions.includes('media')) && (
+          <ChampsPhotos
+            valeurs={etat.images.filter((url) => url.trim().length > 0)}
+            onChange={(urls) => champ('images', urls)}
+            max={IMAGES_MAX}
+          />
+        )}
       </fieldset>
 
       <div className="mt-5 flex flex-wrap gap-4">
@@ -411,7 +426,7 @@ export function FormulaireProduit({
         <button
           type="submit"
           disabled={enCours}
-          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           {enCours ? t('enregistrement') : t('enregistrer')}
         </button>

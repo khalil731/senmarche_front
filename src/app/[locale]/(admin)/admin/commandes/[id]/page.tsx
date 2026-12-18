@@ -1,3 +1,5 @@
+import { Info } from '@/components/admin/Info';
+import { ClipboardList as PageIcon } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
 import { getTranslations } from 'next-intl/server';
@@ -8,7 +10,7 @@ import { rolesSection } from '@/features/admin/navigation';
 import { requireRole } from '@/features/auth/roles-serveur';
 import { TRANSITIONS_COMMANDE } from '@/features/commandes/transitions';
 import { PropositionRemplacementAdmin } from '@/components/admin/PropositionRemplacementAdmin';
-import { STATUTS_PROPOSABLES } from '@/features/commandes/remplacement';
+import { ecartPreparation, STATUTS_PROPOSABLES } from '@/features/commandes/remplacement';
 import { formatFcfa } from '@/lib/money';
 
 export const instant = false;
@@ -23,7 +25,7 @@ export default async function PageCommandeAdmin({
   params,
 }: PageProps<'/[locale]/admin/commandes/[id]'>) {
   const { locale, id } = await params;
-  await requireRole(rolesSection('commandes'), locale);
+  const acteur = await requireRole(rolesSection('commandes'), locale, 'commandes');
 
   const [commande, livreurs, t, tStatuts] = await Promise.all([
     chargerCommandeAdmin(id),
@@ -33,6 +35,7 @@ export default async function PageCommandeAdmin({
   ]);
   if (!commande) notFound();
 
+  const ecart = ecartPreparation(commande.subtotal, commande.items);
   const suivants = (TRANSITIONS_COMMANDE[commande.status] ?? []).filter((statut) =>
     (STATUTS_MANUELS as readonly string[]).includes(statut),
   );
@@ -40,13 +43,24 @@ export default async function PageCommandeAdmin({
 
   return (
     <div className="max-w-4xl">
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{commande.number}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {commande.number}
+      </h1>
+      <Info texte="Ouvrez la commande pour suivre son traitement, vérifier son paiement et affecter un livreur." />
       <p className="mt-1 text-sm text-muted-foreground">
-        {tStatuts(commande.status)} · {commande.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
+        {tStatuts(commande.status)} ·{' '}
+        {commande.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
         {commande.slot ? ` · ${commande.slot}` : ''}
       </p>
 
+      {ecart > 0 && commande.status !== 'REMBOURSEE' && (
+        <p role="status" className="my-4 rounded-card border p-4 font-semibold">
+          {t('commande.ecart', { montant: formatFcfa(ecart) })}
+        </p>
+      )}
       <ActionsCommande
+        permissions={acteur.permissions}
         orderId={commande.id}
         statuts={[...suivants]}
         libellesStatuts={Object.fromEntries(suivants.map((s) => [s, tStatuts(s)]))}
@@ -79,7 +93,8 @@ export default async function PageCommandeAdmin({
             <p className="text-sm text-muted-foreground">{commande.address.landmark}</p>
           ) : null}
           <p className="mt-2 text-sm">
-            {t('commande.code')} <strong className="tracking-[0.2em]">{commande.deliveryCode}</strong>
+            {t('commande.code')}{' '}
+            <strong className="tracking-[0.2em]">{commande.deliveryCode}</strong>
           </p>
         </section>
       </div>
@@ -110,15 +125,17 @@ export default async function PageCommandeAdmin({
                   })}
                 </p>
               ) : null}
-              {!item.removedAt &&
-              !item.replacements.length &&
-              PROPOSABLE.includes(commande.status) ? (
-                <PropositionRemplacementAdmin
-                  orderItemId={item.id}
-                  prixOrigine={item.unitPrice}
-                  provider={commande.payments.find((p) => p.status === 'SUCCES')?.provider ?? null}
-                />
-              ) : null}
+              {!item.removedAt && !item.replacements.length && PROPOSABLE.includes(commande.status)
+                ? (!acteur.permissions || acteur.permissions.includes('remplacement')) && (
+                    <PropositionRemplacementAdmin
+                      orderItemId={item.id}
+                      prixOrigine={item.unitPrice}
+                      provider={
+                        commande.payments.find((p) => p.status === 'SUCCES')?.provider ?? null
+                      }
+                    />
+                  )
+                : null}
             </li>
           ))}
         </ul>
@@ -171,7 +188,9 @@ export default async function PageCommandeAdmin({
             <ul className="mt-2 space-y-2 text-sm">
               {commande.refunds.map((remboursement) => (
                 <li key={remboursement.id}>
-                  <span className="font-semibold">{t(`remboursement.statuts.${remboursement.status}`)}</span>{' '}
+                  <span className="font-semibold">
+                    {t(`remboursement.statuts.${remboursement.status}`)}
+                  </span>{' '}
                   · {formatFcfa(remboursement.amount)} · {remboursement.reason}
                   {remboursement.lastError ? (
                     <span className="block text-muted-foreground">{remboursement.lastError}</span>
@@ -192,7 +211,9 @@ export default async function PageCommandeAdmin({
               <span className="text-muted-foreground">
                 {evenement.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
               </span>
-              {evenement.note ? <span className="block text-muted-foreground">{evenement.note}</span> : null}
+              {evenement.note ? (
+                <span className="block text-muted-foreground">{evenement.note}</span>
+              ) : null}
             </li>
           ))}
         </ol>

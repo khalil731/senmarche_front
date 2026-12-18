@@ -1,3 +1,4 @@
+import { affectation, type Profil } from '../admin/profils';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 
@@ -22,7 +23,10 @@ import { prisma } from '@/lib/prisma';
  * résultat typé plutôt que lever. La raison du refus sert au journal, pas à la
  * réponse : on ne dit pas au client *pourquoi* c'est non.
  */
-export async function verifierRole(rolesAutorises: readonly Role[]): Promise<ResultatRole> {
+export async function verifierRole(
+  rolesAutorises: readonly Role[],
+  action?: Profil['actions'][number],
+): Promise<ResultatRole> {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return { autorise: false, raison: 'anonyme' };
 
@@ -32,8 +36,28 @@ export async function verifierRole(rolesAutorises: readonly Role[]): Promise<Res
   });
   if (!acteur) return { autorise: false, raison: 'anonyme' };
   if (acteur.isBlocked) return { autorise: false, raison: 'bloque' };
-  if (!aLeRole(acteur.roles, rolesAutorises)) return { autorise: false, raison: 'interdit' };
 
+  if (acteur.roles.includes('AGENT') && !acteur.roles.includes('SUPER_ADMIN')) {
+    const profil = await affectation(acteur.id);
+    if (
+      !profil &&
+      action &&
+      !(
+        process.env.NODE_ENV === 'development' &&
+        process.env.SENMARCHE_DEMO === '1' &&
+        acteur.id === 'demo-agent'
+      )
+    )
+      return { autorise: false, raison: 'interdit' };
+    if (profil && action && !profil.actions.includes(action))
+      return { autorise: false, raison: 'interdit' };
+    if (profil && action)
+      return {
+        autorise: true,
+        acteur: { id: acteur.id, roles: acteur.roles, permissions: profil.actions },
+      };
+  }
+  if (!aLeRole(acteur.roles, rolesAutorises)) return { autorise: false, raison: 'interdit' };
   return { autorise: true, acteur: { id: acteur.id, roles: acteur.roles } };
 }
 
@@ -46,8 +70,9 @@ export async function verifierRole(rolesAutorises: readonly Role[]): Promise<Res
 export async function requireRole(
   rolesAutorises: readonly Role[],
   locale: string,
+  action?: Profil['actions'][number],
 ): Promise<Acteur> {
-  const resultat = await verifierRole(rolesAutorises);
+  const resultat = await verifierRole(rolesAutorises, action);
   if (resultat.autorise) return resultat.acteur;
   if (resultat.raison === 'anonyme') redirect({ href: '/connexion', locale });
   notFound();

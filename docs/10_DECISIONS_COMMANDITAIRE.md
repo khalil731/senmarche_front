@@ -137,9 +137,7 @@ Ce que chacune suppose, côté technique :
 
 ### Bloquantes pour le sprint 3 (ouverture le 24 décembre)
 
-- **6.1 — barème Teranga Points** : 1 point par 100 FCFA, 100 points = 500 FCFA, niveaux, points
-  retirés en cas de remboursement ? Sans réponse, la tâche 3.7 ne peut pas être écrite. Les valeurs
-  par défaut sont dans `src/config/site.ts`, à confirmer ou à remplacer.
+- **6.1 — Teranga Points** — Mise à jour du 17 décembre. Conversion fixée à 200 FCFA pour 100 points. Restent à confirmer les niveaux, l’expiration et la gestion des points lors des remboursements.
 - **5.5 / 5.6 révisées** — prix d'achat, marge, qui paie le fournisseur et quand (voir § 2).
 - **3.7** — présentation du total en cas d'écart de poids (voir § 3).
 

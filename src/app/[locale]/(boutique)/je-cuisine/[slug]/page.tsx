@@ -1,3 +1,4 @@
+import { SpeakButton } from '@/components/a11y/SpeakButton';
 import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
 
@@ -36,10 +37,11 @@ export default async function PagePlat({ params }: PageProps<'/[locale]/je-cuisi
         {t('retourListe')}
       </Link>
       <header className="mt-5 grid items-center gap-6 sm:grid-cols-[minmax(12rem,0.7fr)_1fr] sm:gap-10">
-        <IllustrationCatalogue nom={plat.name} cle={`plat-${plat.slug}`} className="w-full" />
+        <IllustrationCatalogue photoUrl={plat.image??undefined} nom={plat.name} cle={`plat-${plat.slug}`} className="w-full" />
         <div>
           <p className="text-sm font-bold tracking-wide text-primary">{t('surtitre')}</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">{plat.name}</h1>
+          <SpeakButton texte={plat.name} audioUrl={plat.audioWo} />
           {plat.description ? (
             <p className="mt-4 max-w-2xl text-muted-foreground">{plat.description}</p>
           ) : null}

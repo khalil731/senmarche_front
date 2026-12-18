@@ -17,7 +17,7 @@ const CHAMPS_VIGNETTE_PLAT = {
   id: true,
   slug: true,
   name: true,
-  prepMinutes: true,
+  image:true,prepMinutes: true,
   budgetLevel: true,
 } as const satisfies Prisma.DishSelect;
 

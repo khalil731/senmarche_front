@@ -5,6 +5,7 @@
   "description": "Sen Marché — le marché dans ta poche. PWA e-commerce sénégalaise.",
   "scripts": {
     "dev": "next dev",
+    "dev:demo": "SENMARCHE_DEMO=1 next dev --hostname 127.0.0.1 --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

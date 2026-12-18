@@ -1,12 +1,13 @@
 'use server';
 
+import { expirerRemplacements } from './expiration-remplacements';
 import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 
 import {
   decisionRemplacementSchema,
   DELAI_REPONSE_REMPLACEMENT_MINUTES,
-  fenetreReponse,
+  STATUTS_PROPOSABLES,
   propositionPossible,
   propositionRecevable,
   propositionRemplacementSchema,
@@ -30,7 +31,7 @@ export async function proposerRemplacement(input: unknown): Promise<ReponsePropo
   const saisie = propositionRemplacementSchema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_CATALOGUE);
+  const role = await verifierRole(ROLES_CATALOGUE,'remplacement');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const ligne = await prisma.orderItem.findUnique({
@@ -71,29 +72,44 @@ export async function proposerRemplacement(input: unknown): Promise<ReponsePropo
     if (!produit) return { success: false, reason: 'produit-inconnu' };
   }
 
-  const proposition = await prisma.orderItemReplacement.create({
-    data: {
-      orderItemId: ligne.id,
-      productId: saisie.data.productId,
-      name: saisie.data.name,
-      unitPrice: saisie.data.unitPrice,
-      reason: saisie.data.reason,
-      proposedById: role.acteur.id,
-      expiresAt: new Date(Date.now() + DELAI_REPONSE_REMPLACEMENT_MINUTES * 60_000),
-    },
-    select: { id: true },
-  });
+  const proposition = await prisma.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id=${ligne.order.id} FOR UPDATE`;
+    const disponible = await tx.orderItem.findFirst({
+      where: {
+        id: ligne.id,
+        removedAt: null,
+        unitPrice: ligne.unitPrice,
+        order: { status: { in: [...STATUTS_PROPOSABLES] } },
+        replacements: { none: { status: 'PROPOSE' } },
+      },
+    });
+    if (!disponible) return null;
+    const nouvelle = await tx.orderItemReplacement.create({
+      data: {
+        orderItemId: ligne.id,
+        productId: saisie.data.productId,
+        name: saisie.data.name,
+        unitPrice: saisie.data.unitPrice,
+        reason: saisie.data.reason,
+        proposedById: role.acteur.id,
+        expiresAt: new Date(Date.now() + DELAI_REPONSE_REMPLACEMENT_MINUTES * 60_000),
+      },
+      select: { id: true },
+    });
 
-  await prisma.auditLog.create({
-    data: {
-      userId: role.acteur.id,
-      action: 'REMPLACEMENT_PROPOSE',
-      entity: 'OrderItem',
-      entityId: ligne.id,
-      diff: { nom: saisie.data.name, prix: saisie.data.unitPrice, motif: saisie.data.reason },
-    },
-  });
+    await tx.auditLog.create({
+      data: {
+        userId: role.acteur.id,
+        action: 'REMPLACEMENT_PROPOSE',
+        entity: 'OrderItem',
+        entityId: ligne.id,
+        diff: { nom: saisie.data.name, prix: saisie.data.unitPrice, motif: saisie.data.reason },
+      },
+    });
 
+    return nouvelle;
+  });
+  if (!proposition) return { success: false, reason: 'deja-proposee' };
   revalidatePath('/[locale]/admin/commandes/[id]', 'page');
   return { success: true, id: proposition.id };
 }
@@ -127,30 +143,32 @@ export async function repondreRemplacement(input: unknown): Promise<ReponseDecis
       name: true,
       unitPrice: true,
       productId: true,
-      createdAt: true,
-      orderItem: { select: { id: true, quantity: true, order: { select: { id: true } } } },
+      expiresAt: true,
+      orderItem: {
+        select: { id: true, unitPrice: true, quantity: true, order: { select: { id: true } } },
+      },
     },
   });
   if (!proposition) return { success: false, reason: 'introuvable' };
 
-  if (!fenetreReponse(proposition.createdAt).ouverte) {
-    await prisma.orderItemReplacement.updateMany({
-      where: { id: proposition.id, status: 'PROPOSE' },
-      data: { status: 'EXPIRE', decidedAt: new Date() },
-    });
+  if (proposition.expiresAt <= new Date()) {
+    await expirerRemplacements(proposition.id);
     return { success: false, reason: 'delai-depasse' };
   }
-
-  const decide = await prisma.orderItemReplacement.updateMany({
-    where: { id: proposition.id, status: 'PROPOSE' },
-    data: {
-      status: saisie.data.accepte ? 'ACCEPTE' : 'REFUSE',
-      decidedAt: new Date(),
-    },
-  });
-  if (decide.count !== 1) return { success: false, reason: 'introuvable' };
-
-  await prisma.$transaction(async (tx) => {
+  const ok = await prisma.$transaction(async (tx) => {
+    const orderId = proposition.orderItem.order.id;
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id=${orderId} FOR UPDATE`;
+    const maintenant = new Date();
+    const decide = await tx.orderItemReplacement.updateMany({
+      where: {
+        id: proposition.id,
+        status: 'PROPOSE',
+        expiresAt: { gt: maintenant },
+        orderItem: { removedAt: null, order: { status: { in: [...STATUTS_PROPOSABLES] } } },
+      },
+      data: { status: saisie.data.accepte ? 'ACCEPTE' : 'REFUSE', decidedAt: maintenant },
+    });
+    if (!decide.count) return false;
     if (saisie.data.accepte) {
       await tx.orderItem.update({
         where: { id: proposition.orderItem.id },
@@ -172,11 +190,19 @@ export async function repondreRemplacement(input: unknown): Promise<ReponseDecis
         action: saisie.data.accepte ? 'REMPLACEMENT_ACCEPTE' : 'REMPLACEMENT_REFUSE',
         entity: 'OrderItem',
         entityId: proposition.orderItem.id,
-        diff: { nom: proposition.name, prix: proposition.unitPrice },
+        diff: {
+          nom: proposition.name,
+          prix: proposition.unitPrice,
+          ecartBrut:
+            (proposition.orderItem.unitPrice - (saisie.data.accepte ? proposition.unitPrice : 0)) *
+            proposition.orderItem.quantity,
+        },
       },
     });
+    return true;
   });
-
+  if (!ok) return { success: false, reason: 'introuvable' };
+  revalidatePath('/[locale]/admin/commandes/[id]', 'page');
   revalidatePath('/[locale]/commande/[number]/suivi', 'page');
   return { success: true };
 }

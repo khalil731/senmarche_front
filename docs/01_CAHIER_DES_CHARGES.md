@@ -219,15 +219,13 @@ Accueil → univers (Marché / Beauté) → produit ou plat → panier → adres
 
 ## 7. Fidélité « Teranga Points »
 
-> 🚧 **Barème non confirmé** (question 6.1 du cadrage, sans réponse) : les valeurs ci-dessous sont
-> celles de `src/config/site.ts` et restent des propositions. La tâche 3.7 ne s'écrit pas avant la
-> confirmation — en particulier sur les points retirés en cas de remboursement et sur l'expiration.
+> Conversion validée le 17 décembre 2026. Les règles d’expiration et de reprise des points en cas de remboursement restent à préciser.
 
 - **1 point par tranche de 100 FCFA** payés (hors frais de livraison).
-- Bonus : 1re commande (+50), avis laissé (+10), parrainage (+100 quand le filleul commande), anniversaire (+cadeau).
+- Bonus : 1re commande (+50), premier avis par produit livré (+10), parrainage (+100 au parrain lors de la première livraison du filleul). Le code est saisissable une seule fois avant cette livraison sur `/compte/fidelite`. Anniversaire à définir.
 - **Niveaux** (sur 12 mois glissants) : Bronze (0) → Argent (2 000 pts) → Or (6 000 pts) → Diamant (15 000 pts).
 - Avantages : réductions, livraison offerte, cadeaux, accès anticipé aux promos.
-- Conversion : 100 points = 500 FCFA de réduction (paramétrable par l'admin).
+- Conversion : 100 points = 200 FCFA de réduction (2 % hors bonus, par tranches entières).
 - L'admin voit le **classement des clients les plus fidèles** et peut leur envoyer promos / cadeaux ciblés.
 
 ## 8. Carte du Sénégal (propre à l'app)

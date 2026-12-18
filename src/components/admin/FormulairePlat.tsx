@@ -4,20 +4,24 @@ import { useState, type FormEvent } from 'react';
 
 import { useRouter } from 'next/navigation';
 
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { ChampsPhotos } from '@/components/media/ChampsPhotos';
 
-import {
-  INGREDIENTS_MAX,
-  NIVEAUX_BUDGET,
-  UNITES_INGREDIENT,
-} from '@/features/admin/plat';
+import { INGREDIENTS_MAX, NIVEAUX_BUDGET, UNITES_INGREDIENT } from '@/features/admin/plat';
 import { enregistrerPlat } from '@/features/admin/plats-action';
 import { slugifier } from '@/lib/slug';
 
-type Ingredient = { productId: string; qtyPerPerson: number; unit: string; optional: boolean };
+type ProduitIngredient = { id: string; name: string; saleUnit: string; slug: string };
+
+type Ingredient = {
+  substituteSlugs?: string;
+  productId: string;
+  qtyPerPerson: number;
+  unit: string;
+  optional: boolean;
+};
 
 export type ValeursPlat = {
   id?: string;
@@ -27,6 +31,7 @@ export type ValeursPlat = {
   description: string;
   prepMinutes: number;
   budgetLevel: string;
+  audioWo: string;
   image: string;
   tags: string[];
   isActive: boolean;
@@ -42,15 +47,18 @@ export type ValeursPlat = {
  * ici on empêche simplement d'en ajouter plus que nécessaire.
  */
 export function FormulairePlat({
+  permissions,
   valeurs,
   produits,
 }: {
+  permissions?: import('@/features/admin/permissions').ActionAgent[];
   valeurs: ValeursPlat;
-  produits: { id: string; name: string; saleUnit: string }[];
+  produits: ProduitIngredient[];
 }) {
   const t = useTranslations('admin.plat');
   const router = useRouter();
   const [etat, setEtat] = useState(valeurs);
+  const [slugPersonnalise, setSlugPersonnalise] = useState(Boolean(valeurs.slug));
   const [enCours, setEnCours] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -76,13 +84,28 @@ export function FormulairePlat({
         description: etat.description || undefined,
         prepMinutes: etat.prepMinutes,
         budgetLevel: etat.budgetLevel,
+        audioWo: etat.audioWo.trim() || undefined,
         image: etat.image || undefined,
         tags: etat.tags.filter((tag) => tag.trim().length > 0),
         isActive: etat.isActive,
-        ingredients: etat.ingredients.filter((ingredient) => ingredient.productId),
+        ingredients: etat.ingredients
+          .filter((ingredient) => ingredient.productId)
+          .map((i) => ({
+            ...i,
+            substituteSlugs: i.substituteSlugs
+              ?.split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          })),
       });
       if (!reponse.success) {
-        const connus = ['invalid', 'forbidden', 'slug-pris', 'ingredient-double', 'produit-inconnu'];
+        const connus = [
+          'invalid',
+          'forbidden',
+          'slug-pris',
+          'ingredient-double',
+          'produit-inconnu',
+        ];
         setMessage(t(`erreurs.${connus.includes(reponse.reason) ? reponse.reason : 'erreur'}`));
         return;
       }
@@ -100,7 +123,11 @@ export function FormulairePlat({
     'touch-48 mt-1 w-full rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 
   return (
-    <form onSubmit={(event) => void envoyer(event)} className="mt-6 max-w-3xl">
+    <form
+      data-confirmer="Enregistrer cette fiche ?"
+      onSubmit={(event) => void envoyer(event)}
+      className="mt-6 max-w-3xl"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <p>
           <label htmlFor="d-nom" className="text-sm font-semibold">
@@ -114,7 +141,7 @@ export function FormulairePlat({
               setEtat((precedent) => ({
                 ...precedent,
                 name: nom,
-                slug: precedent.id || precedent.slug ? precedent.slug : slugifier(nom, 'plat'),
+                slug: precedent.id || slugPersonnalise ? precedent.slug : slugifier(nom, ''),
               }));
             }}
             required
@@ -129,7 +156,10 @@ export function FormulairePlat({
           <input
             id="d-slug"
             value={etat.slug}
-            onChange={(event) => setEtat({ ...etat, slug: event.target.value })}
+            onChange={(event) => {
+              setSlugPersonnalise(Boolean(event.target.value));
+              setEtat({ ...etat, slug: event.target.value });
+            }}
             required
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
             maxLength={80}
@@ -147,6 +177,18 @@ export function FormulairePlat({
             maxLength={120}
             className={classeTexte}
           />
+        </p>
+        <p>
+          <label className="block text-sm font-semibold">
+            {t('audioWo')}
+            <input
+              type="text"
+              inputMode="url"
+              value={etat.audioWo}
+              className={classeTexte}
+              onChange={(e) => setEtat({ ...etat, audioWo: e.target.value })}
+            />
+          </label>
         </p>
         <p>
           <label htmlFor="d-minutes" className="text-sm font-semibold">
@@ -185,11 +227,13 @@ export function FormulairePlat({
       </div>
 
       <div className="mt-4">
-        <ChampsPhotos
-          valeurs={etat.image ? [etat.image] : []}
-          onChange={(urls) => setEtat({ ...etat, image: urls[0] ?? '' })}
-          max={1}
-        />
+        {(!permissions || permissions.includes('media')) && (
+          <ChampsPhotos
+            valeurs={etat.image ? [etat.image] : []}
+            onChange={(urls) => setEtat({ ...etat, image: urls[0] ?? '' })}
+            max={1}
+          />
+        )}
       </div>
 
       <p className="mt-4">
@@ -213,7 +257,13 @@ export function FormulairePlat({
           id="d-tags"
           value={etat.tags.join(', ')}
           onChange={(event) =>
-            setEtat({ ...etat, tags: event.target.value.split(',').map((tag) => tag.trim()).slice(0, 10) })
+            setEtat({
+              ...etat,
+              tags: event.target.value
+                .split(',')
+                .map((tag) => tag.trim())
+                .slice(0, 10),
+            })
           }
           className={classeTexte}
         />
@@ -225,12 +275,9 @@ export function FormulairePlat({
 
         <ul className="mt-3 space-y-2">
           {etat.ingredients.map((ingredient, index) => (
-            <li
-              key={index}
-              className="grid gap-2 rounded-card border border-border p-3 sm:grid-cols-[1fr_7rem_7rem_auto_auto] sm:items-center"
-            >
+            <li key={index} className="ingredient rounded-card border border-border">
               <span>
-                <label htmlFor={`ing-produit-${index}`} className="sr-only">
+                <label htmlFor={`ing-produit-${index}`} className="text-sm font-semibold">
                   {t('produit')}
                 </label>
                 <select
@@ -248,7 +295,7 @@ export function FormulairePlat({
                 </select>
               </span>
               <span>
-                <label htmlFor={`ing-qte-${index}`} className="sr-only">
+                <label htmlFor={`ing-qte-${index}`} className="text-sm font-semibold">
                   {t('quantite')}
                 </label>
                 <input
@@ -264,7 +311,7 @@ export function FormulairePlat({
                 />
               </span>
               <span>
-                <label htmlFor={`ing-unite-${index}`} className="sr-only">
+                <label htmlFor={`ing-unite-${index}`} className="text-sm font-semibold">
                   {t('unite')}
                 </label>
                 <select
@@ -280,6 +327,13 @@ export function FormulairePlat({
                   ))}
                 </select>
               </span>
+              <ChoixSubstituts
+                index={index}
+                valeur={ingredient.substituteSlugs ?? ''}
+                exclu={ingredient.productId}
+                produits={produits}
+                onChange={(substituteSlugs) => majIngredient(index, { substituteSlugs })}
+              />
               <label className="flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
@@ -290,6 +344,7 @@ export function FormulairePlat({
                 {t('facultatif')}
               </label>
               <button
+                data-confirmer=""
                 type="button"
                 onClick={() =>
                   setEtat({
@@ -340,7 +395,7 @@ export function FormulairePlat({
         <button
           type="submit"
           disabled={enCours}
-          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 inline-flex items-center rounded-pill bg-primary px-6 font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           {enCours ? t('enregistrement') : t('enregistrer')}
         </button>
@@ -349,5 +404,76 @@ export function FormulairePlat({
         </p>
       </div>
     </form>
+  );
+}
+
+/**
+ * Produits de remplacement d'un ingrédient : choisis dans le catalogue plutôt
+ * que tapés à la main. La valeur reste la liste de références séparées par des
+ * virgules que l'enregistrement découpe déjà.
+ */
+function ChoixSubstituts({
+  index,
+  valeur,
+  exclu,
+  produits,
+  onChange,
+}: {
+  index: number;
+  valeur: string;
+  exclu: string;
+  produits: ProduitIngredient[];
+  onChange: (valeur: string) => void;
+}) {
+  const t = useTranslations('admin.plat');
+  const choisis = valeur
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const nom = (slug: string) => produits.find((p) => p.slug === slug)?.name ?? slug;
+  const proposables = produits.filter((p) => p.id !== exclu && !choisis.includes(p.slug));
+  return (
+    <div className="substituts">
+      <label htmlFor={`ing-substitut-${index}`} className="text-sm font-semibold">
+        {t('substituts')}
+      </label>
+      {choisis.length > 0 ? (
+        <ul className="flex flex-wrap gap-2">
+          {choisis.map((slug) => (
+            <li
+              key={slug}
+              className="inline-flex items-center gap-1 rounded-pill bg-soft py-1 pr-1 pl-3 text-sm"
+            >
+              {nom(slug)}
+              <button
+                type="button"
+                aria-label={t('retirerSubstitut', { nom: nom(slug) })}
+                onClick={() => onChange(choisis.filter((c) => c !== slug).join(','))}
+                className="grid size-8 place-items-center rounded-full hover:bg-background focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <X aria-hidden className="size-4" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {choisis.length < 10 ? (
+        <select
+          id={`ing-substitut-${index}`}
+          value=""
+          onChange={(event) => {
+            if (event.target.value) onChange([...choisis, event.target.value].join(','));
+          }}
+          className="touch-48 w-full rounded-pill border border-border bg-background px-3"
+        >
+          <option value="">{t('ajouterSubstitut')}</option>
+          {proposables.map((produit) => (
+            <option key={produit.id} value={produit.slug}>
+              {produit.name} ({produit.saleUnit})
+            </option>
+          ))}
+        </select>
+      ) : null}
+    </div>
   );
 }

@@ -16,7 +16,7 @@ import { entetesApiWave, rechercherSessionWave } from '@/features/paiement/wave'
 type ResultatCheckout = { ok: true; checkoutUrl: string } | { ok: false; reason: ErreurPaiement };
 
 /** Avantages demandés au panier : points de fidélité et code promo (3.7, 3.9). */
-export type Avantages = { points?: number; codePromo?: string };
+export type Avantages = { sousTotal?: number; points?: number; codePromo?: string };
 
 export async function creerSessionWave(
   addressId: string,
@@ -36,6 +36,7 @@ export async function creerSessionWave(
     'WAVE',
     avantages.points ?? 0,
     avantages.codePromo,
+    avantages.sousTotal,
   );
   if (typeof preparation === 'string') return { ok: false, reason: preparation };
   if (preparation.kind === 'existant') {
@@ -82,38 +83,26 @@ export async function creerSessionWave(
     if (!facture) return { ok: false, reason: 'indisponible' };
   }
 
-  const data = facture as {
-    id?: unknown;
-    amount?: unknown;
-    currency?: unknown;
-    client_reference?: unknown;
-    wave_launch_url?: unknown;
-  };
-  if (
-    typeof data.id !== 'string' ||
-    !/^cos-[a-zA-Z0-9-]{4,32}$/.test(data.id) ||
-    data.amount !== String(preparation.total) ||
-    data.currency !== 'XOF' ||
-    data.client_reference !== preparation.orderId ||
-    !urlCheckoutValide(data.wave_launch_url, 'pay.wave.com')
-  ) {
-    const recovered = await rechercherSessionWave(preparation.orderId);
-    if (
-      !recovered?.wave_launch_url ||
-      !urlCheckoutValide(recovered.wave_launch_url, 'pay.wave.com')
-    ) {
-      return { ok: false, reason: 'indisponible' };
-    }
-    data.id = recovered.id;
-    data.wave_launch_url = recovered.wave_launch_url;
-    facture = recovered;
+  function sessionAttendue(raw: unknown): raw is { id: string; wave_launch_url: string } {
+    if (!raw || typeof raw !== 'object') return false;
+    const data = raw as Record<string, unknown>;
+    return (
+      typeof data.id === 'string' &&
+      /^cos-[a-zA-Z0-9-]{4,32}$/.test(data.id) &&
+      data.amount === String(total) &&
+      data.currency === 'XOF' &&
+      data.client_reference === orderId &&
+      urlCheckoutValide(data.wave_launch_url, 'pay.wave.com')
+    );
   }
-
-  const checkoutUrl = String(data.wave_launch_url);
+  const { total, orderId } = preparation;
+  if (!sessionAttendue(facture)) facture = await rechercherSessionWave(orderId);
+  if (!sessionAttendue(facture)) return { ok: false, reason: 'indisponible' };
+  const checkoutUrl = facture.wave_launch_url;
   await prisma.payment.update({
     where: { id: preparation.paymentId },
     data: {
-      providerRef: String(data.id),
+      providerRef: facture.id,
       checkoutUrl,
       rawPayload: JSON.parse(JSON.stringify(facture)),
     },
@@ -139,6 +128,7 @@ export async function creerSessionOrangeMoney(
     'AGREGATEUR',
     avantages.points ?? 0,
     avantages.codePromo,
+    avantages.sousTotal,
   );
   if (typeof preparation === 'string') return { ok: false, reason: preparation };
   if (preparation.kind === 'existant') {

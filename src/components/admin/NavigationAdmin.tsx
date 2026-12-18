@@ -9,10 +9,10 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-import { Link } from '@/i18n/navigation';
-import { sectionsVisibles } from '@/features/admin/navigation';
+import { getPathname } from '@/i18n/navigation';
+import { SECTIONS_ADMIN, sectionsVisibles } from '@/features/admin/navigation';
 
 /** Chaque `icone` de la table de navigation a son icône Lucide ici, et nulle part ailleurs. */
 const ICONES: Record<string, LucideIcon> = {
@@ -35,9 +35,18 @@ const ICONES: Record<string, LucideIcon> = {
  * elle devient une barre qui défile horizontalement — un gestionnaire travaille
  * aussi depuis son téléphone.
  */
-export async function NavigationAdmin({ roles }: { roles: readonly string[] }) {
+export async function NavigationAdmin({
+  roles,
+  profil,
+}: {
+  profil?: import('@/features/admin/profils').Profil | null;
+  roles: readonly string[];
+}) {
   const t = await getTranslations('admin');
-  const sections = sectionsVisibles(roles);
+  const locale = await getLocale();
+  const sections = (profil ? SECTIONS_ADMIN : sectionsVisibles(roles)).filter(
+    (s) => !profil || profil.actions.some((a) => a === s.cle),
+  );
 
   return (
     <nav
@@ -50,18 +59,22 @@ export async function NavigationAdmin({ roles }: { roles: readonly string[] }) {
           const Icone = ICONES[section.icone] ?? Box;
           return (
             <li key={section.cle} className="shrink-0 md:shrink">
-              <Link
-                href={section.href}
+              <a
+                href={getPathname({ locale, href: section.href })}
                 className="touch-48 flex items-center gap-3 rounded-pill px-4 font-semibold whitespace-nowrap hover:bg-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Icone aria-hidden className="size-5 shrink-0 text-primary" />
                 {t(`sections.${section.cle}`)}
-              </Link>
+              </a>
             </li>
           );
         })}
       </ul>
-      <p className="hidden px-5 pb-4 text-xs text-muted-foreground md:block">{t('rappelRoles')}</p>
+      {!roles.includes('SUPER_ADMIN') && (
+        <p className="hidden px-5 pb-4 text-xs text-muted-foreground md:block">
+          {t('rappelRoles')}
+        </p>
+      )}
     </nav>
   );
 }

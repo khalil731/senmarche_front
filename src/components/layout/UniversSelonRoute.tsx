@@ -3,7 +3,7 @@
 import { usePathname } from '@/i18n/navigation';
 import { useEffect } from 'react';
 
-import { authClient } from '@/lib/auth-client';
+
 import { universDepuisChemin } from '@/features/navigation/liens';
 
 /**
@@ -24,23 +24,6 @@ export function UniversSelonRoute() {
   useEffect(() => {
     document.documentElement.dataset.universe = universDepuisChemin(chemin);
   }, [chemin]);
-
-  useEffect(() => {
-    const appliquerGenre = (genre: string | null | undefined) => {
-      if (genre !== 'F' && genre !== 'M' && genre !== 'X') return;
-      const valeur = genre.toLowerCase();
-      document.documentElement.dataset.gender = valeur;
-      window.localStorage.setItem('senmarche:genre', valeur);
-    };
-
-    const preference = window.localStorage.getItem('senmarche:genre');
-    if (preference) appliquerGenre(preference.toUpperCase());
-
-    void authClient
-      .getSession()
-      .then(({ data }) => appliquerGenre(data?.user.gender))
-      .catch(() => undefined);
-  }, []);
 
   return null;
 }

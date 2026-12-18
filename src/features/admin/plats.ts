@@ -21,7 +21,7 @@ export async function listerPlatsAdmin(recherche?: string) {
     select: {
       id: true,
       name: true,
-      slug: true,
+      slug:true,image:true,
       prepMinutes: true,
       budgetLevel: true,
       isActive: true,
@@ -44,6 +44,7 @@ export async function chargerPlatAdmin(id: string) {
       description: true,
       prepMinutes: true,
       budgetLevel: true,
+      audioWo: true,
       image: true,
       tags: true,
       isActive: true,
@@ -52,6 +53,7 @@ export async function chargerPlatAdmin(id: string) {
           productId: true,
           qtyPerPerson: true,
           unit: true,
+          substituteSlugs: true,
           optional: true,
           product: { select: { name: true, saleUnit: true } },
         },
@@ -71,7 +73,7 @@ export async function produitsIngredients() {
   await io();
   return prisma.product.findMany({
     where: { universe: 'MARCHE', status: { in: ['PUBLIE', 'EN_ATTENTE_VALIDATION'] } },
-    select: { id: true, name: true, saleUnit: true, unitWeightG: true },
+    select: { id: true, name: true, saleUnit: true, slug: true, unitWeightG: true },
     orderBy: { name: 'asc' },
     take: 500,
   });

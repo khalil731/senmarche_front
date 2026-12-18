@@ -28,7 +28,7 @@ export async function traiterReclamation(input: unknown): Promise<ReponseTraitem
   const saisie = schema.safeParse(input);
   if (!saisie.success) return { success: false, reason: 'invalid' };
 
-  const role = await verifierRole(ROLES_ADMIN);
+  const role = await verifierRole(ROLES_ADMIN,'traiter');
   if (!role.autorise) return { success: false, reason: 'forbidden' };
 
   const close = saisie.data.statut !== 'EN_EXAMEN';

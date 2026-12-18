@@ -64,7 +64,7 @@ export const imageProduitSchema = z
   .string()
   .trim()
   .max(500)
-  .refine((valeur) => MEDIA.test(valeur) || /^https:\/\/.+/i.test(valeur), {
+  .refine((valeur) => /^\/?(?:plats|produits)\/[a-z0-9-]+\.(?:jpg|webp|png)$/.test(valeur) || MEDIA.test(valeur) || /^https:\/\/.+/i.test(valeur), {
     message: 'image-invalide',
   });
 

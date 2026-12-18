@@ -1,3 +1,4 @@
+import { affectation } from '@/features/admin/profils';
 import type { Metadata } from 'next';
 
 import { NavigationAdmin } from '@/components/admin/NavigationAdmin';
@@ -26,8 +27,11 @@ export default async function LayoutAdmin({ children, params }: LayoutProps<'/[l
   const acteur = await requireRole(ROLES_DASHBOARD, locale);
 
   return (
-    <div className="flex min-h-full flex-col md:flex-row">
-      <NavigationAdmin roles={acteur.roles} />
+    <div className="gestion flex min-h-full flex-col md:flex-row">
+      <NavigationAdmin
+        profil={acteur.roles.includes('AGENT') ? await affectation(acteur.id) : null}
+        roles={acteur.roles}
+      />
       <main id="contenu" className="min-w-0 flex-1 bg-soft/40 px-4 py-6 sm:px-6 sm:py-8">
         {children}
       </main>

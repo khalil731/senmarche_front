@@ -1,7 +1,13 @@
+import { Info } from '@/components/admin/Info';
+import { ClipboardList as PageIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation';
-import { FILTRES_COMMANDES, estFiltreCommandes, listerCommandesAdmin } from '@/features/admin/commandes';
+import {
+  FILTRES_COMMANDES,
+  estFiltreCommandes,
+  listerCommandesAdmin,
+} from '@/features/admin/commandes';
 import { rolesSection } from '@/features/admin/navigation';
 import { requireRole } from '@/features/auth/roles-serveur';
 import { formatFcfa } from '@/lib/money';
@@ -13,7 +19,7 @@ export default async function PageCommandesAdmin({
   searchParams,
 }: PageProps<'/[locale]/admin/commandes'>) {
   const [{ locale }, filtres] = await Promise.all([params, searchParams]);
-  await requireRole(rolesSection('commandes'), locale);
+  await requireRole(rolesSection('commandes'), locale, 'commandes');
 
   const statutBrut = Array.isArray(filtres.statut) ? filtres.statut[0] : filtres.statut;
   const statut = estFiltreCommandes(statutBrut) ? statutBrut : undefined;
@@ -28,7 +34,11 @@ export default async function PageCommandesAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{t('sections.commandes')}</h1>
+      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+        <PageIcon className="pageIcon" aria-hidden />
+        {t('sections.commandes')}
+      </h1>
+      <Info texte="Ouvrez la commande pour suivre son traitement, vérifier son paiement et affecter un livreur." />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('commandes.compteur', { nombre: resultat.total })}
       </p>
@@ -43,7 +53,7 @@ export default async function PageCommandesAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('commandes.recherchePlaceholder')}
-          className="touch-48 min-w-56 flex-1 rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         />
         <button
           type="submit"
@@ -116,7 +126,11 @@ export default async function PageCommandesAdmin({
             <Link
               href={{
                 pathname: '/admin/commandes',
-                query: { ...(statut ? { statut } : {}), ...(recherche ? { q: recherche } : {}), page: resultat.page - 1 },
+                query: {
+                  ...(statut ? { statut } : {}),
+                  ...(recherche ? { q: recherche } : {}),
+                  page: resultat.page - 1,
+                },
               }}
               className="touch-48 inline-flex items-center rounded-pill border border-border px-4 font-semibold"
             >
@@ -130,7 +144,11 @@ export default async function PageCommandesAdmin({
             <Link
               href={{
                 pathname: '/admin/commandes',
-                query: { ...(statut ? { statut } : {}), ...(recherche ? { q: recherche } : {}), page: resultat.page + 1 },
+                query: {
+                  ...(statut ? { statut } : {}),
+                  ...(recherche ? { q: recherche } : {}),
+                  page: resultat.page + 1,
+                },
               }}
               className="touch-48 inline-flex items-center rounded-pill border border-border px-4 font-semibold"
             >

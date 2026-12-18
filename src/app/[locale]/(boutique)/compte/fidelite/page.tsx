@@ -1,3 +1,7 @@
+import {BadgePercent as PageIcon} from 'lucide-react';
+import {regles} from '@/features/admin/regles'
+import { Parrainage } from '@/components/account/Parrainage';
+import { eligible } from '@/features/fidelite/parrainage';
 import { headers } from 'next/headers';
 
 import { getTranslations } from 'next-intl/server';
@@ -10,13 +14,6 @@ import { prisma } from '@/lib/prisma';
 
 export const instant = false;
 
-/**
- * Mes Teranga Points (tâche 3.7).
- *
- * Affiche un solde, un niveau et un historique — **sans promettre de taux** :
- * le barème n'est pas confirmé (question 6.1), donc la page dit ce qui a été
- * gagné, pas ce qui sera gagné demain.
- */
 export default async function PageFidelite({ params }: PageProps<'/[locale]/compte/fidelite'>) {
   const [{ locale }, session] = await Promise.all([
     params,
@@ -24,7 +21,8 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
   ]);
   if (!session) return redirect({ href: '/connexion', locale });
 
-  const [compte, t] = await Promise.all([
+  const fidelite=await regles(prisma)
+  const [compte, t, profil, peutSaisir] = await Promise.all([
     prisma.loyaltyAccount.findUnique({
       where: { userId: session.user.id },
       select: {
@@ -39,6 +37,11 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
       },
     }),
     getTranslations('fidelite'),
+    prisma.user.findUnique({
+      where: { id: session.user.id, isBlocked: false },
+      select: { referralCode: true, referredById: true },
+    }),
+    prisma.user.findFirst({ where: { id: session.user.id, ...eligible }, select: { id: true } }),
   ]);
 
   const solde = compte?.balance ?? 0;
@@ -48,7 +51,7 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-3xl font-extrabold">{t('titre')}</h1>
+      <h1 className="font-display text-3xl font-extrabold"><PageIcon className="pageIcon" aria-hidden/>{t('titre')}</h1>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <p className="rounded-card border border-border bg-background p-4">
@@ -80,6 +83,33 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
           ) : null}
         </p>
       </div>
+
+      <section className="mt-6 rounded-card bg-soft p-5">
+        <h2 className="font-display text-xl font-bold">{t('gagner')}</h2>
+        <p className="mt-2">
+          {t('bareme', {
+            achat: fidelite.fcfaParPoint,
+            points: fidelite.conversion.points,
+            montant: fidelite.conversion.reductionFcfa,
+            avis: fidelite.bonusAvis,
+          })}
+        </p>
+        {profil && (
+          <>
+            <p className="mt-3">{t('partager', { bonus: fidelite.bonusParrainage })}</p>
+            <code className="mt-2 block rounded-xl bg-background p-3 break-all select-all">
+              {profil.referralCode}
+            </code>
+            {profil.referredById ? (
+              <p role="status" className="mt-3">
+                {t('enregistre')}
+              </p>
+            ) : peutSaisir ? (
+              <Parrainage />
+            ) : null}
+          </>
+        )}
+      </section>
 
       <h2 className="mt-8 font-display text-xl font-bold">{t('historique')}</h2>
       {!compte || compte.transactions.length === 0 ? (

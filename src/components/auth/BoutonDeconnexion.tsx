@@ -1,13 +1,14 @@
 'use client';
 
+import { LogOut } from 'lucide-react';
 import { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 import { useTranslations } from 'next-intl';
 import { authClient } from '@/lib/auth-client';
 
 export function BoutonDeconnexion() {
   const t = useTranslations('profil');
-  const router = useRouter();
+  const locale = useLocale();
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState(false);
 
@@ -20,8 +21,9 @@ export function BoutonDeconnexion() {
         setErreur(true);
         return;
       }
-      router.replace('/');
-      router.refresh();
+      window.localStorage.removeItem('senmarche:genre');
+      sessionStorage.setItem('flash', 'Déconnexion réussie');
+      window.location.replace('/' + locale + '/connexion');
     } catch {
       setErreur(true);
     } finally {
@@ -31,15 +33,20 @@ export function BoutonDeconnexion() {
 
   return (
     <div>
-      <button
+      <button data-confirmer=""
         type="button"
         onClick={() => void deconnecter()}
         disabled={enCours}
-        className="touch-48 rounded-pill border border-border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
+        className="touch-48 inline-flex items-center gap-2 rounded-pill border border-border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
       >
+        <LogOut size={17} aria-hidden />
         {enCours ? t('deconnexionEnCours') : t('deconnexion')}
       </button>
-      {erreur ? <p role="alert" className="mt-2 max-w-48 text-sm font-semibold text-piment">{t('deconnexionErreur')}</p> : null}
+      {erreur ? (
+        <p role="alert" className="mt-2 max-w-48 text-sm font-semibold text-piment">
+          {t('deconnexionErreur')}
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -58,7 +58,7 @@ export async function VignetteProduit({
       className="group relative isolate flex h-full flex-col rounded-card border border-border bg-background p-3 transition-transform duration-(--dur-micro) has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary motion-safe:hover:-translate-y-1"
     >
       <div className="relative">
-        <IllustrationCatalogue nom={produit.name} cle={cle} origineDuVol />
+        <IllustrationCatalogue photoUrl={produit.images?.[0]} nom={produit.name} cle={cle} origineDuVol />
 
         {prix.remise > 0 ? (
           <span className="absolute top-2 left-2 rounded-pill bg-piment px-2 py-1 text-xs font-extrabold text-white">

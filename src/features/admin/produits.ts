@@ -37,7 +37,7 @@ export async function listerProduitsAdmin(options: {
       select: {
         id: true,
         name: true,
-        slug: true,
+        slug:true,images:true,
         price: true,
         stock: true,
         status: true,

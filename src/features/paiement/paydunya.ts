@@ -60,7 +60,7 @@ export async function creerFactureOrangeDunya(input: {
     if (typeof raw !== 'object' || raw === null) return { ok: false, refusDefinitif: false };
     const data = raw as { response_code?: unknown; response_text?: unknown; token?: unknown };
     if (data.response_code !== '00') return { ok: false, refusDefinitif: true };
-    if (typeof data.token !== 'string' || data.token.length > 255) {
+    if (typeof data.token !== 'string' || !/^[a-zA-Z0-9_-]{1,255}$/.test(data.token)) {
       return { ok: false, refusDefinitif: false };
     }
     const checkoutUrl = new URL(typeof data.response_text === 'string' ? data.response_text : '');
@@ -79,6 +79,7 @@ export async function creerFactureOrangeDunya(input: {
 export type FacturePayDunya = {
   token: string;
   total: number;
+  orderId?: string;
   status: 'completed' | 'pending' | 'cancelled' | 'failed';
   raw: unknown;
 };
@@ -99,6 +100,7 @@ export async function confirmerFacturePayDunya(token: string): Promise<FacturePa
       hash?: unknown;
       status?: unknown;
       invoice?: { token?: unknown; total_amount?: unknown };
+      custom_data?: { order_id?: unknown };
     };
     if (
       data.response_code !== '00' ||
@@ -109,7 +111,14 @@ export async function confirmerFacturePayDunya(token: string): Promise<FacturePa
       return null;
     const amount = Number(data.invoice.total_amount);
     if (!Number.isSafeInteger(amount) || amount < 1) return null;
-    return { token, total: amount, status: data.status as FacturePayDunya['status'], raw };
+    return {
+      token,
+      total: amount,
+      orderId:
+        typeof data.custom_data?.order_id === 'string' ? data.custom_data.order_id : undefined,
+      status: data.status as FacturePayDunya['status'],
+      raw,
+    };
   } catch {
     return null;
   }
