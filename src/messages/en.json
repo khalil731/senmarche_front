@@ -902,7 +902,8 @@
     "historiqueIntro": "Track your orders and reorder what you love in one tap.",
     "total": "Total",
     "aucuneCommandeIntro": "Fresh market produce, ingredients for a dish to cook, or cosmetics: your first order starts here.",
-    "jeCuisine": "I'm cooking…"
+    "jeCuisine": "I'm cooking…",
+    "deconnexionErreurVous": "Could not sign you out. Please try again."
   },
   "suiviCommande": {
     "titre": "Order tracking",
@@ -1575,6 +1576,8 @@
     "deconnexionTitre": "Sign out?",
     "deconnexion": "You will need to enter your number and a code again to get back to your account.",
     "deconnexionBouton": "Sign me out",
-    "titreAction": "\"{action}\"?"
+    "titreAction": "\"{action}\"?",
+    "deconnexionTitreVous": "Sign out?",
+    "deconnexionVous": "You will need to enter your number or email again, then a code, to get back to your space."
   }
 }

@@ -7,12 +7,17 @@ import { useTranslations } from 'next-intl';
 import { annoncer } from '@/components/layout/annonces';
 import { authClient } from '@/lib/auth-client';
 
-export function BoutonDeconnexion() {
+/**
+ * `vouvoiement` : vrai dans les espaces du personnel (tableau de bord,
+ * livreur), qui vouvoient ; le parcours client tutoie.
+ */
+export function BoutonDeconnexion({ vouvoiement = false }: { vouvoiement?: boolean }) {
   const t = useTranslations('profil');
   const tc = useTranslations('confirmation');
   const locale = useLocale();
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState(false);
+  const suffixe = vouvoiement ? 'Vous' : '';
 
   async function deconnecter() {
     setEnCours(true);
@@ -36,8 +41,8 @@ export function BoutonDeconnexion() {
   return (
     <div>
       <button
-        data-confirmer={tc('deconnexion')}
-        data-confirmer-titre={tc('deconnexionTitre')}
+        data-confirmer={tc(`deconnexion${suffixe}`)}
+        data-confirmer-titre={tc(`deconnexionTitre${suffixe}`)}
         data-confirmer-bouton={tc('deconnexionBouton')}
         data-danger=""
         type="button"
@@ -50,7 +55,7 @@ export function BoutonDeconnexion() {
       </button>
       {erreur ? (
         <p role="alert" className="mt-2 max-w-48 text-sm font-semibold text-piment">
-          {t('deconnexionErreur')}
+          {t(`deconnexionErreur${suffixe}`)}
         </p>
       ) : null}
     </div>

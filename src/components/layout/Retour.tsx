@@ -178,7 +178,7 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
           >
             <Bell size={19} aria-hidden />
           </button>
-          <BoutonDeconnexion />
+          <BoutonDeconnexion vouvoiement={user.lien !== '/compte'} />
         </aside>
       )}
 

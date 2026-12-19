@@ -902,7 +902,8 @@
     "historiqueIntro": "Suis tes commandes et recommande en un geste ce que tu aimes.",
     "total": "Total",
     "aucuneCommandeIntro": "Produits frais du marché, ingrédients d’un plat à cuisiner ou cosmétiques : ta première commande commence ici.",
-    "jeCuisine": "Je cuisine…"
+    "jeCuisine": "Je cuisine…",
+    "deconnexionErreurVous": "Impossible de vous déconnecter. Réessayez."
   },
   "suiviCommande": {
     "titre": "Suivi de commande",
@@ -1575,6 +1576,8 @@
     "deconnexionTitre": "Te déconnecter ?",
     "deconnexion": "Tu devras saisir à nouveau ton numéro et un code pour revenir sur ton compte.",
     "deconnexionBouton": "Me déconnecter",
-    "titreAction": "« {action} » ?"
+    "titreAction": "« {action} » ?",
+    "deconnexionTitreVous": "Vous déconnecter ?",
+    "deconnexionVous": "Vous devrez saisir à nouveau votre numéro ou votre e-mail, puis un code, pour revenir sur votre espace."
   }
 }
