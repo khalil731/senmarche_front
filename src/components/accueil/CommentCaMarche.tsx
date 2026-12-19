@@ -24,10 +24,11 @@ export async function CommentCaMarche() {
         {ETAPES.map(({ cle, Icone }, rang) => (
           <li
             key={cle}
-            className="reveler relative rounded-card border border-border bg-background p-5 transition-transform duration-(--dur-micro) motion-safe:hover:-translate-y-1"
+            data-reveal
+            className="relative rounded-card border border-border bg-background p-5 transition-transform duration-(--dur-micro) motion-safe:hover:-translate-y-1"
             style={{ '--rang': rang } as React.CSSProperties}
           >
-            <span className="etape-numero relative flex size-14 items-center justify-center rounded-2xl text-white shadow-theme">
+            <span className="etape-numero shadow-theme relative flex size-14 items-center justify-center rounded-2xl text-white">
               <Icone aria-hidden className="size-7" strokeWidth={2.1} />
               <span className="absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-pill bg-soleil font-display text-sm font-extrabold text-nuit ring-4 ring-background">
                 {rang + 1}

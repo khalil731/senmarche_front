@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
 
 import { PreferencesMouvement } from '@/components/motion/PreferencesMouvement';
+import { Revelation } from '@/components/motion/Revelation';
 import { locales, site } from '@/config/site';
 
 import '../globals.css';
@@ -64,6 +65,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
     // Le genre viendra du profil utilisateur en sprint 2 ; « x » = neutre.
     <html
       lang={locale}
+      // L'intro et les révélations posent leurs attributs sur <html> avant React.
+      suppressHydrationWarning
       data-universe="marche"
       data-gender="x"
       className={`${bricolage.variable} ${jakarta.variable} h-full antialiased`}
@@ -72,6 +75,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
         {/* Économie de données → data-motion="reduced" sur <html>, d'où toutes
             les animations se taisent (règle n° 8). */}
         <PreferencesMouvement />
+        <Revelation />
 
         {/* Les composants clients (barre basse, recherche) lisent leurs textes
             via `useTranslations` : sans ce fournisseur, ils n'ont pas de

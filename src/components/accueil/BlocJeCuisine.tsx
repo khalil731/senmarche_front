@@ -22,7 +22,7 @@ export async function BlocJeCuisine() {
     >
       <MotifWax cle="cuisine" echelle={1.2} dureeSecondes={120} className="text-primary/[0.06]" />
       <div className="relative grid items-center gap-8 p-5 sm:p-10 lg:grid-cols-2 lg:gap-12 lg:p-14">
-        <div className="reveler-gauche min-w-0">
+        <div data-reveal="gauche" className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-pill bg-background px-3 py-1.5 text-xs font-bold tracking-wide text-primary uppercase sm:text-sm">
             <CookingPot aria-hidden className="size-4" />
             {t('surtitre')}
@@ -38,7 +38,7 @@ export async function BlocJeCuisine() {
           <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
             <Link
               href={`/je-cuisine/${plat.slug}`}
-              className="touch-48 inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-6 font-display font-extrabold text-primary-foreground shadow-theme transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-0.5"
+              className="touch-48 shadow-theme inline-flex items-center justify-center gap-2 rounded-pill bg-primary px-6 font-display font-extrabold text-primary-foreground transition-transform duration-(--dur-micro) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-0.5"
             >
               <CookingPot aria-hidden className="size-5" />
               {t('action')} · {plat.nom}
@@ -53,8 +53,8 @@ export async function BlocJeCuisine() {
           </div>
         </div>
 
-        <div className="reveler-droite relative mx-auto w-full max-w-[520px]">
-          <div className="relative overflow-hidden rounded-card bg-background p-4 shadow-theme sm:p-5">
+        <div data-reveal="droite" className="relative mx-auto w-full max-w-[520px]">
+          <div className="shadow-theme relative overflow-hidden rounded-card bg-background p-4 sm:p-5">
             <div className="flex items-center gap-4">
               {plat.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -96,7 +96,9 @@ export async function BlocJeCuisine() {
                   ) : (
                     <span className="size-10 shrink-0 rounded-xl bg-soft" />
                   )}
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">{ingredient.nom}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                    {ingredient.nom}
+                  </span>
                   <span className="coche flex size-6 shrink-0 items-center justify-center rounded-pill bg-primary text-primary-foreground">
                     <Check aria-hidden className="size-4" strokeWidth={3} />
                     <span className="sr-only">{t('ajoute')}</span>

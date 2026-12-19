@@ -34,10 +34,12 @@ export default async function PageCommandesAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('sections.commandes')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('sections.commandes')}
+        </h1>
+      </header>
       <Info texte="Ouvrez la commande pour suivre son traitement, vérifier son paiement et affecter un livreur." />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('commandes.compteur', { nombre: resultat.total })}
@@ -53,7 +55,7 @@ export default async function PageCommandesAdmin({
           name="q"
           defaultValue={recherche ?? ''}
           placeholder={t('commandes.recherchePlaceholder')}
-          className="touch-48 flex-[1_1_100%] sm:flex-[1_1_14rem] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="touch-48 flex-[1_1_100%] rounded-pill border border-border bg-background px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-[1_1_14rem]"
         />
         <button
           type="submit"
@@ -63,7 +65,10 @@ export default async function PageCommandesAdmin({
         </button>
       </form>
 
-      <nav aria-label={t('commandes.filtres')} className="defile mt-4 flex gap-2 overflow-x-auto pb-1">
+      <nav
+        aria-label={t('commandes.filtres')}
+        className="defile mt-4 flex gap-2 overflow-x-auto pb-1"
+      >
         <Link
           href="/admin/commandes"
           aria-current={statut ? undefined : 'page'}

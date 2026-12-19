@@ -26,10 +26,12 @@ export default async function PageReclamationsAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <Info texte="Consultez les pièces jointes et la commande avant de rendre une décision." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitre')}</p>
 

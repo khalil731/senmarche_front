@@ -43,10 +43,12 @@ export default async function PageCommandeAdmin({
 
   return (
     <div className="max-w-4xl">
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {commande.number}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {commande.number}
+        </h1>
+      </header>
       <Info texte="Ouvrez la commande pour suivre son traitement, vérifier son paiement et affecter un livreur." />
       <p className="mt-1 text-sm text-muted-foreground">
         {tStatuts(commande.status)} ·{' '}

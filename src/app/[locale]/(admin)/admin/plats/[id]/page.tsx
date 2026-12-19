@@ -23,13 +23,33 @@ export default async function PagePlatAdmin({ params }: PageProps<'/[locale]/adm
   ]);
   if (!plat) notFound();
 
-  if(acteur.permissions&&!acteur.permissions.includes('modifierPlat'))return <article className="mx-auto max-w-3xl"><h1 className="font-display text-3xl font-bold">{plat.name}</h1><Photo url={plat.image??""} alt={plat.name}/><p>{plat.description}</p><h2 className="mt-5 font-bold">Ingrédients par personne</h2><ul className="divide-y divide-border">{plat.ingredients.map(i=><li className="py-2" key={i.productId}>{i.product.name} · {i.qtyPerPerson} {i.unit}{i.optional?" · facultatif":""}</li>)}</ul></article>
+  if (acteur.permissions && !acteur.permissions.includes('modifierPlat'))
+    return (
+      <article className="mx-auto max-w-3xl">
+        <header className="adminIntro pageIntro">
+          <h1 className="font-display text-3xl font-bold">{plat.name}</h1>
+        </header>
+        <Photo url={plat.image ?? ''} alt={plat.name} />
+        <p>{plat.description}</p>
+        <h2 className="mt-5 font-bold">Ingrédients par personne</h2>
+        <ul className="divide-y divide-border">
+          {plat.ingredients.map((i) => (
+            <li className="py-2" key={i.productId}>
+              {i.product.name} · {i.qtyPerPerson} {i.unit}
+              {i.optional ? ' · facultatif' : ''}
+            </li>
+          ))}
+        </ul>
+      </article>
+    );
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {plat.name}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {plat.name}
+        </h1>
+      </header>
       <Info texte="Les quantités sont indiquées pour une personne. Un produit ne peut être ajouté qu’une fois. Les substituts sont les références de remplacement séparées par des virgules." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitreEdition')}</p>
       <Photo url={plat.image ?? ''} alt={plat.name} />

@@ -52,10 +52,12 @@ export default async function PageUtilisateursAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <OngletsUtilisateurs actif="comptes" profils={!acteur.permissions} />
       <Info texte={t('aideComptes')} />
       <p className="mt-1 text-sm text-muted-foreground">

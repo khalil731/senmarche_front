@@ -49,13 +49,16 @@ export async function NosEngagements() {
           {ENGAGEMENTS.map(({ cle, Icone }, rang) => (
             <li
               key={cle}
-              className="reveler rounded-card bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur transition-colors hover:bg-white/[0.1]"
+              data-reveal
+              className="rounded-card bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur transition-colors hover:bg-white/[0.1]"
               style={{ '--rang': rang } as React.CSSProperties}
             >
               <span className="flex size-12 items-center justify-center rounded-2xl bg-soleil text-nuit">
                 <Icone aria-hidden className="size-6" strokeWidth={2.2} />
               </span>
-              <h3 className="mt-4 font-display text-lg leading-snug font-extrabold">{t(`${cle}t`)}</h3>
+              <h3 className="mt-4 font-display text-lg leading-snug font-extrabold">
+                {t(`${cle}t`)}
+              </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-white/75">{t(`${cle}d`)}</p>
             </li>
           ))}

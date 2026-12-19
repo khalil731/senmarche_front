@@ -17,7 +17,8 @@ export async function TerangaEtLivraison() {
     <section className="mt-14 grid gap-4 sm:mt-20 lg:grid-cols-[1.15fr_1fr]">
       <article
         aria-labelledby="titre-teranga"
-        className="reveler-gauche relative isolate overflow-hidden rounded-[28px] p-6 text-white sm:p-10"
+        data-reveal="gauche"
+        className="relative isolate overflow-hidden rounded-[28px] p-6 text-white sm:p-10"
         style={{ background: 'var(--gradient-teranga)' }}
       >
         <MotifWax cle="teranga" echelle={0.9} dureeSecondes={70} className="text-white/10" />
@@ -33,7 +34,10 @@ export async function TerangaEtLivraison() {
             <Sparkles aria-hidden className="size-4" />
             {t('teranga.badge')}
           </p>
-          <h2 id="titre-teranga" className="mt-4 font-display text-3xl font-extrabold text-nuit sm:text-4xl">
+          <h2
+            id="titre-teranga"
+            className="mt-4 font-display text-3xl font-extrabold text-nuit sm:text-4xl"
+          >
             {t('teranga.titre')}
           </h2>
           <p className="mt-3 leading-relaxed font-medium text-nuit/85">{t('teranga.texte')}</p>
@@ -49,7 +53,8 @@ export async function TerangaEtLivraison() {
 
       <article
         aria-labelledby="titre-livraison"
-        className="reveler-droite relative overflow-hidden rounded-[28px] border border-border bg-background p-6 sm:p-10"
+        data-reveal="droite"
+        className="relative overflow-hidden rounded-[28px] border border-border bg-background p-6 sm:p-10"
       >
         <h2 id="titre-livraison" className="font-display text-2xl font-extrabold sm:text-3xl">
           {t('livraison.titre')}
@@ -76,7 +81,8 @@ export async function TerangaEtLivraison() {
                 )}
                 {region.nom}
                 <span className="font-semibold opacity-80">
-                  · {region.etat === 'AVAILABLE' ? t('livraison.disponible') : t('livraison.bientot')}
+                  ·{' '}
+                  {region.etat === 'AVAILABLE' ? t('livraison.disponible') : t('livraison.bientot')}
                 </span>
               </li>
             ))}

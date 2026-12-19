@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { BoutonWhatsApp } from '@/components/layout/BoutonWhatsApp';
 import { EnteteSite } from '@/components/layout/EnteteSite';
+import { IntroSite } from '@/components/motion/IntroSite';
 import { NavigationBasse } from '@/components/layout/NavigationBasse';
 import { PiedDePage } from '@/components/layout/PiedDePage';
 import { UniversSelonRoute } from '@/components/layout/UniversSelonRoute';
@@ -22,6 +23,9 @@ export default async function LayoutBoutique({ children }: { children: React.Rea
 
   return (
     <>
+      {/* Intro animée, une fois par session : le nom s'écrit, le rideau se lève. */}
+      <IntroSite />
+
       {/* Suspension : ce composant lit le chemin courant, ce qui empêcherait
           sinon de préparer la coquille des routes dynamiques. Il ne rend rien,
           donc le repli est vide et il n'y a aucun décalage à l'écran. */}

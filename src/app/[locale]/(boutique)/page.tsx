@@ -41,7 +41,10 @@ export default async function PageAccueil() {
   const t = await getTranslations('accueil');
 
   return (
-    <div className="mx-auto w-full max-w-[1360px] overflow-x-clip px-4 py-4 sm:px-6 sm:py-8">
+    <div
+      data-accueil
+      className="mx-auto w-full max-w-[1360px] overflow-x-clip px-4 py-4 sm:px-6 sm:py-8"
+    >
       <HeroAccueil />
       <BandeauDefilant />
 

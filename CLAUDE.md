@@ -67,6 +67,11 @@ Voir `docs/11_RECETTE_ET_DEPLOIEMENT.md` (bilan des sprints 0 à 3, mise en lign
 - **Confirmations** : `data-confirmer` sur un bouton ou un formulaire ouvre `Confirmations.tsx` ; `data-confirmer-titre`, `data-confirmer-bouton`, `data-danger` en option. Pas de `data-confirmer` sur un bouton qui est déjà lui-même la confirmation.
 - **Ton** : le parcours client tutoie ; pages légales et tableau de bord vouvoient.
 
+## Animations (19 déc. 2026)
+- **Intro** (`components/motion/IntroSite.tsx`) : le nom du site s'écrit lettre par lettre puis le rideau se lève ; une fois par session (`sessionStorage` `sm-intro`), sautée si mouvement réduit ou `saveData`, interrompue par un clic ou une touche.
+- **Révélations au défilement** (`components/motion/Revelation.tsx` + `styles/revelation.css`) : poser `data-reveal` (variantes `gauche`, `droite`, `zoom`, `doux`) ou `data-reveal-cascade` sur un parent ; les sections de l'accueil sont prises d'office. Entrée en montant, sortie par le haut. Un seul `IntersectionObserver`, qui n'écrit sur un nœud qu'**après son hydratation** (sinon erreur d'hydratation sur les blocs streamés). Plus de `animation-timeline: view()` (absent de Firefox).
+- Titres de section : `MotsReveles` (mots qui montent d'un masque, texte complet en `sr-only`).
+
 ## Commandes
 ```
 pnpm dev            # lancer

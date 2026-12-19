@@ -25,10 +25,12 @@ export default async function PagePromotionsAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <Info texte="Un code est saisi au paiement. Une vente flash applique automatiquement le nouveau prix entre les dates indiquées. Deux ventes flash ne peuvent pas se chevaucher pour un même article." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitre')}</p>
 

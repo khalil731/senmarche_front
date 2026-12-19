@@ -43,10 +43,12 @@ export default async function PageProduitsAdmin({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-          <PageIcon className="pageIcon" aria-hidden />
-          {t('titreListe')}
-        </h1>
+        <header className="adminIntro pageIntro">
+          <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+            <PageIcon className="pageIcon" aria-hidden />
+            {t('titreListe')}
+          </h1>
+        </header>
         {!acteur.permissions || acteur.permissions.includes('creerProduit') ? (
           <Link
             href="/admin/produits/nouveau"

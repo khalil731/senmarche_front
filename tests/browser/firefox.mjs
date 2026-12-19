@@ -34,7 +34,15 @@ async function until(check, message) {
     if (await check()) return;
     await pause(200);
   }
-  throw Error(message);
+  throw Error(
+    message +
+      ' — ' +
+      JSON.stringify(
+        await js(
+          "return {url:location.href,title:document.title,bar:document.querySelector('.sessionBar')?.outerHTML,body:document.body.innerText.slice(0,350)}",
+        ),
+      ),
+  );
 }
 async function jusquConfirmation() {
   const selecteur = 'dialog[aria-labelledby=confirmation-titre][open] button:last-child';
@@ -84,7 +92,7 @@ export async function attendreInteractions() {
   await until(
     () =>
       js(
-        `const btn=document.querySelector('.sessionBar button[aria-label=Notifications]');if(!btn)return false;btn.click();return !!document.querySelector('dialog.event[open]');`,
+        `const btn=document.querySelector('.sessionBar button[aria-controls=annonces-dialog]');if(!btn)return false;btn.click();return !!document.querySelector('dialog.event[open]');`,
       ),
     'Activation des interactions',
   );

@@ -3,6 +3,8 @@ import { Link } from '@/i18n/navigation';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
+import { MotsReveles } from '@/components/motion/MotsReveles';
+
 /**
  * Bloc de l'accueil : un titre, une phrase, un lien « tout voir », du contenu.
  *
@@ -32,9 +34,13 @@ export async function SectionAccueil({
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <h2 id={idTitre} className="font-display text-2xl font-extrabold sm:text-3xl">
-            {titre}
+            <MotsReveles texte={titre} />
           </h2>
-          {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
+          {description ? (
+            <p data-reveal="doux" className="mt-1 text-sm text-muted-foreground">
+              {description}
+            </p>
+          ) : null}
         </div>
 
         {hrefTout ? (

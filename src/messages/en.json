@@ -1413,7 +1413,7 @@
     "titre": "Sen Marché · Courier",
     "mesLivraisons": "My deliveries",
     "resume": "{restantes} to deliver · {livrees} delivered today",
-    "aucune": "No delivery in progress.",
+    "aucune": "No deliveries waiting. The next orders assigned to you will show up here.",
     "appeler": "Call {nom}",
     "itineraire": "Directions",
     "pasEncorePartie": "This order has not left for delivery yet.",
@@ -1432,7 +1432,19 @@
       "introuvable": "This order is not in your round.",
       "code": "This code does not match.",
       "etat": "This order is not out for delivery."
-    }
+    },
+    "tourneeDuJour": "Your round today",
+    "statALivrer": "To deliver",
+    "statLivrees": "Delivered today",
+    "gestesTitre": "The three steps of every delivery",
+    "etape1": "Call the customer",
+    "etape2": "Hand over the order",
+    "etape3": "Enter their code",
+    "aucuneTitre": "All delivered!",
+    "arret": "Stop {n}",
+    "repere": "Landmark: {repere}",
+    "articles": "See the items ({n})",
+    "codeAide": "The customer sees this code on their order tracking page. Ask for it, then enter it here."
   },
   "remplacement": {
     "titre": "One product is missing",

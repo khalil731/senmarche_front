@@ -1,5 +1,5 @@
-import {BadgePercent as PageIcon} from 'lucide-react';
-import {regles} from '@/features/admin/regles'
+import { BadgePercent as PageIcon } from 'lucide-react';
+import { regles } from '@/features/admin/regles';
 import { Parrainage } from '@/components/account/Parrainage';
 import { eligible } from '@/features/fidelite/parrainage';
 import { headers } from 'next/headers';
@@ -21,7 +21,7 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
   ]);
   if (!session) return redirect({ href: '/connexion', locale });
 
-  const fidelite=await regles(prisma)
+  const fidelite = await regles(prisma);
   const [compte, t, profil, peutSaisir] = await Promise.all([
     prisma.loyaltyAccount.findUnique({
       where: { userId: session.user.id },
@@ -51,7 +51,12 @@ export default async function PageFidelite({ params }: PageProps<'/[locale]/comp
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-display text-3xl font-extrabold"><PageIcon className="pageIcon" aria-hidden/>{t('titre')}</h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-3xl font-extrabold">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         <p className="rounded-card border border-border bg-background p-4">

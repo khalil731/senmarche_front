@@ -349,8 +349,9 @@
     .bulle,
     .pastille-flottante {
       animation:
-        acc-pop 700ms var(--ease-out) calc(300ms + var(--rang, 0) * 120ms) both,
-        acc-flotte var(--duree, 7s) ease-in-out calc(1s + var(--rang, 0) * 0.4s) infinite;
+        acc-pop 700ms var(--ease-out) calc(300ms + var(--rang, 0) * 120ms + var(--delai-intro, 0s)) both,
+        acc-flotte var(--duree, 7s) ease-in-out
+          calc(1s + var(--rang, 0) * 0.4s + var(--delai-intro, 0s)) infinite;
     }
 
     .defile-piste {
@@ -415,19 +416,8 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-motion='reduced']) {
-      .reveler,
-      .reveler-gauche,
-      .reveler-droite {
-        animation: acc-reveler linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 85%;
-      }
-      .reveler-gauche {
-        animation-name: acc-reveler-gauche;
-      }
-      .reveler-droite {
-        animation-name: acc-reveler-droite;
-      }
+      /* .reveler* : pris en charge par <Revelation /> (styles/revelation.css),
+         qui marche aussi sur Firefox. */
 
       /* Compteurs : le chiffre monte quand il entre à l'écran. Le vrai
          nombre reste dans le DOM (lu par les lecteurs d'écran), seule sa

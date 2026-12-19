@@ -19,10 +19,12 @@ export default async function PageNouveauPlat({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('nouveau')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('nouveau')}
+        </h1>
+      </header>
       <Info texte="Les quantités sont indiquées pour une personne. Un produit ne peut être ajouté qu’une fois. Les substituts sont les références de remplacement séparées par des virgules." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitreCreation')}</p>
       <FormulairePlat

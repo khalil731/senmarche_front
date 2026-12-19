@@ -40,6 +40,7 @@ export function Carrousel({
     <div className="relative">
       <ul
         id={idPiste}
+        data-reveal-cascade
         className={`defilement-discret flex snap-x gap-3 overflow-x-auto scroll-smooth pb-2 ${DEBORDEMENT[debordement]}`}
       >
         {children}
@@ -58,7 +59,7 @@ export function Carrousel({
 export function ElementCarrousel({ rang, children }: { rang: number; children: React.ReactNode }) {
   return (
     <li
-      className="anim-apparition w-[44%] max-w-[220px] shrink-0 snap-start sm:w-[200px]"
+      className="w-[44%] max-w-[220px] shrink-0 snap-start sm:w-[200px]"
       style={{ '--rang': rang } as React.CSSProperties}
     >
       {children}

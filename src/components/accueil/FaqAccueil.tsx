@@ -16,9 +16,15 @@ export async function FaqAccueil() {
 
   return (
     <>
-      <section aria-labelledby="titre-faq" className="mt-14 grid gap-6 sm:mt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-        <div className="reveler">
-          <h2 id="titre-faq" className="font-display text-[clamp(1.7rem,5vw,2.6rem)] leading-tight font-extrabold">
+      <section
+        aria-labelledby="titre-faq"
+        className="mt-14 grid gap-6 sm:mt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12"
+      >
+        <div data-reveal>
+          <h2
+            id="titre-faq"
+            className="font-display text-[clamp(1.7rem,5vw,2.6rem)] leading-tight font-extrabold"
+          >
             {t('faq.titre')}
           </h2>
           <Link
@@ -33,7 +39,8 @@ export async function FaqAccueil() {
           {QUESTIONS.map((n, rang) => (
             <details
               key={n}
-              className="faq-item reveler group rounded-card border border-border bg-background open:bg-soft/50"
+              data-reveal
+              className="faq-item group rounded-card border border-border bg-background open:bg-soft/50"
               style={{ '--rang': rang } as React.CSSProperties}
             >
               <summary className="touch-48 flex cursor-pointer items-center justify-between gap-4 rounded-card px-5 py-4 font-display text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-lg">
@@ -50,7 +57,8 @@ export async function FaqAccueil() {
 
       <section
         aria-labelledby="titre-final"
-        className="hero-sen reveler relative isolate mt-14 overflow-hidden rounded-[28px] px-6 py-12 text-center text-white sm:mt-20 sm:rounded-[36px] sm:py-16"
+        data-reveal
+        className="hero-sen relative isolate mt-14 overflow-hidden rounded-[28px] px-6 py-12 text-center text-white sm:mt-20 sm:rounded-[36px] sm:py-16"
       >
         <MotifWax cle="final" echelle={1.1} dureeSecondes={80} className="text-white/[0.08]" />
         <span
@@ -58,7 +66,10 @@ export async function FaqAccueil() {
           className="hero-lueur top-1/2 left-1/2 size-80 -translate-x-1/2 -translate-y-1/2 bg-soleil/30"
         />
         <div className="relative mx-auto max-w-2xl">
-          <h2 id="titre-final" className="font-display text-[clamp(2rem,6vw,3.5rem)] leading-tight font-extrabold">
+          <h2
+            id="titre-final"
+            className="font-display text-[clamp(2rem,6vw,3.5rem)] leading-tight font-extrabold"
+          >
             {t('final.titre')}
           </h2>
           <p className="mt-3 text-lg opacity-90">{t('final.texte')}</p>

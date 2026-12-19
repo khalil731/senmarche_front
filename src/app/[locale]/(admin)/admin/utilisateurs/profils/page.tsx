@@ -37,10 +37,12 @@ export default async function PageProfilsAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <OngletsUtilisateurs actif="profils" profils />
       <Info texte={t('aideProfils')} />
       <Profils liste={liste} superAdmin={superAdmin} />

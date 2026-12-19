@@ -29,10 +29,12 @@ export default async function PageFideliteAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <Info texte="Les points sont crédités après livraison. Les bonus modifiés ne changent pas les points déjà acquis." />
       <p className="mt-1 text-sm text-muted-foreground">
         {t('compteur', { nombre: resultat.total })}

@@ -27,7 +27,8 @@ export async function ChiffresCles() {
         {cartes.map(({ valeur, libelle, Icone }, rang) => (
           <li
             key={libelle}
-            className="reveler flex items-center gap-3 rounded-card border border-border bg-background p-4 sm:p-5"
+            data-reveal
+            className="flex items-center gap-3 rounded-card border border-border bg-background p-4 sm:p-5"
             style={{ '--rang': rang } as React.CSSProperties}
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-soft text-primary sm:size-12">

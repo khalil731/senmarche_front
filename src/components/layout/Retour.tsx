@@ -112,7 +112,8 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
         for (const noeud of changement.addedNodes) {
           const element = noeud instanceof Element ? noeud : noeud.parentElement;
           const cible = element?.closest('[role="alert"],[role="status"]');
-          if (!cible || cible.closest('[data-toasts]') || cible.classList.contains('sr-only')) continue;
+          if (!cible || cible.closest('[data-toasts]') || cible.classList.contains('sr-only'))
+            continue;
           // innerText respecte les retours à la ligne entre les blocs :
           // « Commande annulée » + « Le remboursement… » ne se collent pas.
           const texte = ((cible as HTMLElement).innerText || cible.textContent || '')
@@ -120,7 +121,8 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
             .trim();
           // « Envoi de la photo… » annonce un travail en cours, pas un résultat :
           // pas de toast « C'est fait » pour ça (le lecteur d'écran l'entend déjà).
-          if (!texte || /(…|\.\.\.)$/.test(texte) || cible.hasAttribute('data-sans-toast')) continue;
+          if (!texte || /(…|\.\.\.)$/.test(texte) || cible.hasAttribute('data-sans-toast'))
+            continue;
           montrer({
             texte,
             // Un message en rouge reste une erreur, même posé en role="status".
@@ -169,6 +171,8 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
           <button
             type="button"
             aria-label={t('notifications')}
+            aria-controls="annonces-dialog"
+            aria-haspopup="dialog"
             title={t('notifications')}
             onClick={() => dialog.current?.showModal()}
           >
@@ -178,7 +182,7 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
         </aside>
       )}
 
-      <dialog className="event" ref={dialog} aria-labelledby="annonce-titre">
+      <dialog id="annonces-dialog" className="event" ref={dialog} aria-labelledby="annonce-titre">
         <div className="eventPhoto" />
         <div className="p-6">
           <p className="text-sm font-bold text-primary">
@@ -224,7 +228,8 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
 
       <div data-toasts className="toasts" aria-live="polite" aria-atomic="false">
         {toasts.map((toast) => {
-          const Icone = toast.ton === 'erreur' ? CircleAlert : toast.ton === 'info' ? Info : CheckCircle2;
+          const Icone =
+            toast.ton === 'erreur' ? CircleAlert : toast.ton === 'info' ? Info : CheckCircle2;
           return (
             <div
               key={toast.id}
@@ -237,7 +242,7 @@ export function Retour({ user }: { user: Awaited<ReturnType<typeof espace>> }) {
                 <Icone aria-hidden className="size-5" strokeWidth={2.4} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display font-bold leading-tight">{toast.titre}</p>
+                <p className="font-display leading-tight font-bold">{toast.titre}</p>
                 <p className="mt-0.5 text-sm leading-snug opacity-90">{toast.texte}</p>
               </div>
               <button

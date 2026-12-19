@@ -33,10 +33,12 @@ export default async function PageJournalAdmin({
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-        <PageIcon className="pageIcon" aria-hidden />
-        {t('titre')}
-      </h1>
+      <header className="adminIntro pageIntro">
+        <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
+          <PageIcon className="pageIcon" aria-hidden />
+          {t('titre')}
+        </h1>
+      </header>
       <Info texte="Recherchez un nom ou un téléphone. Les dates sont incluses et les heures sont celles de Dakar. Le rôle affiché correspond au rôle actuel du compte." />
       <p className="mt-1 text-sm text-muted-foreground">{t('sousTitre')}</p>
 

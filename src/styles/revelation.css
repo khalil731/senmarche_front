@@ -1,0 +1,349 @@
+/* SEN MARCHÉ — intro du site et révélations au défilement (19 déc. 2026)
+
+   Mêmes règles que styles/animations.css (règle n° 8 de CLAUDE.md) :
+   - seules `transform` et `opacity` bougent ;
+   - rien n'est caché tant que <Revelation /> n'a pas posé
+     `data-revelation="actif"` sur <html> : sans JavaScript, avec moins de
+     mouvement demandé ou en économie de données, tout reste visible et immobile ;
+   - l'intro ne joue qu'une fois par session (voir <IntroSite />). */
+
+/* ---------- Intro : le nom s'écrit, puis le rideau se lève ---------- */
+
+.intro-site {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  background: var(--gradient-hero-accueil);
+  color: #fff;
+  cursor: pointer;
+}
+
+:root[data-intro='joue'] .intro-site {
+  display: grid;
+  animation: intro-rideau 900ms cubic-bezier(0.76, 0, 0.24, 1) 2450ms both;
+}
+
+.intro-contenu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.intro-logo {
+  display: grid;
+  place-items: center;
+  width: clamp(4.5rem, 16vw, 6.5rem);
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: #fffdf9;
+  box-shadow:
+    0 0 0 10px rgb(255 255 255 / 0.08),
+    0 30px 60px -20px rgb(0 0 0 / 0.6);
+  animation: intro-logo 800ms cubic-bezier(0.34, 1.56, 0.64, 1) 100ms both;
+}
+
+.intro-nom {
+  display: flex;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(2.8rem, 12vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.intro-lettre {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  animation: intro-frappe 1ms steps(1) calc(550ms + var(--rang, 0) * 85ms) both;
+}
+
+/* Le curseur : visible sur la lettre qui vient d'être tapée, puis passe à la
+   suivante ; il clignote sur la dernière. */
+.intro-lettre::after {
+  content: '';
+  position: absolute;
+  top: 0.08em;
+  right: -0.06em;
+  bottom: 0.08em;
+  width: 0.07em;
+  border-radius: 99px;
+  background: var(--soleil);
+  opacity: 0;
+  animation: intro-curseur 85ms linear calc(550ms + var(--rang, 0) * 85ms);
+}
+.intro-lettre:last-child::after {
+  animation: intro-clignote 420ms steps(1) calc(550ms + var(--rang, 0) * 85ms) 3;
+}
+
+.intro-promesse {
+  max-width: 28ch;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-weight: 600;
+  opacity: 0.9;
+  animation: intro-monte 600ms var(--ease-out) 1500ms both;
+}
+
+.intro-ligne {
+  width: min(220px, 50vw);
+  height: 4px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.18);
+  overflow: hidden;
+  animation: intro-monte 400ms var(--ease-out) 300ms both;
+}
+.intro-ligne::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--soleil);
+  transform-origin: left;
+  animation: intro-charge 2000ms cubic-bezier(0.65, 0, 0.35, 1) 300ms both;
+}
+
+.intro-halo {
+  position: absolute;
+  width: 70vmax;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(255 197 61 / 0.28), transparent 60%);
+  animation: intro-halo 2600ms var(--ease-out) both;
+  pointer-events: none;
+}
+
+@keyframes intro-rideau {
+  0% {
+    transform: none;
+  }
+  99% {
+    transform: translate3d(0, -100%, 0);
+    visibility: visible;
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+    visibility: hidden;
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-frappe {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-curseur {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-clignote {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes intro-monte {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-charge {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-halo {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Pendant l'intro, le héros attend que le rideau se lève pour entrer. */
+:root[data-intro='joue'] .hero-sen {
+  --delai-intro: 2.7s;
+}
+:root[data-intro='joue'] body {
+  overflow: hidden;
+}
+:root[data-intro='fini'] body {
+  overflow: visible;
+}
+
+/* ---------- Entrée de page (template.tsx) ---------- */
+
+@keyframes page-entree {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) .page-entree {
+    animation: page-entree 550ms var(--ease-out) both;
+  }
+}
+
+/* ---------- Révélations au défilement ---------- */
+
+:root[data-revelation='actif'] :is([data-reveal], [data-accueil] > section:not(.hero-sen)) {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delai-reveal, 0ms);
+}
+
+/* Pas encore vu (sous l'écran) : en attente, plus bas. */
+:root[data-revelation='actif']
+  :is([data-reveal], [data-accueil] > section:not(.hero-sen)):not([data-revele='oui']) {
+  opacity: 0;
+  transform: translate3d(0, 56px, 0) scale(0.98);
+}
+:root[data-revelation='actif'] [data-reveal='gauche']:not([data-revele='oui']) {
+  transform: translate3d(-64px, 0, 0);
+}
+:root[data-revelation='actif'] [data-reveal='droite']:not([data-revele='oui']) {
+  transform: translate3d(64px, 0, 0);
+}
+:root[data-revelation='actif'] [data-reveal='zoom']:not([data-revele='oui']) {
+  transform: scale(0.9);
+}
+:root[data-revelation='actif'] [data-reveal='doux']:not([data-revele='oui']) {
+  transform: translate3d(0, 20px, 0);
+}
+
+/* Sortie par le haut : la section s'efface en remontant et en se resserrant. */
+:root[data-revelation='actif']
+  :is([data-reveal], [data-accueil] > section:not(.hero-sen))[data-revele='haut'] {
+  opacity: 0;
+  transform: translate3d(0, -48px, 0) scale(0.96);
+}
+
+/* Cascade : les enfants arrivent l'un après l'autre. */
+:root[data-revelation='actif'] [data-reveal-cascade] > * {
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 10) * 70ms + 120ms);
+}
+/* Rang de chaque enfant, en CSS seul : rien n'est écrit dans le DOM. */
+[data-reveal-cascade] > :nth-child(1) {
+  --i: 0;
+}
+[data-reveal-cascade] > :nth-child(2) {
+  --i: 1;
+}
+[data-reveal-cascade] > :nth-child(3) {
+  --i: 2;
+}
+[data-reveal-cascade] > :nth-child(4) {
+  --i: 3;
+}
+[data-reveal-cascade] > :nth-child(5) {
+  --i: 4;
+}
+[data-reveal-cascade] > :nth-child(6) {
+  --i: 5;
+}
+[data-reveal-cascade] > :nth-child(7) {
+  --i: 6;
+}
+[data-reveal-cascade] > :nth-child(8) {
+  --i: 7;
+}
+[data-reveal-cascade] > :nth-child(9) {
+  --i: 8;
+}
+[data-reveal-cascade] > :nth-child(10) {
+  --i: 9;
+}
+:root[data-revelation='actif'] [data-reveal-cascade]:not([data-revele='oui']) > *,
+:root[data-revelation='actif']
+  :is([data-reveal], [data-accueil] > section):not([data-revele='oui'])
+  [data-reveal-cascade]
+  > * {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+/* Titres de section : les mots montent d'un masque, l'un après l'autre. */
+.mots-reveles {
+  display: inline;
+}
+.mot-revele {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.mot-revele > span {
+  display: inline-block;
+}
+:root[data-revelation='actif'] .mot-revele > span {
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+:root[data-revelation='actif']
+  :is([data-reveal], [data-accueil] > section):not([data-revele='oui'])
+  .mot-revele
+  > span {
+  transform: translate3d(0, 110%, 0);
+}
+
+/* Le contenu reste utilisable au clavier même pendant une transition. */
+:root[data-revelation='actif'] :is([data-reveal], [data-accueil] > section):focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print {
+  :root[data-revelation='actif'] * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Une liste qui porte déjà un rang (--rang) s'en sert comme décalage. */
+:root[data-revelation='actif'] [data-reveal] {
+  --delai-reveal: calc(min(var(--rang, 0), 8) * 80ms);
+}

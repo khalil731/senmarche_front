@@ -1413,7 +1413,7 @@
     "titre": "Sen Marché · Livreur",
     "mesLivraisons": "Mes livraisons",
     "resume": "{restantes} à livrer · {livrees} livrées aujourd’hui",
-    "aucune": "Aucune livraison en cours.",
+    "aucune": "Aucune livraison en attente. Les prochaines commandes qu’on vous confie apparaîtront ici.",
     "appeler": "Appeler {nom}",
     "itineraire": "Itinéraire",
     "pasEncorePartie": "Cette commande n’est pas encore partie en livraison.",
@@ -1432,7 +1432,19 @@
       "introuvable": "Cette commande n’est pas dans votre tournée.",
       "code": "Ce code ne correspond pas.",
       "etat": "Cette commande n’est pas en cours de livraison."
-    }
+    },
+    "tourneeDuJour": "Votre tournée du jour",
+    "statALivrer": "À livrer",
+    "statLivrees": "Livrées aujourd’hui",
+    "gestesTitre": "Les trois gestes de chaque livraison",
+    "etape1": "Appelez le client",
+    "etape2": "Remettez la commande",
+    "etape3": "Saisissez son code",
+    "aucuneTitre": "Tout est livré !",
+    "arret": "Arrêt {n}",
+    "repere": "Repère : {repere}",
+    "articles": "Voir les articles ({n})",
+    "codeAide": "Le client voit ce code dans le suivi de sa commande. Demandez-le-lui, puis saisissez-le ici."
   },
   "remplacement": {
     "titre": "Un produit manque",

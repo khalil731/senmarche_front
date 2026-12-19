@@ -19,7 +19,7 @@ export async function BlocRayons() {
     <SectionAccueil id="rayons" titre={t('titre')} description={t('description')}>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {visibles.map((rayon, rang) => (
-          <li key={rayon.slug} className="reveler" style={{ '--rang': rang } as React.CSSProperties}>
+          <li key={rayon.slug} data-reveal style={{ '--rang': rang } as React.CSSProperties}>
             <Link
               href={`/${rayon.univers === 'BEAUTE' ? 'beaute' : 'marche'}/${rayon.slug}`}
               data-universe={rayon.univers === 'BEAUTE' ? 'beaute' : 'marche'}
